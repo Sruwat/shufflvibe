@@ -26,8 +26,10 @@ export const colors = {
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 };
 export const radius = { button: 10, card: 16, sheet: 20, sm: 10, md: 16, lg: 20 };
 export const typography = {
-  display: 'BebasNeue',
-  title: 'BebasNeue',
+  // The reference screens use a wide editorial sans for display text. The
+  // condensed display face made every heading narrower than the source UI.
+  display: 'InstrumentSans',
+  title: 'InstrumentSans',
   question: 'Archivo900',
   empty: 'Archivo800',
   body: 'InstrumentSans',
