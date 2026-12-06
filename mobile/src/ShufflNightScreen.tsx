@@ -275,8 +275,8 @@ function NightBuilderSheet({
       end_at: string | null;
       timezone: string;
     },
-  ) => void;
-  onLock: () => void;
+  ) => Promise<string | undefined>;
+  onLock: (planId: string) => Promise<void>;
 }) {
   const [selected, setSelected] = useState<number[]>([]);
   const [startAt, setStartAt] = useState("");
@@ -380,8 +380,8 @@ function NightBuilderSheet({
         {chosen.length} stop{chosen.length === 1 ? "" : "s"} selected
       </Text>
       <Button
-        onPress={() => {
-          onSave(
+        onPress={async () => {
+          await onSave(
             chosen.map((venue, stop_index) => ({
               name: venue.name,
               area: venue.area,
@@ -397,8 +397,8 @@ function NightBuilderSheet({
       <Button
         testID="reference-screen-09.10"
         disabled={!chosen.length}
-        onPress={() => {
-          onSave(
+        onPress={async () => {
+          const planId = await onSave(
             chosen.map((venue, stop_index) => ({
               name: venue.name,
               area: venue.area,
@@ -406,7 +406,7 @@ function NightBuilderSheet({
             })),
             schedule,
           );
-          onLock();
+          if (planId) await onLock(planId);
           onClose();
         }}
       >
@@ -1049,7 +1049,7 @@ function ShufflNightScreenCore() {
       end_at: string | null;
       timezone: string;
     },
-  ) => {
+  ): Promise<string | undefined> => {
     try {
       const created = await service.createSelectedPlan({
         title,
@@ -1079,10 +1079,23 @@ function ShufflNightScreenCore() {
       });
       setNightState("built");
       setToast("Your night is saved.");
+      return next.id ? String(next.id) : undefined;
     } catch (error) {
       setToast(
         error instanceof Error ? error.message : "Could not save the night.",
       );
+      return undefined;
+    }
+  };
+  const lockNight = async (planId: string) => {
+    try {
+      await service.lockPlan(planId);
+      const currentPlan = useApp.getState().plan;
+      set({ plan: { ...currentPlan, id: planId, exists: true, locked: true } });
+      setNightState("locked");
+      setToast("Night locked. The plan can no longer be edited.");
+    } catch (error) {
+      setToast(error instanceof Error ? error.message : "Could not lock the night.");
     }
   };
   const host = async () => {
@@ -1582,12 +1595,12 @@ function ShufflNightScreenCore() {
         title={title}
         onTitle={setTitle}
         onSave={savePlan}
-        onLock={() => {
+        onLock={async (planId) => {
           if (selectedFriends.length) {
             setToast("A co-host must finish their shape before you lock this night.");
             return;
           }
-          setNightState("locked");
+          await lockNight(planId);
         }}
       />
       <RoomArtSheet
