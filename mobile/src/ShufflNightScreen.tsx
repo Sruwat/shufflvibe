@@ -1144,6 +1144,21 @@ function ShufflNightScreenCore() {
       );
     }
   };
+  const proposeVenue = async () => {
+    if (!roomId) {
+      setToast("Join or host a night before proposing a venue.");
+      return;
+    }
+    try {
+      await service.createRoomProposal(roomId, "venue", {
+        title: "Suggest a venue",
+        suggested_by: authUser?.id || "demo-user",
+      });
+      setToast("Venue proposal sent to the host.");
+    } catch (error) {
+      setToast(error instanceof Error ? error.message : "Could not send the venue proposal.");
+    }
+  };
   const decide = async (
     request: JoinRequestRecord,
     status: "accepted" | "declined",
@@ -1156,7 +1171,7 @@ function ShufflNightScreenCore() {
     try {
       await service.requestToJoin(
         candidate.id,
-        "me",
+        authUser?.id || "demo-user",
         "I’d like to join this night.",
         {},
       );
@@ -1508,7 +1523,7 @@ function ShufflNightScreenCore() {
                   <Button secondary onPress={openTrajectory}>
                     View trajectory
                   </Button>
-                  {memberMode && <Button testID="reference-screen-12.05" secondary onPress={() => setToast("Venue proposal sent to the host.")}>Propose a venue</Button>}
+                  {memberMode && <Button testID="reference-screen-12.05" secondary onPress={() => void proposeVenue()}>Propose a venue</Button>}
                   <Button secondary onPress={() => setArtOpen(true)}>
                     Room art
                   </Button>
