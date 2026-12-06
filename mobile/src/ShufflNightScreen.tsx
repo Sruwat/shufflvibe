@@ -275,8 +275,8 @@ function NightBuilderSheet({
       end_at: string | null;
       timezone: string;
     },
-  ) => void;
-  onLock: () => void;
+  ) => Promise<string | undefined>;
+  onLock: (planId: string) => Promise<void>;
 }) {
   const [selected, setSelected] = useState<number[]>([]);
   const [startAt, setStartAt] = useState("");
@@ -380,8 +380,8 @@ function NightBuilderSheet({
         {chosen.length} stop{chosen.length === 1 ? "" : "s"} selected
       </Text>
       <Button
-        onPress={() => {
-          onSave(
+        onPress={async () => {
+          await onSave(
             chosen.map((venue, stop_index) => ({
               name: venue.name,
               area: venue.area,
@@ -397,8 +397,8 @@ function NightBuilderSheet({
       <Button
         testID="reference-screen-09.10"
         disabled={!chosen.length}
-        onPress={() => {
-          onSave(
+        onPress={async () => {
+          const planId = await onSave(
             chosen.map((venue, stop_index) => ({
               name: venue.name,
               area: venue.area,
@@ -406,7 +406,7 @@ function NightBuilderSheet({
             })),
             schedule,
           );
-          onLock();
+          if (planId) await onLock(planId);
           onClose();
         }}
       >
@@ -1049,7 +1049,7 @@ function ShufflNightScreenCore() {
       end_at: string | null;
       timezone: string;
     },
-  ) => {
+  ): Promise<string | undefined> => {
     try {
       const created = await service.createSelectedPlan({
         title,
@@ -1079,10 +1079,23 @@ function ShufflNightScreenCore() {
       });
       setNightState("built");
       setToast("Your night is saved.");
+      return next.id ? String(next.id) : undefined;
     } catch (error) {
       setToast(
         error instanceof Error ? error.message : "Could not save the night.",
       );
+      return undefined;
+    }
+  };
+  const lockNight = async (planId: string) => {
+    try {
+      await service.lockPlan(planId);
+      const currentPlan = useApp.getState().plan;
+      set({ plan: { ...currentPlan, id: planId, exists: true, locked: true } });
+      setNightState("locked");
+      setToast("Night locked. The plan can no longer be edited.");
+    } catch (error) {
+      setToast(error instanceof Error ? error.message : "Could not lock the night.");
     }
   };
   const host = async () => {
@@ -1144,6 +1157,21 @@ function ShufflNightScreenCore() {
       );
     }
   };
+  const proposeVenue = async () => {
+    if (!roomId) {
+      setToast("Join or host a night before proposing a venue.");
+      return;
+    }
+    try {
+      await service.createRoomProposal(roomId, "venue", {
+        title: "Suggest a venue",
+        suggested_by: authUser?.id || "demo-user",
+      });
+      setToast("Venue proposal sent to the host.");
+    } catch (error) {
+      setToast(error instanceof Error ? error.message : "Could not send the venue proposal.");
+    }
+  };
   const decide = async (
     request: JoinRequestRecord,
     status: "accepted" | "declined",
@@ -1156,7 +1184,7 @@ function ShufflNightScreenCore() {
     try {
       await service.requestToJoin(
         candidate.id,
-        "me",
+        authUser?.id || "demo-user",
         "I’d like to join this night.",
         {},
       );
@@ -1508,7 +1536,7 @@ function ShufflNightScreenCore() {
                   <Button secondary onPress={openTrajectory}>
                     View trajectory
                   </Button>
-                  {memberMode && <Button testID="reference-screen-12.05" secondary onPress={() => setToast("Venue proposal sent to the host.")}>Propose a venue</Button>}
+                  {memberMode && <Button testID="reference-screen-12.05" secondary onPress={() => void proposeVenue()}>Propose a venue</Button>}
                   <Button secondary onPress={() => setArtOpen(true)}>
                     Room art
                   </Button>
@@ -1567,12 +1595,12 @@ function ShufflNightScreenCore() {
         title={title}
         onTitle={setTitle}
         onSave={savePlan}
-        onLock={() => {
+        onLock={async (planId) => {
           if (selectedFriends.length) {
             setToast("A co-host must finish their shape before you lock this night.");
             return;
           }
-          setNightState("locked");
+          await lockNight(planId);
         }}
       />
       <RoomArtSheet

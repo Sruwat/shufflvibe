@@ -2474,7 +2474,9 @@ function NotificationsScreen() {
 
 function NotificationReferenceScreen() {
   const { set } = useApp();
+  const auditId = auditReferenceFromUrl();
   const rows = ["meera and you are now friends.", "kabir liked your night The Long Way Round.", "zoya commented: ‘the second one is exactly how it felt’", "nitya posted a night you were part of.", "arjun added you to their guest list.", "kabir posted a night they hosted.", "nikhil commented on your night."];
+  if (auditId === "08.03") return <SafeAreaView style={styles.safe} testID="reference-screen-08.03"><View style={styles.header}><Pressable onPress={() => set({ screen: "discover" })} style={styles.back}><Ionicons name="close" size={22} color={colors.muted} /></Pressable><Text style={styles.title}>NOTIFICATIONS</Text></View><ScrollView contentContainerStyle={styles.content}><View style={[styles.roomCard, { borderStyle: "dashed", minHeight: 260, justifyContent: "center", alignItems: "center" }]}><Text style={[styles.routeTitle, { textAlign: "center" }]}>NOTHING HAS HAPPENED{`\n`}TO YOU YET</Text><Text style={[styles.secondaryText, { textAlign: "center", marginTop: 18 }]}>This fills the first time somebody likes a night you posted, comments on one, or becomes your friend.</Text><Text style={[styles.routeText, { textAlign: "center", marginTop: 22 }]}>Nobody can do any of that until you have a friend.</Text><FeatureButton label="INVITE SOMEBODY" onPress={() => set({ screen: "feature", featureMode: "gathering" })} /></View></ScrollView></SafeAreaView>;
   return <SafeAreaView style={styles.safe} testID="reference-screen-08.02"><View style={styles.header}><Pressable onPress={() => set({ screen: "discover" })} style={styles.back}><Ionicons name="close" size={22} color={colors.muted} /></Pressable><Text style={styles.title}>NOTIFICATIONS</Text><Text style={styles.mono}>MARK ALL READ</Text></View><ScrollView contentContainerStyle={styles.content}><Text style={styles.eyebrow}>TODAY</Text>{rows.map((row, index) => <Pressable key={row} onPress={() => undefined} style={styles.route}><View style={[styles.heroIcon, { width: 52, height: 52, borderRadius: 26, marginBottom: 0, backgroundColor: [colors.gold, colors.cyan, colors.purple, colors.pink][index % 4] }]} /><View style={{ flex: 1 }}><Text style={styles.routeText}>{row}</Text><Text style={styles.mono}>{index < 3 ? `${index + 1}H` : "1D"}</Text></View>{index === 1 || index === 2 || index === 3 || index === 5 ? <Image source={welcomeHeroArtwork} style={{ width: 40, height: 40, borderRadius: 10 }} /> : null}</Pressable>)}</ScrollView></SafeAreaView>;
 }
 
@@ -2832,6 +2834,23 @@ function VisitorProfileScreen() {
       setMessage(error instanceof Error ? error.message : "Direct messaging is not available for this person yet.");
     } finally { setBusy(false); }
   };
+  const sendFriendRequest = async () => {
+    if (!selectedPersonId) {
+      setMessage("This profile is no longer selected. Return to People and choose them again.");
+      return;
+    }
+    setBusy(true);
+    setMessage("");
+    try {
+      await service.createFriendRequest(selectedPersonId);
+      setFriendState("waiting");
+      setMessage("Friend request sent.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Friend request could not be sent.");
+    } finally {
+      setBusy(false);
+    }
+  };
   return <FeatureShell><SafeAreaView testID={friendState === "waiting" ? "reference-screen-24.02" : friendState === "friend" ? "reference-screen-24.07" : "reference-screen-24.01"} style={styles.safe}>
     <FeatureHeader label="VISITOR PROFILE" onBack={() => set({ screen: "peopleSearch" })} />
     <ScrollView contentContainerStyle={styles.content}>
@@ -2839,7 +2858,7 @@ function VisitorProfileScreen() {
       <Text style={styles.eyebrow}>VISITOR PROFILE</Text>
       <Text style={styles.title}>{selectedPersonName || "Selected person"}</Text>
       <Text style={styles.body}>See shared vibe context and mutual rooms. Exact location and private content remain hidden.</Text>
-      {friendState === "none" ? <View testID="reference-screen-24.04"><FeatureButton testID="reference-screen-25.01" label="Add friend" onPress={() => { setFriendState("waiting"); setMessage("Friend request sent."); }} /></View> : null}
+      {friendState === "none" ? <View testID="reference-screen-24.04"><FeatureButton testID="reference-screen-25.01" label={busy ? "Sending…" : "Add friend"} onPress={() => void sendFriendRequest()} disabled={busy || !selectedPersonId} /></View> : null}
       {friendState === "waiting" ? <View testID="reference-screen-24.02" style={styles.roomCard}><Text style={styles.routeText}>ASKED · WAITING</Text><Text style={styles.secondaryText}>They will see your request and can accept or decline.</Text><View style={styles.inlineActions}><FeatureButton label="Cancel request" secondary onPress={() => setFriendState("none")} /><FeatureButton testID="reference-screen-24.09" label="Status" secondary onPress={() => setMessage("Request is still waiting.")} /></View></View> : null}
       {friendState === "friend" ? <View testID="reference-screen-25.02" style={styles.roomCard}><Text style={styles.routeText}>FRIEND</Text><Text style={styles.secondaryText}>You can now invite each other into nights.</Text></View> : null}
       <FeatureButton testID="reference-screen-24.06" label={busy ? "Opening conversation…" : "Message"} onPress={() => void startMessage()} disabled={busy || !selectedPersonId} />
