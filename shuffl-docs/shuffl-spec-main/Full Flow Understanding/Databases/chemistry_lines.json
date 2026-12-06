@@ -1,0 +1,399 @@
+{
+  "_about": "The 54 lines between two people: 6 factors x 9 pole pairs. \"you\" is the viewer, the tokens are the other person (see pronouns.json). Poles: hi = 70 and above, lo = 30 and below, mid = 31-69. kind is used for the headline (Back End Logic, \"Chemistry between two people\").",
+  "poles": {
+    "hi": ">= 70",
+    "mid": "31-69",
+    "lo": "<= 30"
+  },
+  "lines": [
+    {
+      "factor": "ENRG",
+      "you": "hi",
+      "them": "hi",
+      "kind": "both",
+      "text": "Neither of you is going home early."
+    },
+    {
+      "factor": "ENRG",
+      "you": "hi",
+      "them": "mid",
+      "kind": "you",
+      "text": "You'll set the pace, and {they_ll} come along."
+    },
+    {
+      "factor": "ENRG",
+      "you": "hi",
+      "them": "lo",
+      "kind": "you",
+      "text": "You want it louder than {they} {do} — expect to be the one pushing."
+    },
+    {
+      "factor": "ENRG",
+      "you": "mid",
+      "them": "hi",
+      "kind": "they",
+      "text": "{They_ll} take the night further than you planned it."
+    },
+    {
+      "factor": "ENRG",
+      "you": "mid",
+      "them": "mid",
+      "kind": "flat",
+      "text": "Neither of you is pushing. It'll go where it goes."
+    },
+    {
+      "factor": "ENRG",
+      "you": "mid",
+      "them": "lo",
+      "kind": "they",
+      "text": "{They_ll} keep it gentler than you might have."
+    },
+    {
+      "factor": "ENRG",
+      "you": "lo",
+      "them": "hi",
+      "kind": "they",
+      "text": "{They_ll} still be going long after you're done."
+    },
+    {
+      "factor": "ENRG",
+      "you": "lo",
+      "them": "mid",
+      "kind": "you",
+      "text": "You'll be the reason it stays easy."
+    },
+    {
+      "factor": "ENRG",
+      "you": "lo",
+      "them": "lo",
+      "kind": "both",
+      "text": "A calm night, and you both actually want one."
+    },
+    {
+      "factor": "AFFIL",
+      "you": "hi",
+      "them": "hi",
+      "kind": "both",
+      "text": "You'll find a table and stay at it, and that's the night."
+    },
+    {
+      "factor": "AFFIL",
+      "you": "hi",
+      "them": "mid",
+      "kind": "you",
+      "text": "You'll be the one keeping everyone together."
+    },
+    {
+      "factor": "AFFIL",
+      "you": "hi",
+      "them": "lo",
+      "kind": "split",
+      "text": "You want your people; {they} want{s} the room. Two nights happening at one table."
+    },
+    {
+      "factor": "AFFIL",
+      "you": "mid",
+      "them": "hi",
+      "kind": "they",
+      "text": "{They_ll} keep the group together without being asked."
+    },
+    {
+      "factor": "AFFIL",
+      "you": "mid",
+      "them": "mid",
+      "kind": "flat",
+      "text": "Neither of you minds much where you end up sitting."
+    },
+    {
+      "factor": "AFFIL",
+      "you": "mid",
+      "them": "lo",
+      "kind": "they",
+      "text": "{They_ll} be the one talking to strangers."
+    },
+    {
+      "factor": "AFFIL",
+      "you": "lo",
+      "them": "hi",
+      "kind": "split",
+      "text": "{They_ll} hold the table while you work the room."
+    },
+    {
+      "factor": "AFFIL",
+      "you": "lo",
+      "them": "mid",
+      "kind": "you",
+      "text": "You'll be the one talking to strangers."
+    },
+    {
+      "factor": "AFFIL",
+      "you": "lo",
+      "them": "lo",
+      "kind": "both",
+      "text": "Neither of you is sitting still. You'll know half the room by midnight."
+    },
+    {
+      "factor": "TALK",
+      "you": "hi",
+      "them": "hi",
+      "kind": "both",
+      "text": "You'll talk over anything, so pick somewhere you actually can."
+    },
+    {
+      "factor": "TALK",
+      "you": "hi",
+      "them": "mid",
+      "kind": "you",
+      "text": "You'll start the conversation and {they_ll} be glad you did."
+    },
+    {
+      "factor": "TALK",
+      "you": "hi",
+      "them": "lo",
+      "kind": "none",
+      "text": "You came out to talk. {They} came out for the noise."
+    },
+    {
+      "factor": "TALK",
+      "you": "mid",
+      "them": "hi",
+      "kind": "they",
+      "text": "{They_ll} pull you into talking more than you'd planned."
+    },
+    {
+      "factor": "TALK",
+      "you": "mid",
+      "them": "mid",
+      "kind": "flat",
+      "text": "Talk if it happens, fine if it doesn't."
+    },
+    {
+      "factor": "TALK",
+      "you": "mid",
+      "them": "lo",
+      "kind": "they",
+      "text": "{They} won't mind at all if it gets loud."
+    },
+    {
+      "factor": "TALK",
+      "you": "lo",
+      "them": "hi",
+      "kind": "none",
+      "text": "{They} came out to talk. You came out for the noise."
+    },
+    {
+      "factor": "TALK",
+      "you": "lo",
+      "them": "mid",
+      "kind": "you",
+      "text": "You won't mind at all if it gets loud."
+    },
+    {
+      "factor": "TALK",
+      "you": "lo",
+      "them": "lo",
+      "kind": "both",
+      "text": "Neither of you needs to hear a word. Go somewhere loud."
+    },
+    {
+      "factor": "FOCUS",
+      "you": "hi",
+      "them": "hi",
+      "kind": "both",
+      "text": "You'll both be at the front for whatever's on."
+    },
+    {
+      "factor": "FOCUS",
+      "you": "hi",
+      "them": "mid",
+      "kind": "you",
+      "text": "You'll find the thing worth watching and {they_ll} be happy you did."
+    },
+    {
+      "factor": "FOCUS",
+      "you": "hi",
+      "them": "lo",
+      "kind": "you",
+      "text": "You want something on. {They_d} rather it was just the two of you."
+    },
+    {
+      "factor": "FOCUS",
+      "you": "mid",
+      "them": "hi",
+      "kind": "they",
+      "text": "{They} came for something, and you'll end up watching it too."
+    },
+    {
+      "factor": "FOCUS",
+      "you": "mid",
+      "them": "mid",
+      "kind": "flat",
+      "text": "An act or no act — neither of you is fussed."
+    },
+    {
+      "factor": "FOCUS",
+      "you": "mid",
+      "them": "lo",
+      "kind": "none",
+      "text": "{They_d} rather nothing was on."
+    },
+    {
+      "factor": "FOCUS",
+      "you": "lo",
+      "them": "hi",
+      "kind": "they",
+      "text": "{They} want{s} something on. You'd rather it was just the two of you."
+    },
+    {
+      "factor": "FOCUS",
+      "you": "lo",
+      "them": "mid",
+      "kind": "none",
+      "text": "You'd rather nothing was on."
+    },
+    {
+      "factor": "FOCUS",
+      "you": "lo",
+      "them": "lo",
+      "kind": "both",
+      "text": "No stage, no act, nothing to face. You two are the night."
+    },
+    {
+      "factor": "MOVE",
+      "you": "hi",
+      "them": "hi",
+      "kind": "both",
+      "text": "You'll both be up, and neither of you will be waiting on the other."
+    },
+    {
+      "factor": "MOVE",
+      "you": "hi",
+      "them": "mid",
+      "kind": "you",
+      "text": "You'll get up first and {they_ll} follow."
+    },
+    {
+      "factor": "MOVE",
+      "you": "hi",
+      "them": "lo",
+      "kind": "split",
+      "text": "You'll dance and {they_ll} hold the table. That's a good arrangement."
+    },
+    {
+      "factor": "MOVE",
+      "you": "mid",
+      "them": "hi",
+      "kind": "they",
+      "text": "{They_ll} get you up."
+    },
+    {
+      "factor": "MOVE",
+      "you": "mid",
+      "them": "mid",
+      "kind": "flat",
+      "text": "Could go either way, depending on the song."
+    },
+    {
+      "factor": "MOVE",
+      "you": "mid",
+      "them": "lo",
+      "kind": "they",
+      "text": "{They_re} staying sat, so don't wait for {them}."
+    },
+    {
+      "factor": "MOVE",
+      "you": "lo",
+      "them": "hi",
+      "kind": "split",
+      "text": "{They_ll} dance and you won't, and neither of you will mind."
+    },
+    {
+      "factor": "MOVE",
+      "you": "lo",
+      "them": "mid",
+      "kind": "you",
+      "text": "You're staying sat and {they_ll} be fine with it."
+    },
+    {
+      "factor": "MOVE",
+      "you": "lo",
+      "them": "lo",
+      "kind": "both",
+      "text": "Neither of you is getting up. Find a good table and keep it."
+    },
+    {
+      "factor": "SPONT",
+      "you": "hi",
+      "them": "hi",
+      "kind": "both",
+      "text": "Nothing's getting planned. See what happens."
+    },
+    {
+      "factor": "SPONT",
+      "you": "hi",
+      "them": "mid",
+      "kind": "none",
+      "text": "You'll leave it late and {they_ll} go along with it."
+    },
+    {
+      "factor": "SPONT",
+      "you": "hi",
+      "them": "lo",
+      "kind": "they",
+      "text": "{They_ll} have booked before you've decided. Let {them}."
+    },
+    {
+      "factor": "SPONT",
+      "you": "mid",
+      "them": "hi",
+      "kind": "none",
+      "text": "{They_ll} leave it late."
+    },
+    {
+      "factor": "SPONT",
+      "you": "mid",
+      "them": "mid",
+      "kind": "flat",
+      "text": "It'll get sorted at some point."
+    },
+    {
+      "factor": "SPONT",
+      "you": "mid",
+      "them": "lo",
+      "kind": "they",
+      "text": "{They_ll} be the one who books."
+    },
+    {
+      "factor": "SPONT",
+      "you": "lo",
+      "them": "hi",
+      "kind": "you",
+      "text": "You'll have booked before {they_ve} decided. That usually helps."
+    },
+    {
+      "factor": "SPONT",
+      "you": "lo",
+      "them": "mid",
+      "kind": "you",
+      "text": "You'll be the one who books."
+    },
+    {
+      "factor": "SPONT",
+      "you": "lo",
+      "them": "lo",
+      "kind": "both",
+      "text": "Booked by Tuesday, both of you."
+    }
+  ],
+  "headlines": {
+    "SAME_WAVELENGTH": "SAME WAVELENGTH",
+    "TWO_DIFFERENT_NIGHTS": "TWO DIFFERENT NIGHTS",
+    "ALIGNED_ONE_SPLIT": "ALIGNED, WITH ONE SPLIT",
+    "YOU_CARRY": "YOU'LL CARRY THIS ONE",
+    "THEY_CARRY": "{THEY_LL} CARRY THIS ONE",
+    "TRADE_OFF": "YOU'LL TRADE OFF",
+    "NOBODY_PUSHING": "NOBODY'S PUSHING",
+    "PUSH_AND_PULL": "PUSH AND PULL"
+  },
+  "no_vibe_text": "Chemistry shows when you both have a vibe today."
+}

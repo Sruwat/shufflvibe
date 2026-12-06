@@ -49,6 +49,11 @@ def validate_startup_config() -> dict[str, Any]:
     role_tokens = os.getenv("ADMIN_ROLE_TOKENS", "").strip()
     google_key = os.getenv("GOOGLE_PLACES_API_KEY", "").strip() or os.getenv("GOOGLE_MAPS_API_KEY", "").strip()
     google_oauth_client_id = os.getenv("GOOGLE_OAUTH_CLIENT_ID", "").strip()
+    smtp_host = os.getenv("SMTP_HOST", "").strip()
+    smtp_user = os.getenv("SMTP_USERNAME", "").strip()
+    smtp_password = os.getenv("SMTP_PASSWORD", "").strip()
+    livekit_configured = bool(os.getenv("LIVEKIT_URL", "").strip() and os.getenv("LIVEKIT_API_KEY", "").strip() and os.getenv("LIVEKIT_API_SECRET", "").strip())
+    storage_configured = bool(os.getenv("S3_BUCKET", "").strip())
 
     # The locked MVP catalogue is intended to run from the shared MySQL
     # database. Keep local SQLite available for development unless the project
@@ -74,6 +79,8 @@ def validate_startup_config() -> dict[str, Any]:
             errors.append("GOOGLE_PLACES_API_KEY is required for live venue enrichment")
         if not google_oauth_client_id or google_oauth_client_id.lower() in PLACEHOLDERS:
             errors.append("GOOGLE_OAUTH_CLIENT_ID is required for Google login")
+        if not smtp_host or not smtp_user or not smtp_password:
+            errors.append("SMTP_HOST, SMTP_USERNAME and SMTP_PASSWORD are required for password verification email")
         if not allowed_origins():
             errors.append("CORS_ALLOWED_ORIGINS must be configured")
         elif "*" in allowed_origins():
@@ -83,6 +90,10 @@ def validate_startup_config() -> dict[str, Any]:
             warnings.append("DATABASE_URL is unset; local SQLite fallback is active")
         if not google_key:
             warnings.append("Google Places key is unset; live enrichment will be unavailable")
+        if not livekit_configured:
+            warnings.append("LiveKit is unset; room calls will be disabled")
+        if not storage_configured:
+            warnings.append("S3_BUCKET is unset; custom media uploads will be disabled")
 
     return {
         "environment": env,
@@ -92,6 +103,9 @@ def validate_startup_config() -> dict[str, Any]:
         "database_configured": bool(db_url),
         "mysql_required": _truthy("SHUFFL_REQUIRE_MYSQL"),
         "cors_origins_configured": bool(allowed_origins()),
+        "smtp_configured": bool(smtp_host and smtp_user and smtp_password),
+        "livekit_configured": livekit_configured,
+        "storage_configured": storage_configured,
     }
 
 

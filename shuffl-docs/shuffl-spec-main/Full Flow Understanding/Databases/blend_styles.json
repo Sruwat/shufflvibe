@@ -1,0 +1,549 @@
+{
+  "_about": "The 20 blend styles of a night (Section 16). The server picks one from the room vector of the people in the night (Back End Logic, \"The blend\"). ground = the background of the night screen behind everything, also behind the cover art. chip = the colour of the small square in the blend chip. read = the adjective in the recap sentence (night_read.json).",
+  "centre": {
+    "ENRG": 60,
+    "AFFIL": 50,
+    "TALK": 55,
+    "FOCUS": 58,
+    "MOVE": 56,
+    "SPONT": 45
+  },
+  "flat": 50,
+  "margin": 0.1,
+  "flat_band": 8,
+  "styles": [
+    {
+      "id": "whole_team_out",
+      "name": "The Whole Team Out",
+      "chip_text": "THE WHOLE TEAM OUT",
+      "vector": {
+        "ENRG": 88,
+        "AFFIL": 70,
+        "TALK": 50,
+        "FOCUS": 55,
+        "MOVE": 62,
+        "SPONT": 45
+      },
+      "min_people": 5,
+      "max_people": 8,
+      "chip": "#FF8A3D",
+      "ground": {
+        "top_glow": "#55290C",
+        "bottom_glow": "#FFC247",
+        "bottom_glow_alpha": 0.13,
+        "base": "#0D0805",
+        "css": "radial-gradient(84% 44% at 50% 8%, #55290C, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #FFC24722, rgba(0,0,0,0) 70%), #0D0805",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "crowded",
+      "line": "Our people, all of them, and the night keeps building."
+    },
+    {
+      "id": "catch_up",
+      "name": "The Catch-Up",
+      "chip_text": "THE CATCH-UP",
+      "vector": {
+        "ENRG": 35,
+        "AFFIL": 70,
+        "TALK": 92,
+        "FOCUS": 15,
+        "MOVE": 15,
+        "SPONT": 55
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#8B6BD8",
+      "ground": {
+        "top_glow": "#2E1A4A",
+        "bottom_glow": "#24E0FF",
+        "bottom_glow_alpha": 0.13,
+        "base": "#0A080F",
+        "css": "radial-gradient(84% 44% at 50% 8%, #2E1A4A, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #24E0FF22, rgba(0,0,0,0) 70%), #0A080F",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "talkative",
+      "line": "One table, hours of talk, nowhere to be."
+    },
+    {
+      "id": "send_off",
+      "name": "The Send-Off",
+      "chip_text": "THE SEND-OFF",
+      "vector": {
+        "ENRG": 92,
+        "AFFIL": 25,
+        "TALK": 20,
+        "FOCUS": 40,
+        "MOVE": 80,
+        "SPONT": 62
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#FF3B5C",
+      "ground": {
+        "top_glow": "#550C18",
+        "bottom_glow": "#FFC247",
+        "bottom_glow_alpha": 0.13,
+        "base": "#0D0506",
+        "css": "radial-gradient(84% 44% at 50% 8%, #550C18, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #FFC24722, rgba(0,0,0,0) 70%), #0D0506",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "riotous",
+      "line": "Loud, everyone, anything, three places."
+    },
+    {
+      "id": "out_to_be_seen",
+      "name": "Out to Be Seen",
+      "chip_text": "OUT TO BE SEEN",
+      "vector": {
+        "ENRG": 72,
+        "AFFIL": 20,
+        "TALK": 32,
+        "FOCUS": 16,
+        "MOVE": 55,
+        "SPONT": 52
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#E04FD8",
+      "ground": {
+        "top_glow": "#4A1747",
+        "bottom_glow": "#24E0FF",
+        "bottom_glow_alpha": 0.13,
+        "base": "#0C060B",
+        "css": "radial-gradient(84% 44% at 50% 8%, #4A1747, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #24E0FF22, rgba(0,0,0,0) 70%), #0C060B",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "glamorous",
+      "line": "Facing the room. We are the thing to look at."
+    },
+    {
+      "id": "long_table",
+      "name": "The Long Table",
+      "chip_text": "THE LONG TABLE",
+      "vector": {
+        "ENRG": 42,
+        "AFFIL": 86,
+        "TALK": 80,
+        "FOCUS": 20,
+        "MOVE": 10,
+        "SPONT": 12
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#C99A5B",
+      "ground": {
+        "top_glow": "#43331E",
+        "bottom_glow": "#FF2E7A",
+        "bottom_glow_alpha": 0.13,
+        "base": "#0B0907",
+        "css": "radial-gradient(84% 44% at 50% 8%, #43331E, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #FF2E7A22, rgba(0,0,0,0) 70%), #0B0907",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "warm",
+      "line": "One place, booked, no next stop, our table."
+    },
+    {
+      "id": "chase_the_night",
+      "name": "Chase the Night",
+      "chip_text": "CHASE THE NIGHT",
+      "vector": {
+        "ENRG": 88,
+        "AFFIL": 45,
+        "TALK": 18,
+        "FOCUS": 42,
+        "MOVE": 70,
+        "SPONT": 92
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#FF5C2E",
+      "ground": {
+        "top_glow": "#551C0C",
+        "bottom_glow": "#24E0FF",
+        "bottom_glow_alpha": 0.13,
+        "base": "#0D0705",
+        "css": "radial-gradient(84% 44% at 50% 8%, #551C0C, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #24E0FF22, rgba(0,0,0,0) 70%), #0D0705",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "restless",
+      "line": "Wherever is open, whatever is next."
+    },
+    {
+      "id": "down_the_front",
+      "name": "Down the Front",
+      "chip_text": "DOWN THE FRONT",
+      "vector": {
+        "ENRG": 76,
+        "AFFIL": 42,
+        "TALK": 12,
+        "FOCUS": 92,
+        "MOVE": 60,
+        "SPONT": 38
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#5B6CFF",
+      "ground": {
+        "top_glow": "#0C1455",
+        "bottom_glow": "#FF2E7A",
+        "bottom_glow_alpha": 0.13,
+        "base": "#05060D",
+        "css": "radial-gradient(84% 44% at 50% 8%, #0C1455, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #FF2E7A22, rgba(0,0,0,0) 70%), #05060D",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "electric",
+      "line": "There for the act, and standing as close as it gets."
+    },
+    {
+      "id": "big_room",
+      "name": "Big Room, Loud Night",
+      "chip_text": "BIG ROOM, LOUD NIGHT",
+      "vector": {
+        "ENRG": 88,
+        "AFFIL": 40,
+        "TALK": 14,
+        "FOCUS": 62,
+        "MOVE": 76,
+        "SPONT": 55
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#FF2E9A",
+      "ground": {
+        "top_glow": "#550C32",
+        "bottom_glow": "#24E0FF",
+        "bottom_glow_alpha": 0.13,
+        "base": "#0D0509",
+        "css": "radial-gradient(84% 44% at 50% 8%, #550C32, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #24E0FF22, rgba(0,0,0,0) 70%), #0D0509",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "thundering",
+      "line": "The fullest floor, all night."
+    },
+    {
+      "id": "game_night",
+      "name": "Game Night",
+      "chip_text": "GAME NIGHT",
+      "vector": {
+        "ENRG": 58,
+        "AFFIL": 76,
+        "TALK": 55,
+        "FOCUS": 78,
+        "MOVE": 26,
+        "SPONT": 28
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#FFC247",
+      "ground": {
+        "top_glow": "#553D0C",
+        "bottom_glow": "#7A5CFF",
+        "bottom_glow_alpha": 0.13,
+        "base": "#0D0A05",
+        "css": "radial-gradient(84% 44% at 50% 8%, #553D0C, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #7A5CFF22, rgba(0,0,0,0) 70%), #0D0A05",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "competitive",
+      "line": "Something to play, our people, one place."
+    },
+    {
+      "id": "easy_good_one",
+      "name": "The Easy Good One",
+      "chip_text": "THE EASY GOOD ONE",
+      "vector": {
+        "ENRG": 55,
+        "AFFIL": 62,
+        "TALK": 62,
+        "FOCUS": 45,
+        "MOVE": 36,
+        "SPONT": 62
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#3FB6C9",
+      "ground": {
+        "top_glow": "#1C3F45",
+        "bottom_glow": "#FFC247",
+        "bottom_glow_alpha": 0.13,
+        "base": "#070B0B",
+        "css": "radial-gradient(84% 44% at 50% 8%, #1C3F45, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #FFC24722, rgba(0,0,0,0) 70%), #070B0B",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "easy",
+      "line": "No agenda, no theme, just out."
+    },
+    {
+      "id": "small_perfect",
+      "name": "Small and Perfect",
+      "chip_text": "SMALL AND PERFECT",
+      "vector": {
+        "ENRG": 18,
+        "AFFIL": 84,
+        "TALK": 78,
+        "FOCUS": 42,
+        "MOVE": 8,
+        "SPONT": 22
+      },
+      "min_people": 1,
+      "max_people": 3,
+      "chip": "#B58BFF",
+      "ground": {
+        "top_glow": "#260C55",
+        "bottom_glow": "#FFC247",
+        "bottom_glow_alpha": 0.13,
+        "base": "#08050D",
+        "css": "radial-gradient(84% 44% at 50% 8%, #260C55, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #FFC24722, rgba(0,0,0,0) 70%), #08050D",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "cosy",
+      "line": "Two or three people, low light, nothing rushed."
+    },
+    {
+      "id": "slow_steady",
+      "name": "Slow and Steady",
+      "chip_text": "SLOW AND STEADY",
+      "vector": {
+        "ENRG": 30,
+        "AFFIL": 62,
+        "TALK": 70,
+        "FOCUS": 36,
+        "MOVE": 18,
+        "SPONT": 36
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#7FA88C",
+      "ground": {
+        "top_glow": "#2A372E",
+        "bottom_glow": "#24E0FF",
+        "bottom_glow_alpha": 0.13,
+        "base": "#080A09",
+        "css": "radial-gradient(84% 44% at 50% 8%, #2A372E, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #24E0FF22, rgba(0,0,0,0) 70%), #080A09",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "calm",
+      "line": "Calm, sat down, a couple of places at most."
+    },
+    {
+      "id": "the_wander",
+      "name": "The Wander",
+      "chip_text": "THE WANDER",
+      "vector": {
+        "ENRG": 46,
+        "AFFIL": 62,
+        "TALK": 72,
+        "FOCUS": 24,
+        "MOVE": 56,
+        "SPONT": 86
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#3BD1A0",
+      "ground": {
+        "top_glow": "#1A4738",
+        "bottom_glow": "#FF2E7A",
+        "bottom_glow_alpha": 0.13,
+        "base": "#060B0A",
+        "css": "radial-gradient(84% 44% at 50% 8%, #1A4738, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #FF2E7A22, rgba(0,0,0,0) 70%), #060B0A",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "wandering",
+      "line": "Keep moving, keep talking, see where it goes."
+    },
+    {
+      "id": "floor_first",
+      "name": "Floor First",
+      "chip_text": "FLOOR FIRST",
+      "vector": {
+        "ENRG": 84,
+        "AFFIL": 50,
+        "TALK": 18,
+        "FOCUS": 46,
+        "MOVE": 95,
+        "SPONT": 60
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#FF6AD5",
+      "ground": {
+        "top_glow": "#550C40",
+        "bottom_glow": "#24E0FF",
+        "bottom_glow_alpha": 0.13,
+        "base": "#0D050B",
+        "css": "radial-gradient(84% 44% at 50% 8%, #550C40, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #24E0FF22, rgba(0,0,0,0) 70%), #0D050B",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "dancing",
+      "line": "On your feet from the first stop."
+    },
+    {
+      "id": "meet_the_room",
+      "name": "Meet the Room",
+      "chip_text": "MEET THE ROOM",
+      "vector": {
+        "ENRG": 60,
+        "AFFIL": 10,
+        "TALK": 56,
+        "FOCUS": 30,
+        "MOVE": 42,
+        "SPONT": 66
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#24A8FF",
+      "ground": {
+        "top_glow": "#0C3855",
+        "bottom_glow": "#FFC247",
+        "bottom_glow_alpha": 0.13,
+        "base": "#050A0D",
+        "css": "radial-gradient(84% 44% at 50% 8%, #0C3855, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #FFC24722, rgba(0,0,0,0) 70%), #050A0D",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "sociable",
+      "line": "Out to meet people. Strangers by the end are not."
+    },
+    {
+      "id": "table_then_floor",
+      "name": "Table Then Floor",
+      "chip_text": "TABLE THEN FLOOR",
+      "vector": {
+        "ENRG": 70,
+        "AFFIL": 68,
+        "TALK": 46,
+        "FOCUS": 40,
+        "MOVE": 66,
+        "SPONT": 28
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#E86A4A",
+      "ground": {
+        "top_glow": "#4D2014",
+        "bottom_glow": "#7A5CFF",
+        "bottom_glow_alpha": 0.13,
+        "base": "#0C0706",
+        "css": "radial-gradient(84% 44% at 50% 8%, #4D2014, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #7A5CFF22, rgba(0,0,0,0) 70%), #0C0706",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "building",
+      "line": "Dinner first, then it builds. The classic two-stop."
+    },
+    {
+      "id": "quiet_crowd",
+      "name": "The Quiet Crowd",
+      "chip_text": "THE QUIET CROWD",
+      "vector": {
+        "ENRG": 38,
+        "AFFIL": 55,
+        "TALK": 58,
+        "FOCUS": 72,
+        "MOVE": 20,
+        "SPONT": 50
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#6E8BFF",
+      "ground": {
+        "top_glow": "#0C1B55",
+        "bottom_glow": "#FFC247",
+        "bottom_glow_alpha": 0.13,
+        "base": "#05070D",
+        "css": "radial-gradient(84% 44% at 50% 8%, #0C1B55, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #FFC24722, rgba(0,0,0,0) 70%), #05070D",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "absorbed",
+      "line": "Sat down, calm, and all watching the same thing."
+    },
+    {
+      "id": "open_air",
+      "name": "Open Air",
+      "chip_text": "OPEN AIR",
+      "vector": {
+        "ENRG": 50,
+        "AFFIL": 68,
+        "TALK": 70,
+        "FOCUS": 28,
+        "MOVE": 66,
+        "SPONT": 56
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#8BD84A",
+      "ground": {
+        "top_glow": "#2E4819",
+        "bottom_glow": "#24E0FF",
+        "bottom_glow_alpha": 0.13,
+        "base": "#090C06",
+        "css": "radial-gradient(84% 44% at 50% 8%, #2E4819, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #24E0FF22, rgba(0,0,0,0) 70%), #090C06",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "breezy",
+      "line": "A lawn, a terrace, moving about, talking."
+    },
+    {
+      "id": "the_regulars",
+      "name": "The Regulars",
+      "chip_text": "THE REGULARS",
+      "vector": {
+        "ENRG": 46,
+        "AFFIL": 80,
+        "TALK": 62,
+        "FOCUS": 52,
+        "MOVE": 20,
+        "SPONT": 14
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#B9A27A",
+      "ground": {
+        "top_glow": "#3C3325",
+        "bottom_glow": "#FF2E7A",
+        "bottom_glow_alpha": 0.13,
+        "base": "#0A0908",
+        "css": "radial-gradient(84% 44% at 50% 8%, #3C3325, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #FF2E7A22, rgba(0,0,0,0) 70%), #0A0908",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "familiar",
+      "line": "The usual place, the usual people."
+    },
+    {
+      "id": "anything_goes",
+      "name": "Anything Goes",
+      "chip_text": "ANYTHING GOES",
+      "vector": {
+        "ENRG": 60,
+        "AFFIL": 52,
+        "TALK": 52,
+        "FOCUS": 55,
+        "MOVE": 54,
+        "SPONT": 48
+      },
+      "min_people": 1,
+      "max_people": 8,
+      "chip": "#FF2E7A",
+      "ground": {
+        "top_glow": "#5A1830",
+        "bottom_glow": "#FFC247",
+        "bottom_glow_alpha": 0.13,
+        "base": "#0C0709",
+        "css": "radial-gradient(84% 44% at 50% 8%, #5A1830, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #FFC24722, rgba(0,0,0,0) 70%), #0C0709",
+        "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+      },
+      "read": "open",
+      "line": "No strong pull in any direction. The night decides."
+    }
+  ],
+  "before_lock": {
+    "chip_text": "◌ THE BLEND SETTLES WHEN THE PLAN LOCKS",
+    "ground": {
+      "top_glow": "#17161E",
+      "bottom_glow": "#FFFFFF",
+      "bottom_glow_alpha": 0.06,
+      "base": "#08080C",
+      "css": "radial-gradient(84% 44% at 50% 8%, #17161E, rgba(0,0,0,0) 64%), radial-gradient(70% 34% at 50% 96%, #FFFFFF10, rgba(0,0,0,0) 70%), #08080C",
+      "grain": "white dots 0.5 px, 3 px grid, opacity 5.5%"
+    }
+  },
+  "activity_line": "THE BLEND STYLE OF THE NIGHT IS NOW: {CHIP_TEXT}",
+  "just_changed": "{CHIP_TEXT} · JUST CHANGED  (gold border and gold text for 30 seconds)"
+}

@@ -1,0 +1,33 @@
+{
+  "_about": "One clause per pole. The description on the vibe screen is: clause of the first factor, then \", and \" and the clause of the second factor, then \".\". Capitalise the first letter. A single name uses only the first clause.",
+  "clauses": {
+    "ENRG": [
+      "you are not chasing the peak",
+      "you are going until it is over"
+    ],
+    "AFFIL": [
+      "you came to meet the room",
+      "you came with your people and you are staying with them"
+    ],
+    "TALK": [
+      "you would rather it got loud enough to stop talking",
+      "you want somewhere you can actually hear each other"
+    ],
+    "FOCUS": [
+      "you do not need anything on — you are the event",
+      "you want something to watch, and to be near it"
+    ],
+    "MOVE": [
+      "you will find a good table and keep it",
+      "you will be on your feet before midnight"
+    ],
+    "SPONT": [
+      "it was booked on Tuesday",
+      "you will decide where you are going once you are already out"
+    ]
+  },
+  "example": {
+    "name": "Last-Minute Climber",
+    "text": "You will decide where you are going once you are already out, and you are going until it is over."
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "_about": "Words for the search bar in the venue sheet of the builder (Section 10). A word can be a preference, a shape word, a price word or a distance word. Anything else is matched against venue names (start of a word first, then anywhere). Search only FILTERS; the preset still decides the order.",
+  "chips": [
+    "SCENIC",
+    "LOUD",
+    "CHEAP",
+    "LIVE MUSIC",
+    "WALKABLE",
+    "LATE"
+  ],
+  "phrases": [
+    {
+      "words": [
+        "scenic",
+        "view",
+        "pretty",
+        "beautiful",
+        "rooftop",
+        "terrace"
+      ],
+      "filter": [
+        "SCEN",
+        ">=",
+        60
+      ],
+      "label": "SCENIC"
+    },
+    {
+      "words": [
+        "live music",
+        "live",
+        "band",
+        "gig",
+        "music"
+      ],
+      "filter": [
+        "LIVE",
+        ">=",
+        60
+      ],
+      "label": "LIVE MUSIC"
+    },
+    {
+      "words": [
+        "food",
+        "dinner",
+        "eat",
+        "hungry",
+        "dessert"
+      ],
+      "filter": [
+        "FOOD",
+        ">=",
+        60
+      ],
+      "label": "FOOD"
+    },
+    {
+      "words": [
+        "fancy",
+        "classy",
+        "dressed up",
+        "cocktails",
+        "polished"
+      ],
+      "filter": [
+        "POL",
+        ">=",
+        60
+      ],
+      "label": "POLISHED"
+    },
+    {
+      "words": [
+        "late",
+        "open late",
+        "after hours"
+      ],
+      "filter": [
+        "LATE",
+        ">=",
+        60
+      ],
+      "label": "LATE"
+    },
+    {
+      "words": [
+        "new",
+        "hidden",
+        "different",
+        "secret"
+      ],
+      "filter": [
+        "NOV",
+        ">=",
+        60
+      ],
+      "label": "NEW"
+    },
+    {
+      "words": [
+        "games",
+        "pool",
+        "darts",
+        "board games",
+        "bowling"
+      ],
+      "filter": [
+        "GAMES",
+        ">=",
+        60
+      ],
+      "label": "GAMES"
+    },
+    {
+      "words": [
+        "heritage",
+        "old",
+        "historic",
+        "history"
+      ],
+      "filter": [
+        "HERIT",
+        ">=",
+        60
+      ],
+      "label": "HERITAGE"
+    },
+    {
+      "words": [
+        "loud",
+        "party",
+        "dance",
+        "dancing"
+      ],
+      "filter": [
+        "LOUDNESS",
+        ">=",
+        65
+      ],
+      "label": "LOUD"
+    },
+    {
+      "words": [
+        "quiet",
+        "calm",
+        "chill",
+        "talk"
+      ],
+      "filter": [
+        "LOUDNESS",
+        "<=",
+        35
+      ],
+      "label": "QUIET"
+    },
+    {
+      "words": [
+        "packed",
+        "busy",
+        "crowded"
+      ],
+      "filter": [
+        "CROWD",
+        ">=",
+        70
+      ],
+      "label": "PACKED"
+    },
+    {
+      "words": [
+        "empty",
+        "not busy",
+        "quiet crowd"
+      ],
+      "filter": [
+        "CROWD",
+        "<=",
+        30
+      ],
+      "label": "EMPTY"
+    },
+    {
+      "words": [
+        "cheap",
+        "budget",
+        "affordable"
+      ],
+      "filter": [
+        "price",
+        "<=",
+        1
+      ],
+      "label": "CHEAP"
+    },
+    {
+      "words": [
+        "walkable",
+        "walking",
+        "nearby",
+        "close"
+      ],
+      "filter": [
+        "distance_km",
+        "<=",
+        1.0
+      ],
+      "label": "WALKABLE"
+    }
+  ],
+  "result_line": "{N} MATCHES FOR {LABEL} · RANKED INSIDE {PRESET NAME}",
+  "list_label": "MORE {LABEL} PLACES",
+  "no_result": "Nothing matches that. Try another word, or add your own place."
+}

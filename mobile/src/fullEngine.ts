@@ -11,6 +11,10 @@ export type PreferenceCard = { id: string; factor: Preference; title: string; su
 export type PreferenceState = { queue: PreferenceCard[]; cursor: number; answers: Record<string, PreferenceAction>; readings: Partial<Record<Preference, PreferenceReading>>; sense?: 'classy' | 'current' | 'both'; stage: 'deck' | 'sense' | 'done' };
 export type AssessmentState = { queue: Card[]; cursor: number; history: string[]; exposures: Exposure[]; answers: Record<string, Action>; scores: Partial<Record<Factor, number>>; forcedChoice?: [Factor, Factor]; chosenTop?: Factor; paused: boolean; awayPrompt: boolean; awayStartCardId?: string; completed: boolean };
 
+// The vibe deck is six factors: each starts with one card, and a mild answer
+// can add that factor's partner card. This keeps the deck between 6 and 12.
+export const VIBE_ASSESSMENT_FACTORS = factors.filter((factor) => factor !== 'GAMES');
+
 export const VIBE_CARDS: Card[] = factors.flatMap((factor) => [
   { id: `V-${factor}-A`, factor, side: 'A' as const },
   { id: `V-${factor}-B`, factor, side: 'B' as const },
@@ -25,6 +29,7 @@ export const PREFERENCE_CARDS: PreferenceCard[] = [
   { id: 'P-SCEN', factor: 'SCEN', title: 'A beautiful room', subtitle: 'The light, the table, the walls, and the details you notice.' },
   { id: 'P-NOV', factor: 'NOV', title: 'An unmarked door', subtitle: 'Somewhere new, with a corner you have not found before.' },
   { id: 'P-HERIT', factor: 'HERIT', title: 'An old building', subtitle: 'A place with a past, materials, and a story in the walls.' },
+  { id: 'P-GAMES', factor: 'GAMES', title: 'Something to play', subtitle: 'A pool table, a board, or a reason to lean into the room together.' },
 ];
 export function createPreferences(): PreferenceState { return { queue: PREFERENCE_CARDS, cursor: 0, answers: {}, readings: {}, stage: 'deck' }; }
 export function currentPreference(state: PreferenceState): PreferenceCard | undefined { return state.stage === 'deck' ? state.queue[state.cursor] : undefined; }
@@ -35,7 +40,7 @@ export function choosePreferenceSense(state: PreferenceState, sense: 'classy' | 
 
 export function createAssessment(): AssessmentState {
   // One opening exposure per factor. Partners are inserted only after a soft answer.
-  return { queue: factors.map((factor) => VIBE_CARDS.find((card) => card.factor === factor && card.side === 'A')!), cursor: 0, history: [], exposures: [], answers: {}, scores: {}, paused: false, awayPrompt: false, completed: false };
+  return { queue: VIBE_ASSESSMENT_FACTORS.map((factor) => VIBE_CARDS.find((card) => card.factor === factor && card.side === 'A')!), cursor: 0, history: [], exposures: [], answers: {}, scores: {}, paused: false, awayPrompt: false, completed: false };
 }
 
 function partner(card: Card): Card { return VIBE_CARDS.find((candidate) => candidate.factor === card.factor && candidate.side !== card.side)!; }
@@ -92,7 +97,7 @@ export function answerCard(state: AssessmentState, action: Action, now = Date.no
   }
   const scores = { ...state.scores, [card.factor]: scorePair(queue, exposures, answers, card.factor) };
   const nextCursor = state.cursor + 1;
-  const completed = nextCursor >= queue.length || Object.keys(scores).length === factors.length && Object.keys(answers).length >= 7;
+  const completed = nextCursor >= queue.length || Object.keys(scores).length === VIBE_ASSESSMENT_FACTORS.length && Object.keys(answers).length >= VIBE_ASSESSMENT_FACTORS.length;
   const forcedChoice = completed ? unresolvedTie(scores) : undefined;
   return { ...state, queue, cursor: Math.min(nextCursor, queue.length), history: [...state.history, card.id], exposures, answers, scores, completed: completed && !forcedChoice, forcedChoice };
 }
@@ -106,7 +111,7 @@ function scorePair(queue: Card[], exposures: Exposure[], answers: Record<string,
 }
 
 function unresolvedTie(scores: Partial<Record<Factor, number>>): [Factor, Factor] | undefined {
-  const ranked = factors.map((factor) => [factor, Math.abs((scores[factor] ?? 50) - 50)] as const).sort((a, b) => b[1] - a[1]);
+  const ranked = VIBE_ASSESSMENT_FACTORS.map((factor) => [factor, Math.abs((scores[factor] ?? 50) - 50)] as const).sort((a, b) => b[1] - a[1]);
   return ranked[0] && ranked[1] && ranked[0][1] === ranked[1][1] ? [ranked[0][0], ranked[1][0]] : undefined;
 }
 

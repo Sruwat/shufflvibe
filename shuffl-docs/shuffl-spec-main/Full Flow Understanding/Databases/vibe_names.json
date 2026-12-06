@@ -1,0 +1,84 @@
+{
+  "_about": "Word tables for the daily vibe name. A name is never hand-written: it is always composed from these tables (Back End Logic, \"The vibe\"). pole 0 = low, pole 1 = high.",
+  "STICKY": 15,
+  "SECOND_MIN": 20,
+  "first_word": {
+    "ENRG": [
+      "Low-Key",
+      "Peak"
+    ],
+    "AFFIL": [
+      "Mingling",
+      "Inner-Circle"
+    ],
+    "TALK": [
+      "Loud",
+      "Talking"
+    ],
+    "FOCUS": [
+      "Headline",
+      "Front-Row"
+    ],
+    "MOVE": [
+      "Seated",
+      "Moving"
+    ],
+    "SPONT": [
+      "Locked-In",
+      "Last-Minute"
+    ]
+  },
+  "second_word": {
+    "ENRG": [
+      "Slow-Burner",
+      "Climber"
+    ],
+    "AFFIL": [
+      "Mingler",
+      "Insider"
+    ],
+    "TALK": [
+      "Noise-Seeker",
+      "Table-Talker"
+    ],
+    "FOCUS": [
+      "Headliner",
+      "Front-Rower"
+    ],
+    "MOVE": [
+      "Sitter",
+      "Floor-Filler"
+    ],
+    "SPONT": [
+      "Planner",
+      "Wildcard"
+    ]
+  },
+  "single": {
+    "ENRG": [
+      "Slow Burner",
+      "Night Climber"
+    ],
+    "AFFIL": [
+      "Room Worker",
+      "Inner Circle"
+    ],
+    "TALK": [
+      "Noise Seeker",
+      "Table Talker"
+    ],
+    "FOCUS": [
+      "Headline Act",
+      "Front Row"
+    ],
+    "MOVE": [
+      "Sitter",
+      "Floor Filler"
+    ],
+    "SPONT": [
+      "Locked In",
+      "Wild Card"
+    ]
+  },
+  "display": "Shown in capital letters everywhere (LAST-MINUTE CLIMBER)."
+}

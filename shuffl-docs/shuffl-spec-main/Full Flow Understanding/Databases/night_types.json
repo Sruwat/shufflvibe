@@ -1,0 +1,289 @@
+{
+  "_about": "The options on the Tune screen (Section 14). The first five are the boxes on the screen. The other night types and the place types are found with SEARCH FOR MORE. A night FITS a night type when its room vector is >= 65 on that factor (high) or <= 35 (low), or when that factor is split. A night FITS a place type when any of its stops has that preference >= 60.",
+  "fit": {
+    "high": ">= 65",
+    "low": "<= 35",
+    "split": "fits both poles",
+    "place": "any stop >= 60"
+  },
+  "max_selected": 3,
+  "default_boxes": [
+    "until_its_over",
+    "something_on",
+    "on_our_feet",
+    "just_our_people",
+    "somewhere_we_can_hear"
+  ],
+  "options": [
+    {
+      "id": "until_its_over",
+      "label": "GOING UNTIL IT'S OVER",
+      "kind": "night",
+      "factor": "ENRG",
+      "pole": "high",
+      "opposite": "an_easy_one",
+      "picture": "rising diagonal lines, orange on dark orange",
+      "search": [
+        "late",
+        "hard",
+        "big night",
+        "all night"
+      ]
+    },
+    {
+      "id": "something_on",
+      "label": "SOMETHING ON",
+      "kind": "night",
+      "factor": "FOCUS",
+      "pole": "high",
+      "opposite": "no_act_just_us",
+      "picture": "a spotlight cone on dark green",
+      "search": [
+        "gig",
+        "band",
+        "show",
+        "set",
+        "match"
+      ]
+    },
+    {
+      "id": "on_our_feet",
+      "label": "ON OUR FEET",
+      "kind": "night",
+      "factor": "MOVE",
+      "pole": "high",
+      "opposite": "a_table_we_keep",
+      "picture": "motion streaks, violet",
+      "search": [
+        "dancing",
+        "dance",
+        "floor"
+      ]
+    },
+    {
+      "id": "just_our_people",
+      "label": "JUST OUR PEOPLE",
+      "kind": "night",
+      "factor": "AFFIL",
+      "pole": "high",
+      "opposite": "meeting_the_room",
+      "picture": "a small group of dots in a circle",
+      "search": [
+        "friends",
+        "our people",
+        "private"
+      ]
+    },
+    {
+      "id": "somewhere_we_can_hear",
+      "label": "SOMEWHERE WE CAN HEAR",
+      "kind": "night",
+      "factor": "TALK",
+      "pole": "high",
+      "opposite": "a_loud_night",
+      "picture": "quiet rings, teal",
+      "search": [
+        "quiet",
+        "talk",
+        "conversation"
+      ]
+    },
+    {
+      "id": "a_loud_night",
+      "label": "A LOUD NIGHT",
+      "kind": "night",
+      "factor": "TALK",
+      "pole": "low",
+      "opposite": "somewhere_we_can_hear",
+      "picture": "speaker bars",
+      "search": [
+        "loud",
+        "noise",
+        "bass"
+      ]
+    },
+    {
+      "id": "a_table_we_keep",
+      "label": "A TABLE WE KEEP",
+      "kind": "night",
+      "factor": "MOVE",
+      "pole": "low",
+      "opposite": "on_our_feet",
+      "picture": "a round table seen from above",
+      "search": [
+        "table",
+        "sit",
+        "seated"
+      ]
+    },
+    {
+      "id": "no_act_just_us",
+      "label": "NO ACT, JUST US",
+      "kind": "night",
+      "factor": "FOCUS",
+      "pole": "low",
+      "opposite": "something_on",
+      "picture": "faces in a ring, no stage",
+      "search": [
+        "no act",
+        "just us"
+      ]
+    },
+    {
+      "id": "an_easy_one",
+      "label": "AN EASY ONE",
+      "kind": "night",
+      "factor": "ENRG",
+      "pole": "low",
+      "opposite": "until_its_over",
+      "picture": "a soft low moon",
+      "search": [
+        "easy",
+        "chill",
+        "calm",
+        "quiet"
+      ]
+    },
+    {
+      "id": "already_booked",
+      "label": "ALREADY BOOKED",
+      "kind": "night",
+      "factor": "SPONT",
+      "pole": "low",
+      "opposite": "decide_as_we_go",
+      "picture": "a clock face",
+      "search": [
+        "booked",
+        "plan",
+        "planned"
+      ]
+    },
+    {
+      "id": "decide_as_we_go",
+      "label": "DECIDE AS WE GO",
+      "kind": "night",
+      "factor": "SPONT",
+      "pole": "high",
+      "opposite": "already_booked",
+      "picture": "a winding dotted path",
+      "search": [
+        "spontaneous",
+        "last minute",
+        "no plan"
+      ]
+    },
+    {
+      "id": "meeting_the_room",
+      "label": "MEETING THE ROOM",
+      "kind": "night",
+      "factor": "AFFIL",
+      "pole": "low",
+      "opposite": "just_our_people",
+      "picture": "scattered dots turning to each other",
+      "search": [
+        "meet people",
+        "social",
+        "mingle"
+      ]
+    },
+    {
+      "id": "place_food",
+      "label": "SOMEWHERE TO EAT",
+      "kind": "place",
+      "preference": "FOOD",
+      "picture": "a plate from above",
+      "search": [
+        "food",
+        "eat",
+        "dinner"
+      ]
+    },
+    {
+      "id": "place_live",
+      "label": "LIVE MUSIC",
+      "kind": "place",
+      "preference": "LIVE",
+      "picture": "a microphone",
+      "search": [
+        "live",
+        "music",
+        "band"
+      ]
+    },
+    {
+      "id": "place_pol",
+      "label": "DRESSED UP",
+      "kind": "place",
+      "preference": "POL",
+      "picture": "a cocktail glass",
+      "search": [
+        "dressed",
+        "fancy",
+        "classy"
+      ]
+    },
+    {
+      "id": "place_late",
+      "label": "OPEN LATE",
+      "kind": "place",
+      "preference": "LATE",
+      "picture": "a crescent moon",
+      "search": [
+        "late",
+        "open late",
+        "after hours"
+      ]
+    },
+    {
+      "id": "place_scen",
+      "label": "SOMEWHERE GOOD-LOOKING",
+      "kind": "place",
+      "preference": "SCEN",
+      "picture": "a city skyline",
+      "search": [
+        "view",
+        "rooftop",
+        "pretty",
+        "scenic"
+      ]
+    },
+    {
+      "id": "place_nov",
+      "label": "SOMEWHERE NEW",
+      "kind": "place",
+      "preference": "NOV",
+      "picture": "a compass",
+      "search": [
+        "new",
+        "hidden",
+        "different"
+      ]
+    },
+    {
+      "id": "place_games",
+      "label": "SOMETHING TO PLAY",
+      "kind": "place",
+      "preference": "GAMES",
+      "picture": "dice",
+      "search": [
+        "games",
+        "pool",
+        "darts",
+        "board games"
+      ]
+    },
+    {
+      "id": "place_herit",
+      "label": "AN OLD ROOM",
+      "kind": "place",
+      "preference": "HERIT",
+      "picture": "an arch",
+      "search": [
+        "old",
+        "heritage",
+        "history"
+      ]
+    }
+  ],
+  "count_rule": "The small number on each box = how many listed nights tonight fit that option."
+}

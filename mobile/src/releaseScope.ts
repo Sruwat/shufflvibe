@@ -18,7 +18,7 @@ export function assertReleaseScope(): void {
   if (!isProductionBuild()) return;
   if (process.env.EXPO_PUBLIC_RELEASE_SCOPE?.trim() !== RELEASE_SCOPE.name) {
     throw new Error(
-      `SHUFFL release scope is not configured for ${RELEASE_SCOPE.name}. Set EXPO_PUBLIC_RELEASE_SCOPE=mvp before shipping.`,
+      `SHFFL release scope is not configured for ${RELEASE_SCOPE.name}. Set EXPO_PUBLIC_RELEASE_SCOPE=mvp before shipping.`,
     );
   }
 }

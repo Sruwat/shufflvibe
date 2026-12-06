@@ -1,6 +1,4 @@
 const { spawn } = require('node:child_process');
-const fs = require('node:fs');
-const path = require('node:path');
 
 // Remove stale proxy variables only for Expo/ngrok. Keep the user's global
 // environment unchanged for other tools.
@@ -10,33 +8,37 @@ for (const key of [
   'http_proxy', 'https_proxy', 'all_proxy',
 ]) delete env[key];
 
-// Use Expo's legacy ngrok tunnel for Expo Go QR links. Expo SDK 57's
-// account-signed on.expo.app tunnel can return a relative bundle URL that
-// Expo Go resolves incorrectly as http://host:8081 on remote iOS devices.
-delete env.EXPO_UNSTABLE_TUNNEL_V2;
+// Use Expo's current account-signed tunnel for Expo Go QR links. The legacy
+// bundled ngrok agent is no longer accepted by the ngrok service.
+env.EXPO_UNSTABLE_TUNNEL_V2 = '1';
 
-// @expo/ngrok returns an exp.direct URL without an explicit public port.
-// Expo Go then assumes Metro's local port (8081), producing:
-//   http://<host>.exp.direct:8081
-// The public ngrok HTTP endpoint is port 80, so make that explicit in the
-// URL creator used by Expo CLI. Re-apply this small compatibility patch after
-// dependency reinstalls as well.
-const urlCreator = path.join(
-  process.cwd(),
-  'node_modules', 'expo', 'node_modules', '@expo', 'cli', 'build',
-  'src', 'start', 'server', 'UrlCreator.js'
-);
-if (fs.existsSync(urlCreator)) {
-  const source = fs.readFileSync(urlCreator, 'utf8');
-  const patched = source.replace(
-    'port: parsed.port,\n            hostname: parsed.hostname,',
-    "port: parsed.port || '80',\n            hostname: parsed.hostname,"
-  );
-  if (patched !== source) fs.writeFileSync(urlCreator, patched, 'utf8');
+// Keep the public launcher deterministic even when a developer has a stale
+// .env.local pointing at an unavailable tunnel. These flags are consumed here
+// and never forwarded to Expo's argument parser.
+const launchArgs = process.argv.slice(2);
+const demoIndex = launchArgs.indexOf('--demo');
+if (demoIndex !== -1) {
+  launchArgs.splice(demoIndex, 1);
+  env.EXPO_PUBLIC_DEMO_MODE = '1';
+  env.EXPO_PUBLIC_API_URL = '';
+}
+const auditIndex = launchArgs.indexOf('--audit');
+if (auditIndex !== -1) {
+  launchArgs.splice(auditIndex, 1);
+  env.EXPO_PUBLIC_AUDIT_MODE = '1';
+}
+const apiArgIndex = launchArgs.findIndex((arg) => arg === '--api-url' || arg.startsWith('--api-url='));
+if (apiArgIndex !== -1) {
+  const apiArg = launchArgs[apiArgIndex];
+  const apiUrl = apiArg === '--api-url' ? launchArgs[apiArgIndex + 1] : apiArg.slice('--api-url='.length);
+  launchArgs.splice(apiArgIndex, apiArg === '--api-url' ? 2 : 1);
+  if (!apiUrl) throw new Error('--api-url requires a URL or an empty value');
+  env.EXPO_PUBLIC_API_URL = apiUrl;
+  env.EXPO_PUBLIC_DEMO_MODE = '0';
 }
 
 const expoCli = require.resolve('expo/bin/cli');
-const child = spawn(process.execPath, [expoCli, 'start', '--tunnel', '--go', ...process.argv.slice(2)], {
+const child = spawn(process.execPath, [expoCli, 'start', '--tunnel', '--go', ...launchArgs], {
   cwd: process.cwd(),
   env,
   stdio: 'inherit',

@@ -1,0 +1,111 @@
+{
+  "_about": "What a person would do to a night. Used for the gold star in JOIN WITH FRIENDS (Section 15) and for the first sentence on a Best Matches card (Section 16). Only good things are written. If no line fits, there is no star and no sentence.",
+  "margin": 8,
+  "slot_in_at": 93,
+  "lines": [
+    {
+      "id": "slot_in",
+      "text": "{They_d} slot straight into this",
+      "card": "{They_d} slot straight into this room."
+    },
+    {
+      "id": "talk_up",
+      "factor": "TALK",
+      "direction": 1,
+      "compare": "top",
+      "text": "{They_d} out-talk everyone in there",
+      "card": "{They_d} get this room talking."
+    },
+    {
+      "id": "enrg_up",
+      "factor": "ENRG",
+      "direction": 1,
+      "compare": "mean",
+      "text": "{They_d} set the pace",
+      "card": "{They_d} take this night up a level."
+    },
+    {
+      "id": "move_up",
+      "factor": "MOVE",
+      "direction": 1,
+      "compare": "mean",
+      "text": "{They_d} get this room on the floor",
+      "card": "{They_d} get this room on the floor."
+    },
+    {
+      "id": "move_down",
+      "factor": "MOVE",
+      "direction": -1,
+      "compare": "mean",
+      "text": "{They_d} hold the table",
+      "card": "{They_d} hold the table for everyone."
+    },
+    {
+      "id": "affil_down",
+      "factor": "AFFIL",
+      "direction": -1,
+      "compare": "mean",
+      "text": "{They_d} work the room",
+      "card": "{They_d} work the room for all of you."
+    },
+    {
+      "id": "affil_up",
+      "factor": "AFFIL",
+      "direction": 1,
+      "compare": "mean",
+      "text": "{They_d} keep the table together",
+      "card": "{They_d} keep this group together."
+    },
+    {
+      "id": "focus_up",
+      "factor": "FOCUS",
+      "direction": 1,
+      "compare": "mean",
+      "text": "{They_d} be down the front",
+      "card": "{They_d} find the thing worth watching."
+    },
+    {
+      "id": "focus_down",
+      "factor": "FOCUS",
+      "direction": -1,
+      "compare": "mean",
+      "text": "{They_d} be the main event",
+      "card": "{They_d} be the main event."
+    },
+    {
+      "id": "spont_up",
+      "factor": "SPONT",
+      "direction": 1,
+      "compare": "mean",
+      "text": "{They_d} be the one who changes the plan",
+      "card": "{They_d} keep the night open."
+    },
+    {
+      "id": "spont_down",
+      "factor": "SPONT",
+      "direction": -1,
+      "compare": "mean",
+      "text": "{They_d} be the one who books",
+      "card": "{They_d} keep the night on time."
+    },
+    {
+      "id": "enrg_down",
+      "factor": "ENRG",
+      "direction": -1,
+      "compare": "mean",
+      "text": "{They_d} be the reason it stays easy",
+      "card": "{They_d} keep it easy."
+    },
+    {
+      "id": "talk_down",
+      "factor": "TALK",
+      "direction": -1,
+      "compare": "mean",
+      "text": "{They} wouldn't mind at all if it got loud",
+      "card": "{They} won't mind at all when it gets loud."
+    }
+  ],
+  "card_detail": "{FACTOR} {mean} across the {count} of you, and {they} {are} {value}.",
+  "card_detail_note": "Second sentence on a Best Matches card (grey). {FACTOR} is the factor code, {mean} the rounded room mean, {count} a number word (two, three ... eight), {value} the person's score. Not used for slot_in.",
+  "star_note": "A star means the room gains something. No star is not a no — they are still selectable. The app simply has nothing to claim."
+}

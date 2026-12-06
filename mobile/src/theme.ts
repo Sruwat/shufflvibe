@@ -1,11 +1,12 @@
-/** SHUFFL Line-Up visual tokens. Cyan and amber are reserved for artwork/swipe semantics. */
+/** SHFFL visual tokens. Gold is reserved exclusively for promoted venues. */
 export const colors = {
   bg: '#060609',
-  surface: '#131318',
-  raised: '#1B1B23',
+  surface: '#0D0D12',
+  raised: '#0D0D12',
   pink: '#FF2E7A',
   cyan: '#24E0FF',
   amber: '#FFC247',
+  gold: '#FFC247',
   text: '#FBFAFF',
   muted: '#9C98AE',
   mutedDeep: '#6C6880',
@@ -23,4 +24,15 @@ export const colors = {
 } as const;
 
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 };
-export const radius = { sm: 14, md: 20, lg: 28 };
+export const radius = { button: 10, card: 16, sheet: 20, sm: 10, md: 16, lg: 20 };
+export const typography = {
+  display: 'BebasNeue',
+  title: 'BebasNeue',
+  question: 'Archivo900',
+  empty: 'Archivo800',
+  body: 'InstrumentSans',
+  bodyStrong: 'InstrumentSans600',
+  button: 'InstrumentSans700',
+  mono: 'PlexMono',
+  monoMedium: 'PlexMono500',
+} as const;

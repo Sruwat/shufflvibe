@@ -1,0 +1,104 @@
+{
+  "_about": "The rows of the ACTIVITY section on the night screen (Section 16). Normal rows disappear after 30 seconds (the last 5 seconds fade out). Pinned rows stay until the \"until\" condition. Names are bold. {stop} is the venue name of a stop. Only things that also have a permanent place may appear.",
+  "normal": [
+    {
+      "kind": "message_sent",
+      "text": "**{name}** sent a message"
+    },
+    {
+      "kind": "join_asked",
+      "text": "**{name}** asked to join",
+      "with_friends": "**{name}** asked to join with {n} friend{s}"
+    },
+    {
+      "kind": "joined",
+      "text": "**{name}** joined the night",
+      "blend_line": "THE BLEND STYLE OF THE NIGHT IS NOW: {BLEND}"
+    },
+    {
+      "kind": "reached_stop",
+      "text": "**{name}** reached {stop}"
+    },
+    {
+      "kind": "invite_sent",
+      "text": "**{name}** invited **{other}**"
+    },
+    {
+      "kind": "request_accepted",
+      "text": "**{name}** let **{other}** in"
+    },
+    {
+      "kind": "request_declined",
+      "text": "**{other}**'s request was not accepted"
+    },
+    {
+      "kind": "host_handover",
+      "text": "**{name}** is now the host"
+    },
+    {
+      "kind": "cohost_stepped_down",
+      "shown": false,
+      "note": "No row (Section 17)."
+    }
+  ],
+  "pinned": [
+    {
+      "kind": "call_running",
+      "text": "**{name}** started a call",
+      "button": "JOIN CALL",
+      "button_in_call": "RETURN",
+      "colour": "green",
+      "until": "the call ends"
+    },
+    {
+      "kind": "find_people",
+      "text": "Find people that match your vibe to join your night?",
+      "button": "FIND PEOPLE",
+      "colour": "pink outline",
+      "who": "host and co-hosts",
+      "until": "the user opened ADD PEOPLE once in this night, or the night has 5 people or more"
+    },
+    {
+      "kind": "camera_prompt",
+      "text": "**{stop} reached** · snap this memory?",
+      "button": "camera icon",
+      "colour": "gold outline",
+      "who": "only the user who arrived",
+      "until": "the user adds a picture to the gallery, or the night moves to the next stop"
+    },
+    {
+      "kind": "custom_arrival",
+      "text": "**{stop}** · are you here?",
+      "button": "I'M HERE",
+      "colour": "gold outline",
+      "who": "each member, at the start time of a custom stop",
+      "until": "tapped (then it becomes the camera prompt), or the next stop"
+    },
+    {
+      "kind": "location_off",
+      "text": "Turn on location to check in at **{stop}**",
+      "button": "TURN ON",
+      "colour": "grey outline",
+      "who": "members with location off, at the start time of each stop",
+      "until": "location is on, or the next stop"
+    },
+    {
+      "kind": "left",
+      "text": "**{name}** left the night",
+      "colour": "plain",
+      "who": "everybody else, only while the night is running",
+      "until": "the night moves to the next stop",
+      "blend_line": "THE BLEND STYLE OF THE NIGHT IS NOW: {BLEND}"
+    }
+  ],
+  "empty": {
+    "line": "Nothing has happened in the last 30 seconds.",
+    "small": "This clears itself — anything that matters has a button of its own."
+  },
+  "fires": {
+    "window_s": 30,
+    "none_below": 2,
+    "one_from": 2,
+    "two_from": 5
+  }
+}

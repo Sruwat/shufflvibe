@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "SHUFFL",
+    "name": "SHFFL",
     "slug": "shuffl-demo",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,12 +10,34 @@
       "expo-secure-store",
       "expo-image-picker",
       "expo-font",
-      "expo-status-bar"
+      "expo-web-browser",
+      "expo-status-bar",
+      "@livekit/react-native-expo-plugin",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow SH:FFL to share approximate presence during an active night."
+        }
+      ]
     ],
     "android": {
       "package": "com.shuffl.demo",
       "adaptiveIcon": {
         "backgroundColor": "#070A11"
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.shuffl.demo",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "b474902c-24ac-432c-bf94-3d24e140c828"
       }
     }
   }

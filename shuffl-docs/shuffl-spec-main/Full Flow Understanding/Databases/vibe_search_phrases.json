@@ -1,0 +1,146 @@
+{
+  "_about": "Words a user can type in the People search to find people by vibe (Section 23). Each phrase points to one pole of one factor. A person fits a high pole with a score >= 62 and a low pole with a score <= 38. Match the longest phrase first; use at most two phrases; two phrases must both fit. A word that is not here is searched as a username.",
+  "fit": {
+    "high": ">= 62",
+    "low": "<= 38"
+  },
+  "phrases": {
+    "ENRG_high": [
+      "peak",
+      "full on",
+      "going hard",
+      "wild",
+      "big night",
+      "messy",
+      "all night",
+      "late",
+      "out late",
+      "high energy",
+      "rowdy"
+    ],
+    "ENRG_low": [
+      "low-key",
+      "lowkey",
+      "chill",
+      "easy",
+      "quiet night",
+      "relaxed",
+      "slow",
+      "mellow",
+      "gentle"
+    ],
+    "AFFIL_high": [
+      "inner-circle",
+      "inner circle",
+      "my people",
+      "close friends",
+      "our table",
+      "private",
+      "just us",
+      "tight group"
+    ],
+    "AFFIL_low": [
+      "mingling",
+      "mingler",
+      "social",
+      "meet people",
+      "outgoing",
+      "friendly",
+      "works the room",
+      "new people",
+      "open"
+    ],
+    "TALK_high": [
+      "talking",
+      "talkative",
+      "chatty",
+      "conversation",
+      "good talker",
+      "deep chat",
+      "table talk",
+      "can hear each other"
+    ],
+    "TALK_low": [
+      "loud",
+      "noise",
+      "music loud",
+      "no talking",
+      "club",
+      "bass"
+    ],
+    "FOCUS_high": [
+      "front-row",
+      "front row",
+      "gigs",
+      "live music",
+      "something on",
+      "watching",
+      "a set",
+      "show"
+    ],
+    "FOCUS_low": [
+      "headline",
+      "we are the night",
+      "no act",
+      "nothing on",
+      "just us there"
+    ],
+    "MOVE_high": [
+      "moving",
+      "dancing",
+      "dancer",
+      "on the floor",
+      "floor-filler",
+      "up for dancing",
+      "on my feet"
+    ],
+    "MOVE_low": [
+      "seated",
+      "sitting",
+      "table",
+      "a good table",
+      "staying put"
+    ],
+    "SPONT_high": [
+      "last-minute",
+      "last minute",
+      "spontaneous",
+      "no plans",
+      "decide later",
+      "whatever happens",
+      "up for anything"
+    ],
+    "SPONT_low": [
+      "locked-in",
+      "locked in",
+      "planner",
+      "quiet planner",
+      "booked",
+      "organised",
+      "organized",
+      "plans ahead",
+      "on time"
+    ]
+  },
+  "compound_words": {
+    "chatty dancer": [
+      "TALK_high",
+      "MOVE_high"
+    ],
+    "quiet planner": [
+      "ENRG_low",
+      "SPONT_low"
+    ]
+  },
+  "suggestion_chips": [
+    "TALKATIVE",
+    "QUIET PLANNER",
+    "OUT LATE",
+    "CHATTY DANCER",
+    "DANCING",
+    "CHILL",
+    "MY PEOPLE",
+    "LAST MINUTE"
+  ],
+  "header_format": "{HIGH|LOW} {FACTOR} TODAY   and on the right   \"{typed}\" → {FACTOR}"
+}

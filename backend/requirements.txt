@@ -6,3 +6,7 @@ sqlalchemy>=2.0
 pymysql>=1.1
 openpyxl>=3.1
 python-multipart>=0.0.9
+# Optional production integrations. The API remains runnable without them and
+# returns an explicit configuration error when their credentials are absent.
+boto3>=1.34
+livekit-api>=0.7

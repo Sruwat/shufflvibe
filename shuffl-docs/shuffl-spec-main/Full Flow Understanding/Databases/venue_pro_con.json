@@ -1,0 +1,327 @@
+{
+  "_about": "The pro and con lines on venue cards in the builder (Section 10) and the FOR YOU lines in the venue pop-up (Section 11). All text is ours. Never show text from Google or any review site. A condition list is AND. Fields: the eight preferences, LOUDNESS, CROWD, price (1-4), time (early 19:00-21:30, late 21:30-00:30, after 00:30-03:00 = the planned time of the stop).",
+  "card_rule": "PRO: of all pros whose conditions hold, take the one whose \"for\" has the highest lean in the preset for this stop (or the highest host preference when the user builds by themselves). CON: the first con in list order whose conditions hold. If none holds, show no con line.",
+  "pros": [
+    {
+      "id": "quiet_early",
+      "for": "TALK",
+      "when": [
+        [
+          "LOUDNESS",
+          "<=",
+          35
+        ],
+        [
+          "time",
+          "==",
+          "early"
+        ]
+      ],
+      "text": "Quiet enough to actually hear each other at nine."
+    },
+    {
+      "id": "quiet",
+      "for": "TALK",
+      "when": [
+        [
+          "LOUDNESS",
+          "<=",
+          35
+        ]
+      ],
+      "text": "Quiet enough to hear each other all night."
+    },
+    {
+      "id": "food",
+      "for": "FOOD",
+      "when": [
+        [
+          "FOOD",
+          ">=",
+          75
+        ]
+      ],
+      "text": "The food is the point here, not an extra."
+    },
+    {
+      "id": "live",
+      "for": "LIVE",
+      "when": [
+        [
+          "LIVE",
+          ">=",
+          70
+        ]
+      ],
+      "text": "Something live most nights."
+    },
+    {
+      "id": "polish",
+      "for": "POL",
+      "when": [
+        [
+          "POL",
+          ">=",
+          75
+        ]
+      ],
+      "text": "A dressed-up room, and the drinks match it."
+    },
+    {
+      "id": "late",
+      "for": "LATE",
+      "when": [
+        [
+          "LATE",
+          ">=",
+          70
+        ]
+      ],
+      "text": "Still open when most places have closed."
+    },
+    {
+      "id": "scene",
+      "for": "SCEN",
+      "when": [
+        [
+          "SCEN",
+          ">=",
+          75
+        ]
+      ],
+      "text": "The room is a reason to come — it looks the part."
+    },
+    {
+      "id": "new",
+      "for": "NOV",
+      "when": [
+        [
+          "NOV",
+          ">=",
+          70
+        ]
+      ],
+      "text": "Not many people know it yet."
+    },
+    {
+      "id": "games",
+      "for": "GAMES",
+      "when": [
+        [
+          "GAMES",
+          ">=",
+          70
+        ]
+      ],
+      "text": "Something to play: a table, a board, a game."
+    },
+    {
+      "id": "heritage",
+      "for": "HERIT",
+      "when": [
+        [
+          "HERIT",
+          ">=",
+          70
+        ]
+      ],
+      "text": "An old building, and you can feel it."
+    },
+    {
+      "id": "loud",
+      "for": "MOVE",
+      "when": [
+        [
+          "LOUDNESS",
+          ">=",
+          75
+        ]
+      ],
+      "text": "Loud enough that nobody needs a reason to dance."
+    },
+    {
+      "id": "busy",
+      "for": "ENRG",
+      "when": [
+        [
+          "CROWD",
+          ">=",
+          70
+        ]
+      ],
+      "text": "Busy — you will not be the only ones there."
+    },
+    {
+      "id": "room",
+      "for": "TALK",
+      "when": [
+        [
+          "CROWD",
+          "<=",
+          30
+        ]
+      ],
+      "text": "You can always get a table."
+    },
+    {
+      "id": "cheap",
+      "for": "any",
+      "when": [
+        [
+          "price",
+          "<=",
+          1
+        ]
+      ],
+      "text": "Easy on the wallet."
+    }
+  ],
+  "cons": [
+    {
+      "id": "fills",
+      "when": [
+        [
+          "CROWD",
+          ">=",
+          75
+        ]
+      ],
+      "text": "Fills by ten — after that it is standing room."
+    },
+    {
+      "id": "too_loud",
+      "when": [
+        [
+          "LOUDNESS",
+          ">=",
+          80
+        ]
+      ],
+      "text": "Too loud to talk after eleven."
+    },
+    {
+      "id": "closes_early",
+      "when": [
+        [
+          "LATE",
+          "<=",
+          25
+        ],
+        [
+          "time",
+          "!=",
+          "early"
+        ]
+      ],
+      "text": "Closes early — better as a first stop."
+    },
+    {
+      "id": "pricey",
+      "when": [
+        [
+          "price",
+          ">=",
+          4
+        ]
+      ],
+      "text": "Expensive — worth it if you stay a while."
+    },
+    {
+      "id": "no_food",
+      "when": [
+        [
+          "FOOD",
+          "<=",
+          20
+        ]
+      ],
+      "text": "No real food — eat before or after."
+    },
+    {
+      "id": "empty_late",
+      "when": [
+        [
+          "CROWD",
+          "<=",
+          20
+        ],
+        [
+          "time",
+          "!=",
+          "early"
+        ]
+      ],
+      "text": "Can feel empty late in the night."
+    },
+    {
+      "id": "quiet_for_clubbing",
+      "when": [
+        [
+          "LOUDNESS",
+          "<=",
+          30
+        ],
+        [
+          "preset",
+          "==",
+          "pregame_clubbing"
+        ]
+      ],
+      "text": "Too quiet to get a night going."
+    }
+  ],
+  "who_to_bring": {
+    "_rule": "Venue pop-up, WHO TO BRING (Section 11). chem = pair percent, fit = friend preferences x venue (0-100).",
+    "lines": [
+      {
+        "when": "chem >= 70 and fit >= 60",
+        "text": "Good chemistry, and this is {their} kind of place."
+      },
+      {
+        "when": "chem >= 70 and fit < 50",
+        "text": "High chemistry — but this is not {their} kind of place."
+      },
+      {
+        "when": "chem < 70 and fit >= 60",
+        "text": "{They_d} love the place."
+      },
+      {
+        "when": "otherwise",
+        "text": "Worth asking."
+      }
+    ]
+  },
+  "for_you": {
+    "_rule": "Venue pop-up, FOR YOU (Section 11). Two pros and one con, chosen in this order. They compare the user's PREFERENCES with the venue (and, for one pro, the user's own past nights). Never the vibe.",
+    "pro_top_two": {
+      "when": "the user's two highest preferences (both >= 60) are both >= 60 at the venue",
+      "text": "Your two strongest preferences are the two this place is built on.",
+      "numbers": "{A} {va} · {B} {vb}"
+    },
+    "pro_one": {
+      "when": "a preference where the user >= 60 and the venue >= 60 (the one with the highest user x venue)",
+      "text": "You rate {words} highly, and this place is strong on it.",
+      "numbers": "{K} {v} · YOURS {u}"
+    },
+    "pro_history": {
+      "when": "the user has 3+ nights that ran, and |venue LOUDNESS - mean LOUDNESS of the user's first stops| <= 12, and this would be a first stop",
+      "text": "{Quiet|Loud} enough at nine, the way you usually start a night.",
+      "numbers": "MATCHES HOW YOU START A NIGHT"
+    },
+    "con": {
+      "when": "a preference where the user >= 60 and the venue <= 30 (the one with the biggest gap)",
+      "texts": {
+        "FOOD": "No real food, and you rate FOOD highly.",
+        "LIVE": "Nothing live, and you rate LIVE highly.",
+        "POL": "Not a dressed-up room, and you rate POLISH highly.",
+        "LATE": "Closes early, and you rate LATE highly.",
+        "SCEN": "Not much to look at, and you rate SCENE highly.",
+        "NOV": "Everybody knows this one, and you rate NOVELTY highly.",
+        "GAMES": "Nothing to play, and you rate GAMES highly.",
+        "HERIT": "A new building, and you rate HERITAGE highly."
+      },
+      "numbers": "{K} {v} AGAINST YOUR {u}"
+    },
+    "fallback": "If fewer than three lines qualify, show only those. If none qualifies, hide the FOR YOU section."
+  }
+}

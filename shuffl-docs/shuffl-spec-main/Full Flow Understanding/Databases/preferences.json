@@ -1,0 +1,79 @@
+{
+  "_about": "The eight preferences. Weights are relative (they sum to 124, not 100). The order of this list is the order on every screen. Each venue has a value 0-100 for each preference.",
+  "preferences": [
+    {
+      "code": "FOOD",
+      "name": "FOOD",
+      "words": "food",
+      "emoji": "🍜",
+      "codepoint": "U+1F35C",
+      "weight": 20,
+      "slider": "#FF2E7A"
+    },
+    {
+      "code": "LIVE",
+      "name": "LIVE",
+      "words": "live music",
+      "emoji": "🎵",
+      "codepoint": "U+1F3B5",
+      "weight": 18,
+      "slider": "#FF7A1A"
+    },
+    {
+      "code": "POL",
+      "name": "POLISH",
+      "words": "a dressed-up room",
+      "emoji": "✨",
+      "codepoint": "U+2728",
+      "weight": 18,
+      "slider": "#FFC247"
+    },
+    {
+      "code": "LATE",
+      "name": "LATE",
+      "words": "staying out late",
+      "emoji": "🌙",
+      "codepoint": "U+1F319",
+      "weight": 16,
+      "slider": "#7A5CFF"
+    },
+    {
+      "code": "SCEN",
+      "name": "SCENE",
+      "words": "a good-looking place",
+      "emoji": "👀",
+      "codepoint": "U+1F440",
+      "weight": 16,
+      "slider": "#3BD1A0"
+    },
+    {
+      "code": "NOV",
+      "name": "NOVELTY",
+      "words": "somewhere new",
+      "emoji": "🧭",
+      "codepoint": "U+1F9ED",
+      "weight": 14,
+      "slider": "#24E0FF"
+    },
+    {
+      "code": "GAMES",
+      "name": "GAMES",
+      "words": "something to play",
+      "emoji": "🎲",
+      "codepoint": "U+1F3B2",
+      "weight": 12,
+      "slider": "#C85CFF"
+    },
+    {
+      "code": "HERIT",
+      "name": "HERITAGE",
+      "words": "an old building",
+      "emoji": "🏛",
+      "codepoint": "U+1F3DB",
+      "weight": 10,
+      "slider": "#5C6BD6"
+    }
+  ],
+  "default_value": 50,
+  "in_common_rule": "In common: both people >= 60. They also like: the other person >= 60 and the viewer < 60."
+}

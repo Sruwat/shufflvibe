@@ -10,15 +10,15 @@ import {
 import * as SecureStore from "expo-secure-store";
 import { splitSecureStoreValue } from "./secureStoreChunks";
 import { Platform } from "react-native";
+import type { AuthUser, FullFlowReferenceData } from "./services";
+import { initialTabHistories, tabForScreen, type RootTab } from "./routeKernel";
 export type FeatureMode =
   | "venue"
   | "customOuting"
+  | "venuePicker"
   | "activePlan"
   | "arrival"
   | "feedback"
-  | "hostRoom"
-  | "joinRequests"
-  | "capsule"
   | "notifications"
   | "inbox"
   | "chat"
@@ -29,8 +29,22 @@ export type FeatureMode =
   | "settings"
   | "report"
   | "support"
-  | "joinRoom"
-  | "music";
+  | "music"
+  | "stories"
+  | "pinboard"
+  | "gathering"
+  | "blocked"
+  | "muted"
+  | "colourCard"
+  | "profileDark"
+  | "blockNight"
+  | "posts"
+  | "nowPlaying"
+  | "outNow"
+  | "invites"
+  | "nightViewing"
+  | "nightsEmpty"
+  | "flowStates";
 export type DemoRoomState = {
   id?: string;
   name: string;
@@ -50,6 +64,7 @@ export type DemoPlanState = {
   stops: string[];
   chemistry?: Record<string, unknown>;
 };
+export type NightLibraryEntry = DemoPlanState & { savedAt: string; roomId?: string };
 export type DemoCapsuleState = {
   id?: string;
   roomId?: string;
@@ -65,11 +80,13 @@ export type SkeletonState = {
   stopDurations: number[];
   updatedAt: string;
 };
-type Screen =
+export type NightFilters = { distance: string; budget: string; window: string; types: string[]; food: boolean; liveMusic: boolean; dressedUp: boolean };
+export type Screen =
   | "welcome"
   | "intro"
   | "login"
   | "profile"
+  | "preferenceOffer"
   | "preferenceIntro"
   | "preferences"
   | "instructions"
@@ -77,6 +94,8 @@ type Screen =
   | "assessment"
   | "reveal"
   | "discover"
+  | "people"
+  | "peopleSearch"
   | "playMenu"
   | "shuffl"
   | "search"
@@ -87,12 +106,20 @@ type Screen =
   | "feature";
 type State = {
   screen: Screen;
+  authMode: "signin" | "create";
   hydrated: boolean;
+  authHydrating: boolean;
+  isAuthenticated: boolean;
+  authUser: AuthUser | null;
   onboardingComplete: boolean;
+  onboardingStep: number;
   lastVibeDate: string;
   lastVibeName: string;
   reuseLastVibe: boolean;
   featureMode: FeatureMode;
+  auditReferenceId: string;
+  /** Authoritative copy/rules loaded from the Full Flow Understanding database. */
+  referenceData: FullFlowReferenceData | null;
   assessmentIndex: number;
   scores: Partial<Record<Factor, number>>;
   actions: Record<string, Action>;
@@ -100,7 +127,7 @@ type State = {
   preferences: PreferenceState;
   room: DemoRoomState;
   plan: DemoPlanState;
-  capsule: DemoCapsuleState;
+  nightLibrary: NightLibraryEntry[];
   skeleton: SkeletonState;
   locked: boolean;
   postVibeProfile: boolean;
@@ -109,10 +136,22 @@ type State = {
   userBio: string;
   avatarUri: string;
   activeConversation: string;
+  activeGatheringId: string;
   selectedVenueName: string;
+  savedVenueNames: string[];
   pendingVenueShare: string;
   activeMusic: string;
+  selectedPersonId: string;
+  selectedPersonName: string;
+  nightFilters: NightFilters;
+  tabHistories: Record<RootTab, string[]>;
+  routeStack: Screen[];
+  overlayStack: string[];
   set: (p: Partial<State>) => void;
+  navigate: (screen: Screen, options?: { featureMode?: FeatureMode; replace?: boolean; sourceRoute?: Screen }) => void;
+  goBack: () => void;
+  pushOverlay: (route: string) => void;
+  popOverlay: () => void;
   reset: () => void;
 };
 const initialRoom = (): DemoRoomState => ({
@@ -143,12 +182,14 @@ const initialSkeleton = (): SkeletonState => ({
   stopDurations: [1],
   updatedAt: "",
 });
+const initialNightFilters = (): NightFilters => ({ distance: "Anywhere in NCR", budget: "Any budget", window: "21–01", types: [], food: false, liveMusic: false, dressedUp: false });
 const STORAGE_KEY = "shuffl.frontend-demo.v1";
 const STORAGE_MANIFEST_KEY = `${STORAGE_KEY}.manifest`;
 const STORAGE_PART_PREFIX = `${STORAGE_KEY}.part`;
 type SavedState = Pick<
   State,
   | "onboardingComplete"
+  | "onboardingStep"
   | "lastVibeDate"
   | "lastVibeName"
   | "scores"
@@ -158,10 +199,12 @@ type SavedState = Pick<
   | "userBio"
   | "avatarUri"
   | "plan"
+  | "nightLibrary"
   | "room"
-  | "capsule"
   | "skeleton"
   | "activeMusic"
+  | "savedVenueNames"
+  | "nightFilters"
 >;
 const today = () => {
   const date = new Date();
@@ -218,7 +261,7 @@ async function readSavedState() {
       `${STORAGE_PART_PREFIX}.${manifest.generation}.${index}`,
     );
     if (part === null)
-      throw new Error("Saved SHUFFL demo state is incomplete.");
+      throw new Error("Saved SHFFL state is incomplete.");
     parts.push(part);
   }
   return parts.join("");
@@ -267,12 +310,19 @@ async function clearSavedState() {
 }
 export const useApp = create<State>((set) => ({
   screen: "welcome",
+  authMode: "signin",
   hydrated: false,
+  authHydrating: true,
+  isAuthenticated: false,
+  authUser: null,
   onboardingComplete: false,
+  onboardingStep: 1,
   lastVibeDate: "",
   lastVibeName: "",
   reuseLastVibe: false,
   featureMode: "settings",
+  auditReferenceId: "",
+  referenceData: null,
   assessmentIndex: 0,
   scores: {},
   actions: {},
@@ -280,7 +330,7 @@ export const useApp = create<State>((set) => ({
   preferences: createPreferences(),
   room: initialRoom(),
   plan: initialPlan(),
-  capsule: initialCapsule(),
+  nightLibrary: [],
   skeleton: initialSkeleton(),
   locked: true,
   postVibeProfile: false,
@@ -289,25 +339,82 @@ export const useApp = create<State>((set) => ({
   userBio: "",
   avatarUri: "",
   activeConversation: "Friday Room",
+  activeGatheringId: "",
   selectedVenueName: "",
+  savedVenueNames: [],
   pendingVenueShare: "",
   activeMusic: "",
-  set: (p) => set(p),
+  selectedPersonId: "",
+  selectedPersonName: "",
+  nightFilters: initialNightFilters(),
+  tabHistories: initialTabHistories(),
+  routeStack: [],
+  overlayStack: [],
+  set: (p) => set((state) => {
+    if (!p.screen || p.screen === state.screen) return p;
+    const tab = tabForScreen(p.screen);
+    if (!tab) return { ...p, routeStack: [...state.routeStack, state.screen] };
+    const histories = { ...state.tabHistories };
+    const current = histories[tab] ?? [];
+    histories[tab] = current[current.length - 1] === p.screen
+      ? current
+      : [...current.filter((item) => item !== p.screen), p.screen];
+    return { ...p, tabHistories: histories };
+  }),
+  navigate: (screen, options) => set((state) => {
+    const tab = tabForScreen(screen);
+    const histories = { ...state.tabHistories };
+    const source = options?.sourceRoute ?? state.screen;
+    const routeStack = tab || options?.replace || source === screen
+      ? state.routeStack
+      : [...state.routeStack, source];
+    if (tab) {
+      const current = histories[tab] ?? [];
+      histories[tab] = options?.replace ? [...current.slice(0, -1), screen] : [...current.filter((item) => item !== screen), screen];
+    }
+    return {
+      screen,
+      ...(options?.featureMode ? { featureMode: options.featureMode } : {}),
+      tabHistories: histories,
+      routeStack,
+    };
+  }),
+  goBack: () => set((state) => {
+    if (state.overlayStack.length) return { overlayStack: state.overlayStack.slice(0, -1) };
+    const tab = tabForScreen(state.screen);
+    if (!tab) {
+      const previous = state.routeStack[state.routeStack.length - 1] ?? "discover";
+      return { screen: previous, routeStack: state.routeStack.slice(0, -1) };
+    }
+    const current = state.tabHistories[tab] ?? [];
+    if (current.length <= 1) return { screen: current[0] as Screen };
+    const nextHistory = current.slice(0, -1);
+    return { screen: nextHistory[nextHistory.length - 1] as Screen, tabHistories: { ...state.tabHistories, [tab]: nextHistory } };
+  }),
+  pushOverlay: (route) => set((state) => ({ overlayStack: [...state.overlayStack, route] })),
+  popOverlay: () => set((state) => ({ overlayStack: state.overlayStack.slice(0, -1) })),
   reset: () => {
     if (saveTimer) clearTimeout(saveTimer);
     saveChain = saveChain
       .then(clearSavedState)
       .catch((error) =>
-        console.warn("SHUFFL demo state could not be cleared.", error),
+        console.warn("SHFFL state could not be cleared.", error),
       );
     set({
       screen: "welcome",
+      authMode: "signin",
       hydrated: true,
+      authHydrating: false,
+      isAuthenticated: false,
+      authUser: null,
       onboardingComplete: false,
+      onboardingStep: 1,
       lastVibeDate: "",
       lastVibeName: "",
       reuseLastVibe: false,
       featureMode: "settings",
+      auditReferenceId: "",
+      referenceData: null,
       assessmentIndex: 0,
       scores: {},
       actions: {},
@@ -315,7 +422,7 @@ export const useApp = create<State>((set) => ({
       preferences: createPreferences(),
       room: initialRoom(),
       plan: initialPlan(),
-      capsule: initialCapsule(),
+      nightLibrary: [],
       skeleton: initialSkeleton(),
       locked: true,
       postVibeProfile: false,
@@ -324,9 +431,17 @@ export const useApp = create<State>((set) => ({
       userBio: "",
       avatarUri: "",
       activeConversation: "Friday Room",
+      activeGatheringId: "",
       selectedVenueName: "",
+      savedVenueNames: [],
       pendingVenueShare: "",
       activeMusic: "",
+      selectedPersonId: "",
+      selectedPersonName: "",
+      nightFilters: initialNightFilters(),
+      tabHistories: initialTabHistories(),
+      routeStack: [],
+      overlayStack: [],
     });
   },
 }));
@@ -342,6 +457,12 @@ export async function hydrateDemoState() {
           .getState()
           .set({
             ...saved,
+            authHydrating: false,
+            isAuthenticated: false,
+            authUser: null,
+            savedVenueNames: saved.savedVenueNames ?? [],
+            nightFilters: saved.nightFilters ?? initialNightFilters(),
+            nightLibrary: saved.nightLibrary ?? [],
             skeleton: saved.skeleton ?? initialSkeleton(),
             screen: "discover",
             locked: !completedToday,
@@ -350,20 +471,22 @@ export async function hydrateDemoState() {
         return;
       }
     }
+    // Local onboarding state is authoritative for startup. Network auth is
+    // intentionally not allowed to hold the splash screen hostage.
+    useApp.getState().set({ hydrated: true, authHydrating: false, isAuthenticated: false, authUser: null, screen: "welcome" });
+    return;
   } catch (error) {
-    console.warn(
-      "SHUFFL demo state could not be restored; starting a fresh local session.",
-      error,
-    );
+    console.warn("SHFFL local session could not be restored.", error);
   }
-  useApp.getState().set({ hydrated: true });
+  useApp.getState().set({ hydrated: true, authHydrating: false, isAuthenticated: false, authUser: null, screen: "welcome" });
 }
 
 useApp.subscribe((state) => {
-  if (!state.hydrated || !state.onboardingComplete) return;
+  if (!state.hydrated) return;
   if (saveTimer) clearTimeout(saveTimer);
   const snapshot: SavedState = {
     onboardingComplete: state.onboardingComplete,
+    onboardingStep: state.onboardingStep,
     lastVibeDate: state.lastVibeDate,
     lastVibeName: state.lastVibeName,
     scores: state.scores,
@@ -373,16 +496,18 @@ useApp.subscribe((state) => {
     userBio: state.userBio,
     avatarUri: state.avatarUri,
     plan: state.plan,
+    nightLibrary: state.nightLibrary,
     room: state.room,
-    capsule: state.capsule,
     skeleton: state.skeleton,
     activeMusic: state.activeMusic,
+    savedVenueNames: state.savedVenueNames,
+    nightFilters: state.nightFilters,
   };
   saveTimer = setTimeout(() => {
     saveChain = saveChain
       .then(() => saveState(snapshot))
       .catch((error) =>
-        console.warn("SHUFFL demo state could not be saved.", error),
+      console.warn("SHFFL state could not be saved.", error),
       );
   }, 350);
 });

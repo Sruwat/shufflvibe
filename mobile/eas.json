@@ -2,12 +2,22 @@
   "build": {
     "development": {
       "developmentClient": true,
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "257183800931-8cfnfbfa8odea04041q19dtlbu9hnhbr.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID": "257183800931-2l3ba592nqj290v3krckn8lau9v8tbpb.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "257183800931-s6sd4sk7nqf02nbooc148buidl7n187v.apps.googleusercontent.com"
+      }
     },
     "preview": {
       "distribution": "internal",
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "257183800931-8cfnfbfa8odea04041q19dtlbu9hnhbr.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID": "257183800931-2l3ba592nqj290v3krckn8lau9v8tbpb.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "257183800931-s6sd4sk7nqf02nbooc148buidl7n187v.apps.googleusercontent.com"
       }
     },
     "production": {}
