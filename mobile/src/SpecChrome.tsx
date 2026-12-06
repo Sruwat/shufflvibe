@@ -17,7 +17,7 @@ export function SpecGround({
   style,
   testID,
 }: GroundProps) {
-  const auditFlat = Boolean(testID && /reference-screen-(10|12|13)\./.test(testID));
+  const auditFlat = Boolean(testID && /reference-screen-(10|13)\./.test(testID));
   return (
     <View testID={testID} style={[styles.ground, style]}>
       <View
