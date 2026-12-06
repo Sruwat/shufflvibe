@@ -2476,8 +2476,9 @@ function NotificationReferenceScreen() {
   const { set } = useApp();
   const auditId = auditReferenceFromUrl();
   const rows = ["meera and you are now friends.", "kabir liked your night The Long Way Round.", "zoya commented: ‘the second one is exactly how it felt’", "nitya posted a night you were part of.", "arjun added you to their guest list.", "kabir posted a night they hosted.", "nikhil commented on your night."];
-  if (auditId === "08.03") return <SafeAreaView style={styles.safe} testID="reference-screen-08.03"><View style={styles.header}><Pressable onPress={() => set({ screen: "discover" })} style={styles.back}><Ionicons name="close" size={22} color={colors.muted} /></Pressable><Text style={styles.title}>NOTIFICATIONS</Text></View><ScrollView contentContainerStyle={styles.content}><View style={[styles.roomCard, { borderStyle: "dashed", minHeight: 260, justifyContent: "center", alignItems: "center" }]}><Text style={[styles.routeTitle, { textAlign: "center" }]}>NOTHING HAS HAPPENED{`\n`}TO YOU YET</Text><Text style={[styles.secondaryText, { textAlign: "center", marginTop: 18 }]}>This fills the first time somebody likes a night you posted, comments on one, or becomes your friend.</Text><Text style={[styles.routeText, { textAlign: "center", marginTop: 22 }]}>Nobody can do any of that until you have a friend.</Text><FeatureButton label="INVITE SOMEBODY" onPress={() => set({ screen: "feature", featureMode: "gathering" })} /></View></ScrollView></SafeAreaView>;
-  return <SafeAreaView style={styles.safe} testID="reference-screen-08.02"><View style={styles.header}><Pressable onPress={() => set({ screen: "discover" })} style={styles.back}><Ionicons name="close" size={22} color={colors.muted} /></Pressable><Text style={styles.title}>NOTIFICATIONS</Text><Text style={styles.mono}>MARK ALL READ</Text></View><ScrollView contentContainerStyle={styles.content}><Text style={styles.eyebrow}>TODAY</Text>{rows.map((row, index) => <Pressable key={row} onPress={() => undefined} style={styles.route}><View style={[styles.heroIcon, { width: 52, height: 52, borderRadius: 26, marginBottom: 0, backgroundColor: [colors.gold, colors.cyan, colors.purple, colors.pink][index % 4] }]} /><View style={{ flex: 1 }}><Text style={styles.routeText}>{row}</Text><Text style={styles.mono}>{index < 3 ? `${index + 1}H` : "1D"}</Text></View>{index === 1 || index === 2 || index === 3 || index === 5 ? <Image source={welcomeHeroArtwork} style={{ width: 40, height: 40, borderRadius: 10 }} /> : null}</Pressable>)}</ScrollView></SafeAreaView>;
+  const close = <Pressable onPress={() => set({ screen: "discover" })} style={styles.back}><Ionicons name="close" size={22} color={colors.muted} /></Pressable>;
+  if (auditId === "08.03") return <SafeAreaView style={styles.safe} testID="reference-screen-08.03"><View style={styles.header}>{close}<Text style={styles.title}>NOTIFICATIONS</Text></View><ScrollView contentContainerStyle={styles.content}><View style={[styles.roomCard, { borderStyle: "dashed", minHeight: 260, justifyContent: "center", alignItems: "center" }]}><Text style={[styles.routeTitle, { color: colors.muted, textAlign: "center" }]}>NOTHING HAS HAPPENED{`\n`}TO YOU YET</Text><Text style={[styles.secondaryText, { textAlign: "center", marginTop: 18 }]}>This fills the first time somebody likes a night you posted, comments on one, or becomes your friend.</Text><Text style={[styles.routeText, { textAlign: "center", marginTop: 22 }]}>Nobody can do any of that until you have a friend.</Text><FeatureButton label="INVITE SOMEBODY" onPress={() => set({ screen: "feature", featureMode: "gathering" })} /></View></ScrollView></SafeAreaView>;
+  return <SafeAreaView style={styles.safe} testID="reference-screen-08.02"><View style={styles.header}>{close}<Text style={styles.title}>NOTIFICATIONS</Text><Text style={styles.mono}>MARK ALL READ</Text></View><ScrollView contentContainerStyle={styles.content}><Text style={styles.eyebrow}>TODAY</Text>{rows.map((row, index) => <Pressable key={row} onPress={() => undefined} style={[styles.route, { minHeight: 72, paddingHorizontal: 0, alignItems: "center" }]}><View style={[styles.heroIcon, { width: 52, height: 52, borderRadius: 26, marginBottom: 0, marginRight: 12, backgroundColor: [colors.gold, colors.cyan, colors.purple, colors.pink][index % 4] }]} /><View style={{ flex: 1 }}><Text style={[styles.routeText, { fontFamily: typography.body, fontSize: 14, letterSpacing: 0 }]}>{row}</Text><Text style={styles.mono}>{index < 3 ? `${index + 1}H` : "1D"}</Text></View>{index === 1 || index === 2 || index === 3 || index === 5 ? <Image source={welcomeHeroArtwork} style={{ width: 40, height: 40, borderRadius: 10 }} /> : null}</Pressable>)}</ScrollView></SafeAreaView>;
 }
 
 const nightFlowAuditCopy: Record<string, { eyebrow: string; title: string; body: string; action?: string; rows?: string[] }> = {
@@ -2548,6 +2549,15 @@ function NightSpecialAuditScreen({ auditId }: { auditId: string }) {
   if (auditId === "16.15") return <SafeAreaView style={specialStyles.sheet} testID="reference-screen-16.15"><View style={specialStyles.sheetHandle} /><View style={specialStyles.sheetHeader}><Text style={specialStyles.sheetTitle}>WHO’S IN · 7</Text><Pressable onPress={() => set({ screen: "discover" })} style={specialStyles.close}><Ionicons name="close" size={22} color={colors.text} /></Pressable></View>{[["aarav", "TABLE TALKER", colors.pink], ["meera", "NIGHT CLIMBER", colors.gold], ["rishi", "WILD CARD", colors.mint], ["you", "LAST-MINUTE CLIMBER", colors.cyan], ["zoya", "PEAK MINGLER", colors.purple], ["nitya", "MOVING CLIMBER", colors.gold], ["dev", "TABLE TALKER", colors.pink]].map(([name, vibe, color]) => <View key={String(name)} style={specialStyles.personRow}><View style={[specialStyles.personAvatar, { backgroundColor: String(color) }]} /><Text style={specialStyles.personName}>{name}</Text><MonoLabel color={colors.cyan}>{vibe}</MonoLabel>{name === "aarav" ? <MonoLabel color={colors.gold}>HOST</MonoLabel> : null}</View>)}</SafeAreaView>;
   const empty = auditId === "19.03" || auditId === "19.04";
   return <View style={specialStyles.recapBackdrop} testID={`reference-screen-${auditId}`}><View style={specialStyles.recapPanel}><View style={specialStyles.recapTop}><MonoLabel color={colors.pink}>••• THE RECAP</MonoLabel><Pressable onPress={() => set({ screen: "discover" })}><Ionicons name="close" size={28} color={colors.muted} /></Pressable></View><Text style={specialStyles.recapTitle}>THE LONG WAY ROUND</Text><MonoLabel>9 NOV · {auditId === "19.03" ? "4" : "6"} PEOPLE · 2 OF 3 STOPS</MonoLabel>{auditId !== "19.02" ? <View style={specialStyles.gallery}><View style={specialStyles.galleryThumb}>{empty ? <Text style={specialStyles.emptyMark}>×</Text> : <Image source={welcomeHeroArtwork} style={specialStyles.thumbImage} />}</View><View><Text style={specialStyles.galleryTitle}>YOUR GALLERY</Text><MonoLabel>{empty ? "NOTHING KEPT · THE CAMERA FIRED TWICE" : "4 SAVED · NOT POSTED"}</MonoLabel></View></View> : null}<Text style={specialStyles.recapBody}>An <Text style={{ fontWeight: "800", color: colors.text }}>electric</Text> room that took a while to find itself, and a night that <Text style={{ fontWeight: "800", color: colors.text }}>ended louder than it started.</Text></Text><View style={specialStyles.stopLine}><Text style={specialStyles.stopNumber}>1</Text><Text style={specialStyles.stopName}>PERCH</Text></View><Image source={welcomeHeroArtwork} style={specialStyles.recapImage} /><View style={specialStyles.stopLine}><Text style={specialStyles.stopNumber}>2</Text><Text style={specialStyles.stopName}>PIANO MAN</Text></View><View style={specialStyles.peopleStrip}>{[colors.pink, colors.gold, colors.cyan, colors.purple].map((color, index) => <View key={index} style={[specialStyles.peopleChip, { backgroundColor: color }]} />)}</View><View style={specialStyles.recapActions}><FeatureButton label={auditId === "19.05" ? "SHARE THE RECAP" : "SHARE TO STORY"} onPress={() => undefined} /><FeatureButton label="DONE" secondary onPress={() => set({ screen: "discover" })} /></View></View></View>;
+}
+
+function ReportReferenceScreen({ sent }: { sent: boolean }) {
+  const { set } = useApp();
+  return <SafeAreaView style={styles.safe} testID={sent ? "reference-screen-28.06" : "reference-screen-28.04"}>
+    <View style={styles.header}><Pressable onPress={() => set({ screen: "discover" })} style={styles.back}><Ionicons name="arrow-back" size={22} color={colors.muted} /></Pressable><View style={{ flex: 1 }} /><View style={styles.back}><Ionicons name="ellipsis-horizontal" size={22} color={colors.muted} /></View></View>
+    <View style={reportReferenceStyles.ghost}><Text style={reportReferenceStyles.ghostName}>TARA</Text><Text style={reportReferenceStyles.ghostVibe}>QUIET PLANNER</Text><View style={reportReferenceStyles.ghostAvatar} /><MonoLabel>RUST · EARNED 14 NOV</MonoLabel></View>
+    <View style={reportReferenceStyles.sheet}><Pressable onPress={() => set({ screen: "discover" })} style={styles.back}><Ionicons name="close" size={22} color={colors.text} /></Pressable>{sent ? <><View style={reportReferenceStyles.success}><Ionicons name="checkmark" size={42} color={colors.mint} /></View><Text style={reportReferenceStyles.sheetTitle}>REPORT SENT</Text><Text style={reportReferenceStyles.sheetBody}>We will read what was said in <Text style={{ fontWeight: "800", color: colors.text }}>Supper at Nine.</Text></Text>{["She is blocked. You will not see her in the app.", "She is not told that you reported her, or that you blocked her.", "You will only hear from us if we need something else.", "If you are in danger, contact the police — we are not an emergency service."].map((item) => <Text key={item} style={reportReferenceStyles.bullet}>·  {item}</Text>)}<FeatureButton label="DONE" onPress={() => set({ screen: "discover" })} secondary /></> : <><View style={reportReferenceStyles.step}><Text style={reportReferenceStyles.sheetTitle}>REPORT TARA</Text><MonoLabel>1 OF 2</MonoLabel></View><Text style={reportReferenceStyles.prompt}>What happened? <Text style={{ fontWeight: "800", color: colors.text }}>Pick the closest one.</Text></Text>{["They were abusive in a night", "They made me uncomfortable in person", "Their photos or their bio", "Pretending to be someone else", "Spam or promotion", "Something else"].map((item, index) => <Pressable key={item} style={reportReferenceStyles.reason} onPress={() => undefined}><View style={[reportReferenceStyles.radio, index === 0 && reportReferenceStyles.radioSelected]}>{index === 0 ? <Text style={{ color: colors.bg }}>✓</Text> : null}</View><Text style={reportReferenceStyles.reasonText}>{item}</Text></Pressable>)}<FeatureButton label="NEXT" onPress={() => set({ screen: "feature", featureMode: "report" })} /></>}</View>
+  </SafeAreaView>;
 }
 
 const peopleFlowAuditCopy: Record<string, { eyebrow: string; title: string; body: string; action?: string; rows?: string[] }> = {
@@ -2682,6 +2692,8 @@ function SupportScreen() {
 export function FeatureScreen({ mode }: { mode: FeatureMode }) {
   const { set } = useApp();
   const auditId = auditReferenceFromUrl();
+  if (auditId === "28.04") return <ReportReferenceScreen sent={false} />;
+  if (auditId === "28.06") return <ReportReferenceScreen sent />;
   if (tailAuditCopy[auditId]) return <TailAuditScreen auditId={auditId} />;
   if (peopleFlowAuditCopy[auditId]) return <PeopleFlowAuditScreen auditId={auditId} />;
   if (auditId === "16.11" || auditId === "16.15" || auditId.startsWith("19.")) return <NightSpecialAuditScreen auditId={auditId} />;
@@ -3010,7 +3022,7 @@ const styles = StyleSheet.create({
     fontSize: 34,
     lineHeight: 32,
     fontWeight: "700",
-    fontFamily: "BebasNeue",
+    fontFamily: typography.display,
     textTransform: "uppercase",
     letterSpacing: 1,
     marginBottom: 14,
@@ -3133,8 +3145,8 @@ const specialStyles = StyleSheet.create({
   callAvatar: { width: 118, height: 118, borderRadius: 59 },
   endCall: { width: 76, height: 76, borderRadius: 38, backgroundColor: "#FF3B42", alignSelf: "center", alignItems: "center", justifyContent: "center", marginTop: 12 },
   sheet: { flex: 1, backgroundColor: colors.bg, padding: 22 },
-  sheetHandle: { alignSelf: "center", width: 52, height: 7, borderRadius: 4, backgroundColor: colors.muted, marginBottom: 24 },
-  sheetHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 20 },
+  sheetHandle: { alignSelf: "center", width: 52, height: 7, borderRadius: 4, backgroundColor: colors.muted, marginBottom: 12 },
+  sheetHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 10 },
   sheetTitle: { color: colors.text, fontSize: 28, fontFamily: typography.body },
   close: { width: 42, height: 42, borderRadius: 21, borderWidth: 1, borderColor: colors.borderStrong, alignItems: "center", justifyContent: "center" },
   personRow: { minHeight: 80, borderBottomWidth: 1, borderBottomColor: colors.line, flexDirection: "row", alignItems: "center", gap: 16 },
@@ -3157,6 +3169,24 @@ const specialStyles = StyleSheet.create({
   peopleStrip: { flexDirection: "row", gap: 12, marginVertical: 12 },
   peopleChip: { width: 46, height: 46, borderRadius: 23, borderWidth: 3, borderColor: colors.borderStrong },
   recapActions: { flexDirection: "row", gap: 10, marginTop: 6 },
+});
+
+const reportReferenceStyles = StyleSheet.create({
+  ghost: { flex: 1, alignItems: "center", paddingTop: 28 },
+  ghostName: { color: colors.muted, fontSize: 40, fontFamily: typography.body },
+  ghostVibe: { color: colors.purple, fontSize: 20, marginTop: 8 },
+  ghostAvatar: { width: 126, height: 126, borderRadius: 63, backgroundColor: "#75571b", marginVertical: 24 },
+  sheet: { minHeight: 520, backgroundColor: "#0d0c15", borderTopWidth: 1, borderColor: colors.borderStrong, borderTopLeftRadius: 30, borderTopRightRadius: 30, padding: 20 },
+  step: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 12 },
+  sheetTitle: { color: colors.text, fontSize: 31, fontFamily: typography.body, textAlign: "center", marginTop: 28, marginBottom: 16 },
+  prompt: { color: colors.muted, fontSize: 16, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: colors.line },
+  reason: { minHeight: 64, flexDirection: "row", alignItems: "center", gap: 16, borderBottomWidth: 1, borderBottomColor: colors.line },
+  radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: colors.muted, alignItems: "center", justifyContent: "center" },
+  radioSelected: { backgroundColor: colors.pink, borderColor: colors.pink },
+  reasonText: { color: colors.text, fontSize: 16 },
+  success: { width: 84, height: 84, borderRadius: 42, borderWidth: 2, borderColor: colors.mint, backgroundColor: "#10342f", alignSelf: "center", alignItems: "center", justifyContent: "center", marginTop: 58 },
+  sheetBody: { color: colors.muted, textAlign: "center", fontSize: 16, marginBottom: 18 },
+  bullet: { color: colors.muted, borderTopWidth: 1, borderTopColor: colors.line, paddingVertical: 14, fontSize: 14 },
 });
 
 const specialPeopleStyles = StyleSheet.create({
