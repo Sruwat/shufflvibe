@@ -3021,7 +3021,7 @@ const styles = StyleSheet.create({
     fontSize: 34,
     lineHeight: 32,
     fontWeight: "700",
-    fontFamily: "BebasNeue",
+    fontFamily: typography.display,
     textTransform: "uppercase",
     letterSpacing: 1,
     marginBottom: 14,
