@@ -2832,6 +2832,23 @@ function VisitorProfileScreen() {
       setMessage(error instanceof Error ? error.message : "Direct messaging is not available for this person yet.");
     } finally { setBusy(false); }
   };
+  const sendFriendRequest = async () => {
+    if (!selectedPersonId) {
+      setMessage("This profile is no longer selected. Return to People and choose them again.");
+      return;
+    }
+    setBusy(true);
+    setMessage("");
+    try {
+      await service.createFriendRequest(selectedPersonId);
+      setFriendState("waiting");
+      setMessage("Friend request sent.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Friend request could not be sent.");
+    } finally {
+      setBusy(false);
+    }
+  };
   return <FeatureShell><SafeAreaView testID={friendState === "waiting" ? "reference-screen-24.02" : friendState === "friend" ? "reference-screen-24.07" : "reference-screen-24.01"} style={styles.safe}>
     <FeatureHeader label="VISITOR PROFILE" onBack={() => set({ screen: "peopleSearch" })} />
     <ScrollView contentContainerStyle={styles.content}>
@@ -2839,7 +2856,7 @@ function VisitorProfileScreen() {
       <Text style={styles.eyebrow}>VISITOR PROFILE</Text>
       <Text style={styles.title}>{selectedPersonName || "Selected person"}</Text>
       <Text style={styles.body}>See shared vibe context and mutual rooms. Exact location and private content remain hidden.</Text>
-      {friendState === "none" ? <View testID="reference-screen-24.04"><FeatureButton testID="reference-screen-25.01" label="Add friend" onPress={() => { setFriendState("waiting"); setMessage("Friend request sent."); }} /></View> : null}
+      {friendState === "none" ? <View testID="reference-screen-24.04"><FeatureButton testID="reference-screen-25.01" label={busy ? "Sending…" : "Add friend"} onPress={() => void sendFriendRequest()} disabled={busy || !selectedPersonId} /></View> : null}
       {friendState === "waiting" ? <View testID="reference-screen-24.02" style={styles.roomCard}><Text style={styles.routeText}>ASKED · WAITING</Text><Text style={styles.secondaryText}>They will see your request and can accept or decline.</Text><View style={styles.inlineActions}><FeatureButton label="Cancel request" secondary onPress={() => setFriendState("none")} /><FeatureButton testID="reference-screen-24.09" label="Status" secondary onPress={() => setMessage("Request is still waiting.")} /></View></View> : null}
       {friendState === "friend" ? <View testID="reference-screen-25.02" style={styles.roomCard}><Text style={styles.routeText}>FRIEND</Text><Text style={styles.secondaryText}>You can now invite each other into nights.</Text></View> : null}
       <FeatureButton testID="reference-screen-24.06" label={busy ? "Opening conversation…" : "Message"} onPress={() => void startMessage()} disabled={busy || !selectedPersonId} />
