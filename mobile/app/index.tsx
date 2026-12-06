@@ -2078,7 +2078,7 @@ function HomeReferenceScreen({ auditId }: { auditId: string }) {
       <View style={homeReferenceStyles.header}>
         <View style={homeReferenceStyles.avatar}><View style={homeReferenceStyles.avatarGlow} /></View>
         <View style={homeReferenceStyles.vibeCopy}><Text style={homeReferenceStyles.mono}>YOUR VIBE TODAY</Text><Text style={homeReferenceStyles.vibe}>LOUD GIVER</Text></View>
-        <View style={homeReferenceStyles.headerActions}><Pressable onPress={() => set({ screen: "feature", featureMode: "notifications" })} style={homeReferenceStyles.roundButton}><Ionicons name="notifications-outline" size={25} color={colors.text} /></Pressable><Pressable onPress={() => set({ screen: "feature", featureMode: "settings" })} style={homeReferenceStyles.roundButton}><Ionicons name="settings-outline" size={25} color={colors.text} /></Pressable></View>
+        <View style={homeReferenceStyles.headerActions}><Pressable onPress={() => set({ screen: "feature", featureMode: "notifications" })} style={homeReferenceStyles.roundButton}><Ionicons name="notifications-outline" size={25} color={colors.text} />{auditId === "08.01" ? <View style={homeReferenceStyles.notificationBadge}><Text style={homeReferenceStyles.notificationBadgeText}>3</Text></View> : null}</Pressable><Pressable onPress={() => set({ screen: "feature", featureMode: "settings" })} style={homeReferenceStyles.roundButton}><Ionicons name="settings-outline" size={25} color={colors.text} /></Pressable></View>
       </View>
       {firstDay && <View style={homeReferenceStyles.firstDay}><Text style={homeReferenceStyles.mono}>YOUR FIRST NIGHT · 2 OF 3</Text><View style={homeReferenceStyles.progress}><View /><View /><View style={{ backgroundColor: colors.line }} /></View><Text style={homeReferenceStyles.check}>✓  <Text style={homeReferenceStyles.strike}>Swipe, and get today’s vibe</Text></Text><Text style={homeReferenceStyles.check}>✓  <Text style={homeReferenceStyles.strike}>Verify your profile, so you can reach people</Text></Text><Pressable onPress={() => set({ screen: "shuffl" })}><Text style={homeReferenceStyles.check}>◯  Build a night, or join one <Text style={homeReferenceStyles.link}>SHFFL ›</Text></Text></Pressable></View>}
       <View style={homeReferenceStyles.labelRow}><Text style={homeReferenceStyles.mono}>♬ NOW PLAYING:</Text>{!noNight && <Text style={homeReferenceStyles.live}>LIVE</Text>}</View>
@@ -4004,6 +4004,8 @@ const homeReferenceStyles = StyleSheet.create({
   vibe: { color: "#ff721d", fontFamily: typography.display, fontSize: 30, lineHeight: 34, marginTop: 7 },
   headerActions: { flexDirection: "row", gap: 10 },
   roundButton: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: colors.borderStrong, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" },
+  notificationBadge: { position: "absolute", right: -3, top: -5, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: colors.pink, alignItems: "center", justifyContent: "center" },
+  notificationBadgeText: { color: colors.bg, fontFamily: typography.mono, fontSize: 9, fontWeight: "700" },
   labelRow: { flexDirection: "row", alignItems: "center", gap: 14, marginBottom: 18 },
   live: { color: colors.bg, backgroundColor: colors.mint, borderRadius: 8, paddingHorizontal: 13, paddingVertical: 8, fontFamily: typography.mono, fontSize: 9, letterSpacing: 1 },
   twoColumn: { flexDirection: "row", gap: 16 },
