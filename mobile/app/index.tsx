@@ -2082,17 +2082,21 @@ function HomeReferenceScreen({ auditId }: { auditId: string }) {
       </View>
       {firstDay && <View style={homeReferenceStyles.firstDay}><Text style={homeReferenceStyles.mono}>YOUR FIRST NIGHT · 2 OF 3</Text><View style={homeReferenceStyles.progress}><View /><View /><View style={{ backgroundColor: colors.line }} /></View><Text style={homeReferenceStyles.check}>✓  <Text style={homeReferenceStyles.strike}>Swipe, and get today’s vibe</Text></Text><Text style={homeReferenceStyles.check}>✓  <Text style={homeReferenceStyles.strike}>Verify your profile, so you can reach people</Text></Text><Pressable onPress={() => set({ screen: "shuffl" })}><Text style={homeReferenceStyles.check}>◯  Build a night, or join one <Text style={homeReferenceStyles.link}>SHFFL ›</Text></Text></Pressable></View>}
       <View style={homeReferenceStyles.labelRow}><Text style={homeReferenceStyles.mono}>♬ NOW PLAYING:</Text>{!noNight && <Text style={homeReferenceStyles.live}>LIVE</Text>}</View>
-      {noNight ? <EmptyHomeCard title={auditId === "04.06" ? "YOU ARE NOT IN ANY NIGHTS" : "YOU ARE NOT IN ANY NIGHTS"} body="Nine nights are running in Delhi tonight. Find one somebody is already building, or start your own." onFind={() => set({ screen: "shuffl" })} image={imageD} /> : hasOneNight ? <EmptyHomeCard title="YOU ARE NOT IN ANY NIGHTS" body="Nine nights are running in Delhi tonight. Find one somebody is already building, or start your own." onFind={() => set({ screen: "shuffl" })} image={imageD} /> : <View style={homeReferenceStyles.twoColumn}><ReferenceNightCard source={imageA} title="SUPPER AT NINE" meta="— ishaan ft. 4" /><ReferenceNightCard source={imageB} title="TABLE AND FLOOR" meta="— nitya ft. 2" /></View>}
-      {!noNight && !hasOneNight && <Pressable onPress={() => set({ screen: "shuffl" })} style={homeReferenceStyles.viewAll}><Text style={homeReferenceStyles.mono}>VIEW ALL  ˅</Text></Pressable>}
-      <Text style={[homeReferenceStyles.mono, homeReferenceStyles.sectionLabel]}>◉ OUT NOW</Text>
-      {noNight ? <EmptyHomeCard title="NOBODY YOU KNOW IS OUT" body="When a friend builds a night — or somebody whose guest list you are on does — it turns up here before it starts." onFind={() => set({ screen: "people" })} image={imageC} /> : <View style={homeReferenceStyles.twoColumn}><OutNowCard source={imageA} name="ZOYA" title="TABLE AND FLOOR" color={colors.pink} /><OutNowCard source={imageB} name="ISHAAN" title="UNNAMED NIGHT" color={colors.amber} /></View>}
-      {noNight && <View style={homeReferenceStyles.inviteHero}><CardImage source={homeCityArtwork} style={homeReferenceStyles.heroImage} /><Text style={homeReferenceStyles.heroTitle}>BRING THE PEOPLE YOU ALREADY GO OUT WITH</Text><Text style={homeReferenceStyles.heroBody}>This section fills with nights your friends are building. Send somebody a link — anyone who joins through it can be your friend straight away.</Text><Button onPress={() => set({ screen: "feature", featureMode: "gathering" })}>INVITE SOMEBODY</Button></View>}
+      {noNight ? <EmptyHomeCard title="YOU ARE NOT IN ANY NIGHTS" body="Nine nights are running in Delhi tonight. Find one somebody is already building, or start your own." onFind={() => set({ screen: "shuffl" })} image={imageD} /> : hasOneNight ? <View><ReferenceNightCard source={imageA} title="SUPPER AT NINE" meta="— ishaan ft. 4" /></View> : <View style={homeReferenceStyles.twoColumn}><ReferenceNightCard source={imageA} title="SUPPER AT NINE" meta="— ishaan ft. 4" /><ReferenceNightCard source={imageB} title="TABLE AND FLOOR" meta="— nitya ft. 2" /></View>}
+      {(hasOneNight || (!noNight && !firstDay)) && <Pressable onPress={() => set({ screen: "shuffl" })} style={homeReferenceStyles.viewAll}><Text style={homeReferenceStyles.mono}>VIEW ALL  ˅</Text></Pressable>}
+      {!hasOneNight && <Text style={[homeReferenceStyles.mono, homeReferenceStyles.sectionLabel]}>◉ OUT NOW</Text>}
+      {hasOneNight ? null : noNight ? <EmptyHomeCard title="NOBODY YOU KNOW IS OUT" body="When a friend builds a night — or somebody whose guest list you are on does — it turns up here before it starts." onFind={() => set({ screen: "people" })} image={imageC} /> : <View style={homeReferenceStyles.twoColumn}><OutNowCard source={imageA} name="ZOYA" title="TABLE AND FLOOR" color={colors.pink} /><OutNowCard source={imageB} name="ISHAAN" title="UNNAMED NIGHT" color={colors.amber} /></View>}
+      {firstDay && <View style={homeReferenceStyles.inviteHero}><CardImage source={homeCityArtwork} style={homeReferenceStyles.heroImage} /><Text style={homeReferenceStyles.heroTitle}>BRING THE PEOPLE YOU ALREADY GO OUT WITH</Text><Text style={homeReferenceStyles.heroBody}>This section fills with nights your <Text style={{ fontWeight: "800" }}>friends</Text> are building. <Text style={{ fontWeight: "800" }}>Send somebody a link</Text> — anyone who joins through it can be your friend straight away.</Text><Button onPress={() => set({ screen: "feature", featureMode: "gathering" })}>INVITE SOMEBODY</Button></View>}
       <Text style={[homeReferenceStyles.mono, homeReferenceStyles.sectionLabel]}>INVITES</Text>
-      {noNight || hasOneNight || firstDay ? <EmptyHomeCard title="NOBODY HAS INVITED YOU YET" body="Invites turn up when somebody wants you in their night. Twelve people are on your vibe today." onFind={() => set({ screen: "people" })} image={imageC} /> : <View style={homeReferenceStyles.twoColumn}><InviteCard source={imageC} title="THE LONG WAY ROUND" meta="— zoya ft. 3" /><InviteCard source={imageD} title="DESSERT RUN" meta="— kabir" /></View>}
+      {hasOneNight ? <NothingWaitingCard /> : noNight || firstDay ? <EmptyHomeCard title="NOBODY HAS INVITED YOU YET" body="Invites turn up when somebody wants you in their night. Twelve people are on your vibe today." onFind={() => set({ screen: "people" })} image={imageC} /> : <View style={homeReferenceStyles.twoColumn}><InviteCard source={imageC} title="THE LONG WAY ROUND" meta="— zoya ft. 3" /><InviteCard source={imageD} title="DESSERT RUN" meta="— kabir" /></View>}
       <Pressable onPress={() => set({ screen: "shuffl" })} style={homeReferenceStyles.bottomBuilder}><View style={homeReferenceStyles.builderIcon} /><View style={{ flex: 1 }}><Text style={homeReferenceStyles.builderTitle}>Unnamed Night: Building…</Text><Text style={homeReferenceStyles.mono}>TAP TO OPEN THE BUILDER</Text></View><Text style={homeReferenceStyles.arrow}>›</Text></Pressable>
     </ScrollView>
     <Nav />
   </SafeAreaView>;
+}
+
+function NothingWaitingCard() {
+  return <View style={homeReferenceStyles.nothingWaiting}><Text style={homeReferenceStyles.nothingTitle}>NOTHING WAITING</Text><Text style={homeReferenceStyles.nothingBody}>Invites and requests land here.</Text></View>;
 }
 
 function EmptyHomeCard({ title, body, onFind, image }: { title: string; body: string; onFind: () => void; image: any }) {
@@ -2105,7 +2109,7 @@ function InviteCard({ source, title, meta }: { source: any; title: string; meta:
 
 function HomeDashboard() {
   const { set, userName, userPronouns, avatarUri, plan, nightLibrary, lastVibeName, auditReferenceId } = useApp();
-  if (auditReferenceId.startsWith("04.") || auditReferenceId === "05.03" || auditReferenceId === "06.04" || auditReferenceId === "08.01") return <HomeReferenceScreen auditId={auditReferenceId} />;
+  const isAuditHome = auditReferenceId.startsWith("04.") || auditReferenceId === "05.03" || auditReferenceId === "06.04" || auditReferenceId === "08.01";
   const [friends, setFriends] = useState<Array<{ id: string; name: string; status: string }>>([]);
   const [friendNights, setFriendNights] = useState<RoomRecord[]>([]);
   useEffect(() => {
@@ -2128,6 +2132,7 @@ function HomeDashboard() {
   const [gateOverride, setGateOverride] = useState<HomeGateState | null>(initialGate);
   const gateState: HomeGateState = plan.locked ? "running" : gateOverride || (pendingInvites.length ? "waiting" : "normal");
   const initials = (userName || 'You').trim().split(/\s+/).map(part => part[0]).join('').slice(0, 2).toUpperCase();
+  if (isAuditHome) return <HomeReferenceScreen auditId={auditReferenceId} />;
   return <SafeAreaView testID="reference-screen-04.01" style={styles.safe}>
       <View style={artworkStyles.dashboardHeader}>
       <Pressable accessibilityRole="button" accessibilityLabel="Open profile" onPress={() => set({ screen: 'profileHome' })} style={artworkStyles.dashboardAvatar}>{avatarUri ? <Image source={{ uri: avatarUri }} style={artworkStyles.dashboardAvatarImage} /> : <Text style={artworkStyles.dashboardAvatarText}>{initials}</Text>}</Pressable>
@@ -4021,6 +4026,9 @@ const homeReferenceStyles = StyleSheet.create({
   emptyImage: { width: 82, height: 82, borderRadius: 18, borderWidth: 2, borderColor: colors.muted, marginBottom: 20 },
   emptyTitle: { color: colors.text, fontFamily: typography.display, fontSize: 24, textAlign: "center", lineHeight: 28 },
   emptyBody: { color: colors.muted, fontSize: 14, lineHeight: 21, textAlign: "center", marginVertical: 16 },
+  nothingWaiting: { minHeight: 150, borderRadius: 22, borderWidth: 1, borderStyle: "dashed", borderColor: colors.borderStrong, alignItems: "center", justifyContent: "center", padding: 22, marginBottom: 8 },
+  nothingTitle: { color: colors.muted, fontFamily: typography.display, fontSize: 23, letterSpacing: 1, textAlign: "center" },
+  nothingBody: { color: colors.muted, opacity: 0.8, fontSize: 14, marginTop: 14 },
   inviteHero: { minHeight: 290, borderRadius: 22, overflow: "hidden", padding: 20, justifyContent: "flex-end", marginTop: 18, marginBottom: 8 },
   heroImage: { ...StyleSheet.absoluteFillObject, width: "100%", height: "100%", opacity: 0.5 },
   heroTitle: { color: colors.text, fontFamily: typography.display, fontSize: 28, lineHeight: 31 },
