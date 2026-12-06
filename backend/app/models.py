@@ -133,6 +133,8 @@ class Notification(Base):
     kind: Mapped[str] = mapped_column(String(40))
     payload: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     read: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    read_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
 
 class Report(Base):
     __tablename__ = 'reports'

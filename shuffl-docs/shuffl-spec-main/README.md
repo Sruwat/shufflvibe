@@ -1,22 +1,46 @@
 # SHUFFL — engine specs, front-end flows, and the reasoning
 
-**Assembled:** 2026-09-15 · **Refreshed:** 2026-09-17
-**For:** the developer building the vibe assessment, the outing-plan engine, the front end and the backend
-**Start with:** `specs/BACKEND_BRIEF_ASSESSMENT.md`. This file is the map; that one is the brief.
+**Assembled:** 2026-09-15 · **Refreshed:** 2026-10-20
+**For:** the developer building the vibe assessment, the venue layer, the front end and the backend
+**Start with:** `specs/MVP_INSTRUCTIONS.md` — what is in the first build and, more usefully, what is
+deliberately not. Then `specs/BACKEND_BRIEF_ASSESSMENT.md`.
 
-> **2026-09-17 — the factor set is split.** Read `specs/FACTORS_V5.md` first, then
-> `specs/ASSESSMENT_ENGINE.md` Part 0a, then `specs/OUTING_PLAN_ENGINE.md` §14. Seven vibe factors
-> are the daily deck and the shape of the night; six preferences are asked once and pick the exact
-> venue. The older sections of every spec are the machinery and the history; the three places
-> above say how each part now reads.
+> **2026-10-20 — read this before any spec, including the ones that have their own banner.**
+>
+> **`specs/` is canonical.** `decisions/` holds the same documents plus `DECISIONS.md`,
+> `REMINDERS.md` and `VIEW_FLOW.md`, which live nowhere else. The two folders agree; where they ever
+> disagree in future, `specs/` wins.
+>
+> **Six identity factors, and only these:** `ENRG` 18 · `AFFIL` 16 · `TALK` 14 · `FOCUS` 14 ·
+> `MOVE` 12 · `SPONT` 10 — `specs/FACTORS_V6.md`, 2026-09-30. **`FACTORS_V5.md` is superseded**
+> and the seven-vibe-factor framing this file used to open with is gone.
+>
+> **Seven preferences**, asked once and editable: `FOOD` `LIVE` `POL` `SCEN` `NOV` `GAMES` `HERIT`.
+> **As of entry 211 they are optional and set on sliders, not swiped as cards.**
+>
+> **The architectural split, which every other document assumes:** the vibe scores *people and
+> rooms*; the skeleton the user draws plans *the night*; **the vibe never touches a venue**
+> (`specs/VENUE_DATABASE_V1.md` §0). Chemistry ranks rooms and people and nothing else.
+>
+> **The app does not generate plans. It offers.** `specs/MVP_INSTRUCTIONS.md` §2.2 — the user
+> builds every night themselves from ranked suggestions.
+>
+> **Where any spec body disagrees with this note, this note wins.** Several engine documents
+> predate the split and carry their own banner saying so; `specs/OUTING_PLAN_ENGINE.md` is 3,000
+> lines of mostly pre-split machinery and should be read for its §15 and its history, not as
+> current architecture.
 
 ## Layout
 
 | Folder | What is in it |
 |---|---|
-| `specs/` | the backend specs: assessment engine, outing plan engine, learning layer, the brief, factors, names, cards, blend styles, area scores |
-| `design/screens/` | `SCREENS.md` — thirteen screens at 3x in the Line-Up theme, plus a live page |
-| `design/` | `THEME_LINEUP.md` — the adopted look, and why; `design/lineup/` — the three screens at 3x plus a live page |
+| `specs/` | **canonical.** The backend specs: assessment engine, venue database, skeleton merge, chemistry, learning layer, factors, names, cards, blend styles, area scores, and the MVP cut |
+| `decisions/` | the same documents, plus the three that live only here: `DECISIONS.md` (the full reasoning log, 212 entries), `REMINDERS.md` (open items) and `VIEW_FLOW.md` (every screen in prose) |
+| `simulations/` | 68 runnable Python files, no dependencies — every number quoted in `DECISIONS.md` comes from one of these. `simulations/README.md` is the index |
+| `design/screens/` | the screens as rendered PNGs with their HTML source and generators, including `welcome_run.png` — the first-run sequence |
+| `design/BUILD_NOTES.md` | **read before implementing any screen.** The tokens, the six things that make an app look generated, and per-screen notes. `design/build_notes_comparison.png` is the same screen built with defaults and built from the spec |
+| `design/brand/` | the marks, the wordmark, the opening animation, and `OPENING_SCREEN.md` — the implementation spec for the splash |
+| `superseded/` | documents kept for their findings, not their instructions |
 | `frontend/` | every screen (`VIEW_FLOW.md` and the same as `.docx`), and the swipe-game change record |
 | **`specs/VENUE_DB_REVIEW_01.md`** | **the brief to the developer** - what pass 1 got right, the licence clarification that unblocks it, and what to run |
 | **`specs/TESTING_WATCHLIST.md`** | **everything that is a guess, a substitute or an open question** - the numbers to re-tune, what cannot be calibrated until there are users, and what would prove each design decision wrong |

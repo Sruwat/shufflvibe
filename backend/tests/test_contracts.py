@@ -3,6 +3,14 @@ from fastapi.testclient import TestClient
 
 client = TestClient(app)
 
+def test_full_flow_reference_database_contract():
+    response = client.get('/v1/reference-data')
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload['version'] == 'full-flow-understanding'
+    assert {'empty_states', 'preferences', 'presets', 'swipe_cards', 'vibe_names'} <= set(payload['sources'])
+    assert payload['data']['empty_states']['states']
+
 def test_social_and_safety_contracts():
     assert client.post('/v1/rooms', json={'title': 'Friday'}).status_code == 200
     assert client.post('/v1/rooms/join-requests', json={'room_id': 'room-demo', 'scores': {'ENRG': 12, 'AFFIL': 88, 'CROWD': 12, 'TALK': 70, 'ROAM': 12, 'MOVE': 12, 'GAMES': 12}}).json()['status'] == 'pending'
@@ -80,3 +88,41 @@ def test_room_join_gate_rejects_vibe_shape_mismatch():
     assert result.status_code == 409
     assert result.json()['detail']['code'] == 'plan_shape_mismatch'
     assert result.json()['detail']['reasons']
+
+
+def test_phase4_runtime_contracts_persist_schedule_art_and_discovery_shape():
+    plan = client.post('/v1/plans', json={'title': 'Scheduled night', 'duration_hours': 4, 'scores': {'ENRG': 70}, 'stops': []}).json()
+    schedule = client.put(f"/v1/plans/{plan['id']}/schedule", json={'start_at': '2026-11-06T20:00:00+05:30', 'end_at': '2026-11-07T00:00:00+05:30', 'timezone': 'Asia/Kolkata'})
+    assert schedule.status_code == 200
+    assert schedule.json()['timezone'] == 'Asia/Kolkata'
+    room = client.post('/v1/rooms', json={'title': 'Art discovery room', 'visibility': 'private'}).json()
+    art = client.put(f"/v1/rooms/{room['id']}/art", json={'preset_key': 'night-mover', 'crop': {'x': 0.1}})
+    assert art.status_code == 200
+    assert art.json()['preset_key'] == 'night-mover'
+    discovery = client.get('/v1/rooms/discovery')
+    assert discovery.status_code == 200
+    assert {'your_mix', 'vibe_nights', 'items', 'filters'} <= discovery.json().keys()
+
+
+def test_v2_final_flow_vocabulary_delegates_to_durable_night_contracts():
+    created = client.post('/v2/nights', json={
+        'title': 'Final flow night',
+        'duration_hours': 4,
+        'scores': {'ENRG': 72},
+        'stops': [],
+    })
+    assert created.status_code == 200
+    night = created.json()
+    assert night['night_id'] == night['id']
+
+    fetched = client.get(f"/v2/nights/{night['id']}")
+    assert fetched.status_code == 200
+    assert fetched.json()['night_id'] == night['id']
+
+    listed = client.get('/v2/nights')
+    assert listed.status_code == 200
+    assert any(item['id'] == night['id'] for item in listed.json()['items'])
+
+    discovery = client.get('/v2/nights/discovery')
+    assert discovery.status_code == 200
+    assert {'your_mix', 'vibe_nights', 'items'} <= discovery.json().keys()

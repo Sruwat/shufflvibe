@@ -7,6 +7,7 @@ require.extensions['.ts'] = (module, filename) => {
   module._compile(output, filename);
 };
 const { createAssessment, currentCard, beginExposure, deferCard, resolveAway, resumeAssessment, isRequiredAnswerExposure, backCard, answerCard, latencyFirmness, chemistryV2, selectVenueTypes, joinerShapeFit, preferenceFit, fillVenues } = require('../src/fullEngine.ts');
+const { tabForScreen, footerVisibleForScreen, initialTabHistories } = require('../src/routeKernel.ts');
 const { vibeName } = require('../src/algorithms.ts');
 const { DemoService } = require('../src/services.ts');
 const { MAX_SECURE_STORE_CHUNK_BYTES, splitSecureStoreValue } = require('../src/secureStoreChunks.ts');
@@ -133,6 +134,21 @@ function testScoreRoundingAndPoliticalPreferenceParity() {
   assert.equal(preferenceFit({ name: 'new', type: 'pub', scores: {} }, [novelty]), 200);
 }
 
+function testCanonicalTabRouting() {
+  assert.equal(tabForScreen('discover'), 'HOME');
+  assert.equal(tabForScreen('shuffl'), 'SHFFL');
+  assert.equal(tabForScreen('rooms'), 'NIGHTS');
+  assert.equal(tabForScreen('people'), 'PEOPLE');
+  assert.equal(footerVisibleForScreen('welcome'), false);
+  assert.equal(footerVisibleForScreen('discover'), true);
+  assert.deepEqual(initialTabHistories(), {
+    HOME: ['discover'],
+    SHFFL: ['shuffl'],
+    NIGHTS: ['rooms'],
+    PEOPLE: ['people'],
+  });
+}
+
 function testRoamBendConsensusAndDurationCap() {
   const flexibleLow = chemistryV2([{ ROAM: 92 }, { ROAM: 30 }], 6);
   assert.equal(flexibleLow.roam, 92);
@@ -157,9 +173,9 @@ function testLatencyFirmnessUsesPostWarmupAnsweredCards() {
 
 function testVibeNameV4UsesTheChosenTopAndFactorWeightForSecondTie() {
   const scores = { ENRG: 88, AFFIL: 12, CROWD: 88, TALK: 62, ROAM: 50, MOVE: 50, GAMES: 50 };
-  assert.equal(vibeName(scores, {}, 'CROWD').startsWith('Big-Room'), true);
-  assert.equal(vibeName({ ENRG: 88, AFFIL: 88, CROWD: 12, TALK: 50, ROAM: 50, MOVE: 50, GAMES: 50 }), 'Peak Insider');
-  assert.equal(vibeName({ ENRG: 88, AFFIL: 50, CROWD: 50, TALK: 50, ROAM: 50, MOVE: 50, GAMES: 50 }), 'Night Climber');
+  assert.equal(vibeName(scores, {}, 'CROWD'), 'Noise-Seeker Climber');
+  assert.equal(vibeName({ ENRG: 88, AFFIL: 88, CROWD: 12, TALK: 50, ROAM: 50, MOVE: 50, GAMES: 50 }), 'Climber Mingler');
+  assert.equal(vibeName({ ENRG: 88, AFFIL: 50, CROWD: 50, TALK: 50, ROAM: 50, MOVE: 50, GAMES: 50 }), 'Climber');
 }
 
 
@@ -187,5 +203,5 @@ async function testDemoRoomJoinRequestEndToEnd() {
   assert.equal((await DemoService.getJoinRequests(room.id)).length, 0);
 }
 
-for (const test of [testSecureStoreChunksRespectByteLimitAndPreserveUnicode, testOneTimeoutDoesNotOpenAwayPrompt, testDeferredPartnerIsPulledForwardOnCollision, testAwayPromptDiscardsTimeoutsAndResumesInPlace, testAwayChoiceResetsToFirstTimedOutCard, testUnansweredPauseRequiresExplicitResume, testThirdExposureCannotBeDeferred, testBackRecordsExposureAndReturnsToPreviousCard, testBackAfterAnsweredCardReturnsToTheCurrentCard, testVibeNameV4UsesTheChosenTopAndFactorWeightForSecondTie, testLatencyFirmnessUsesPostWarmupAnsweredCards, testRoamBendConsensusAndDurationCap, testVenueTypesUseMaximinTopFactorSatisfaction, testJoinerShapeFitUsesFrozenTypesAndRoamBend, testScoreRoundingAndPoliticalPreferenceParity]) test();
-testDemoRoomJoinRequestEndToEnd().then(() => console.log('16 mobile assessment, naming, plan-chemistry, parity, room-flow, and persistence tests passed')).catch(error => { console.error(error); process.exitCode = 1; });
+for (const test of [testSecureStoreChunksRespectByteLimitAndPreserveUnicode, testOneTimeoutDoesNotOpenAwayPrompt, testDeferredPartnerIsPulledForwardOnCollision, testAwayPromptDiscardsTimeoutsAndResumesInPlace, testAwayChoiceResetsToFirstTimedOutCard, testUnansweredPauseRequiresExplicitResume, testThirdExposureCannotBeDeferred, testBackRecordsExposureAndReturnsToPreviousCard, testBackAfterAnsweredCardReturnsToTheCurrentCard, testVibeNameV4UsesTheChosenTopAndFactorWeightForSecondTie, testLatencyFirmnessUsesPostWarmupAnsweredCards, testRoamBendConsensusAndDurationCap, testVenueTypesUseMaximinTopFactorSatisfaction, testJoinerShapeFitUsesFrozenTypesAndRoamBend, testScoreRoundingAndPoliticalPreferenceParity, testCanonicalTabRouting]) test();
+testDemoRoomJoinRequestEndToEnd().then(() => console.log('17 mobile assessment, naming, plan-chemistry, parity, route, room-flow, and persistence tests passed')).catch(error => { console.error(error); process.exitCode = 1; });

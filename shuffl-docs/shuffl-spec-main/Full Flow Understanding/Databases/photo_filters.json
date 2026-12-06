@@ -1,0 +1,77 @@
+{
+  "_about": "The six filters on the post screen (Section 27). They are applied on the phone. Values: brightness and contrast are multipliers (1 = no change), saturation 0 = grey, warmth in degrees of hue shift toward orange (+) or blue (-), tint = colour laid over at that opacity, grain = noise opacity, vignette = darkening of the corners (0-1).",
+  "filters": [
+    {
+      "id": "ORIGINAL",
+      "brightness": 1.0,
+      "contrast": 1.0,
+      "saturation": 1.0,
+      "warmth": 0,
+      "tint": null,
+      "grain": 0,
+      "vignette": 0
+    },
+    {
+      "id": "WARM",
+      "brightness": 1.04,
+      "contrast": 1.05,
+      "saturation": 1.1,
+      "warmth": 12,
+      "tint": [
+        "#FF7A1A",
+        0.08
+      ],
+      "grain": 0,
+      "vignette": 0.15
+    },
+    {
+      "id": "COLD",
+      "brightness": 1.0,
+      "contrast": 1.08,
+      "saturation": 0.85,
+      "warmth": -14,
+      "tint": [
+        "#24E0FF",
+        0.08
+      ],
+      "grain": 0,
+      "vignette": 0.15
+    },
+    {
+      "id": "NOIR",
+      "brightness": 0.98,
+      "contrast": 1.3,
+      "saturation": 0.0,
+      "warmth": 0,
+      "tint": null,
+      "grain": 0.1,
+      "vignette": 0.35
+    },
+    {
+      "id": "FILM",
+      "brightness": 1.02,
+      "contrast": 0.92,
+      "saturation": 0.88,
+      "warmth": 6,
+      "tint": [
+        "#FFC247",
+        0.06
+      ],
+      "grain": 0.18,
+      "vignette": 0.25
+    },
+    {
+      "id": "NEON",
+      "brightness": 1.0,
+      "contrast": 1.2,
+      "saturation": 1.35,
+      "warmth": 0,
+      "tint": [
+        "#FF2E7A",
+        0.1
+      ],
+      "grain": 0,
+      "vignette": 0.3
+    }
+  ]
+}

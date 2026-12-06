@@ -28,6 +28,8 @@ _log = logging.getLogger("shuffl.admin_store")
 
 def _load_local_env() -> None:
     """Load local settings for CLI syncs as well as the FastAPI process."""
+    if os.getenv("APP_ENV", "development").strip().lower() == "test" or os.getenv("SHUFFL_TEST_MODE") == "1":
+        return
     for env_path in (ROOT / "backend" / ".env", ROOT / "venue_pipeline_backend" / ".env"):
         if not env_path.exists():
             continue

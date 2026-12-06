@@ -29,8 +29,12 @@ sys.path.insert(0, str(PROJECT_ROOT))
 TEST_DB_PATH = Path(tempfile.gettempdir()) / f"shuffl_test_{os.getpid()}.db"
 os.environ["DATABASE_URL"] = f"sqlite:///{TEST_DB_PATH.as_posix()}"
 os.environ["APP_ENV"] = "test"
+os.environ["SHUFFL_TEST_MODE"] = "1"
 os.environ["ADMIN_API_TOKEN"] = ""
 os.environ["ADMIN_ROLE_TOKENS"] = ""
+# Keep developer .env launch gates out of the isolated test process.
+os.environ.pop("SHUFFL_REQUIRE_MYSQL", None)
+os.environ.pop("CORS_ALLOWED_ORIGINS", None)
 
 # If a parent pytest/plugin imported another top-level app package first,
 # remove it so the path above resolves SHUFFL's package deterministically.
@@ -153,6 +157,9 @@ class SyncASGITestClient:
 
     def patch(self, url: str, **kwargs):
         return self.request("PATCH", url, **kwargs)
+
+    def put(self, url: str, **kwargs):
+        return self.request("PUT", url, **kwargs)
 
     def delete(self, url: str, **kwargs):
         return self.request("DELETE", url, **kwargs)

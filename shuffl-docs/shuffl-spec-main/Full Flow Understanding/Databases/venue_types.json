@@ -1,0 +1,77 @@
+{
+  "_about": "Venue types. Every venue in our venue database has one. The label is used in small mono text, for example on the plan rows (\"PULSE · GAMES PUB\"). The two numbers are typical values, used only when a venue has no measured LOUDNESS or CROWD yet.",
+  "types": [
+    {
+      "id": "table_for_the_night",
+      "label": "TABLE FOR THE NIGHT",
+      "loudness": 25,
+      "crowd": 35
+    },
+    {
+      "id": "quiet_bar",
+      "label": "QUIET BAR",
+      "loudness": 35,
+      "crowd": 40
+    },
+    {
+      "id": "buzzy_restaurant",
+      "label": "BUZZY RESTAURANT",
+      "loudness": 55,
+      "crowd": 70
+    },
+    {
+      "id": "pub",
+      "label": "PUB",
+      "loudness": 60,
+      "crowd": 70
+    },
+    {
+      "id": "games_bar",
+      "label": "GAMES BAR",
+      "loudness": 65,
+      "crowd": 65
+    },
+    {
+      "id": "games_pub",
+      "label": "GAMES PUB",
+      "loudness": 55,
+      "crowd": 60
+    },
+    {
+      "id": "live_room",
+      "label": "LIVE ROOM",
+      "loudness": 65,
+      "crowd": 70
+    },
+    {
+      "id": "lounge_rooftop",
+      "label": "LOUNGE / ROOFTOP",
+      "loudness": 50,
+      "crowd": 60
+    },
+    {
+      "id": "club",
+      "label": "CLUB",
+      "loudness": 90,
+      "crowd": 90
+    },
+    {
+      "id": "open_ground",
+      "label": "OPEN GROUND",
+      "loudness": 50,
+      "crowd": 40
+    },
+    {
+      "id": "big_loud_bar",
+      "label": "BIG LOUD BAR",
+      "loudness": 80,
+      "crowd": 85
+    },
+    {
+      "id": "match_bar",
+      "label": "MATCH BAR",
+      "loudness": 65,
+      "crowd": 75
+    }
+  ]
+}

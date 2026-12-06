@@ -1,0 +1,47 @@
+{
+  "_about": "Words for the two venue values on the venue pop-up tiles (Section 11): ENERGY (the LOUDNESS value) and HOW FULL (the CROWD value). Example tiles: \"PULSE 61\", \"BUSY 74\".",
+  "loudness": [
+    {
+      "from": 0,
+      "to": 25,
+      "word": "DRIFT"
+    },
+    {
+      "from": 26,
+      "to": 50,
+      "word": "SWELL"
+    },
+    {
+      "from": 51,
+      "to": 75,
+      "word": "PULSE"
+    },
+    {
+      "from": 76,
+      "to": 100,
+      "word": "BURST"
+    }
+  ],
+  "crowd": [
+    {
+      "from": 0,
+      "to": 25,
+      "word": "EMPTY"
+    },
+    {
+      "from": 26,
+      "to": 50,
+      "word": "EASY"
+    },
+    {
+      "from": 51,
+      "to": 75,
+      "word": "BUSY"
+    },
+    {
+      "from": 76,
+      "to": 100,
+      "word": "PACKED"
+    }
+  ]
+}

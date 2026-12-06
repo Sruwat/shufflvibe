@@ -1,0 +1,788 @@
+{
+  "_about": "The 24 colours a user can earn (Your Profile, Section 29). Every user maps to exactly one colour by four facts about their nights: role x time x energy x size = 3 x 2 x 2 x 2 = 24. ink = text colour on the colour field. scrim = how dark the glass card over the field must be (black at this opacity). See Back End Logic, \"Your colour\".",
+  "min_nights": 9,
+  "window_nights": 20,
+  "recompute": "Every Monday 06:00 IST. Change only when the new result is the same two weeks in a row.",
+  "axes": {
+    "role": {
+      "HOST": "host_share >= 0.5",
+      "EVEN": "0.2 <= host_share < 0.5",
+      "GUEST": "host_share < 0.2"
+    },
+    "time": {
+      "LATE": "median end time of the user's nights >= 23:30",
+      "EARLY": "earlier"
+    },
+    "energy": {
+      "LOUD": "mean LOUDNESS of the stops reached >= 50",
+      "QUIET": "below 50"
+    },
+    "size": {
+      "BIG": "median people in the night at its end >= 5",
+      "SMALL": "4 or fewer"
+    }
+  },
+  "reasons": {
+    "role": {
+      "HOST": "You host more than you join.",
+      "EVEN": "You host about as often as you join.",
+      "GUEST": "You join more than you host."
+    },
+    "time_energy": {
+      "LATE_LOUD": "Your nights run late and end somewhere loud.",
+      "LATE_QUIET": "Your nights run late, and they stay calm.",
+      "EARLY_LOUD": "You go out early and you like it loud.",
+      "EARLY_QUIET": "You go out early and keep it calm."
+    },
+    "size": {
+      "SMALL": "You keep them small.",
+      "BIG": "You like a full table."
+    }
+  },
+  "colours": [
+    {
+      "id": "sodium",
+      "name": "SODIUM",
+      "hex": "#FF8A1F",
+      "role": "HOST",
+      "time": "LATE",
+      "energy": "LOUD",
+      "size": "SMALL",
+      "ink": "dark",
+      "ink_hex": "#14101A",
+      "status_bar": "dark-content",
+      "gradient": {
+        "angle_deg": 155,
+        "stops": [
+          [
+            "#FF8A1F",
+            0
+          ],
+          [
+            "#DF6B00",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.38,
+      "short": "SOD"
+    },
+    {
+      "id": "flare",
+      "name": "FLARE",
+      "hex": "#FF4A1C",
+      "role": "HOST",
+      "time": "LATE",
+      "energy": "LOUD",
+      "size": "BIG",
+      "ink": "light",
+      "ink_hex": "#FBFAFF",
+      "status_bar": "light-content",
+      "gradient": {
+        "angle_deg": 155,
+        "stops": [
+          [
+            "#FF4A1C",
+            0
+          ],
+          [
+            "#DD2D00",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.18,
+      "short": "FLA"
+    },
+    {
+      "id": "ember",
+      "name": "EMBER",
+      "hex": "#E2572B",
+      "role": "EVEN",
+      "time": "LATE",
+      "energy": "LOUD",
+      "size": "SMALL",
+      "ink": "light",
+      "ink_hex": "#FBFAFF",
+      "status_bar": "light-content",
+      "gradient": {
+        "angle_deg": 180,
+        "stops": [
+          [
+            "#E2572B",
+            0
+          ],
+          [
+            "#B94019",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.18,
+      "short": "EMB"
+    },
+    {
+      "id": "siren",
+      "name": "SIREN",
+      "hex": "#FF2E4D",
+      "role": "EVEN",
+      "time": "LATE",
+      "energy": "LOUD",
+      "size": "BIG",
+      "ink": "light",
+      "ink_hex": "#FBFAFF",
+      "status_bar": "light-content",
+      "gradient": {
+        "angle_deg": 180,
+        "stops": [
+          [
+            "#FF2E4D",
+            0
+          ],
+          [
+            "#EB0023",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.18,
+      "short": "SIR"
+    },
+    {
+      "id": "oxblood",
+      "name": "OXBLOOD",
+      "hex": "#7A1F2B",
+      "role": "GUEST",
+      "time": "LATE",
+      "energy": "LOUD",
+      "size": "SMALL",
+      "ink": "light",
+      "ink_hex": "#FBFAFF",
+      "status_bar": "light-content",
+      "gradient": {
+        "angle_deg": 205,
+        "stops": [
+          [
+            "#7A1F2B",
+            0
+          ],
+          [
+            "#5F1822",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.18,
+      "short": "OXB"
+    },
+    {
+      "id": "cherry",
+      "name": "CHERRY",
+      "hex": "#D7263D",
+      "role": "GUEST",
+      "time": "LATE",
+      "energy": "LOUD",
+      "size": "BIG",
+      "ink": "light",
+      "ink_hex": "#FBFAFF",
+      "status_bar": "light-content",
+      "gradient": {
+        "angle_deg": 205,
+        "stops": [
+          [
+            "#D7263D",
+            0
+          ],
+          [
+            "#A81E30",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.18,
+      "short": "CHE"
+    },
+    {
+      "id": "flamingo",
+      "name": "FLAMINGO",
+      "hex": "#FF5FA2",
+      "role": "HOST",
+      "time": "EARLY",
+      "energy": "LOUD",
+      "size": "SMALL",
+      "ink": "dark",
+      "ink_hex": "#14101A",
+      "status_bar": "dark-content",
+      "gradient": {
+        "angle_deg": 155,
+        "stops": [
+          [
+            "#FF5FA2",
+            0
+          ],
+          [
+            "#FF1275",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.38,
+      "short": "FLA"
+    },
+    {
+      "id": "neon",
+      "name": "NEON",
+      "hex": "#FF2E9A",
+      "role": "HOST",
+      "time": "EARLY",
+      "energy": "LOUD",
+      "size": "BIG",
+      "ink": "light",
+      "ink_hex": "#FBFAFF",
+      "status_bar": "light-content",
+      "gradient": {
+        "angle_deg": 155,
+        "stops": [
+          [
+            "#FF2E9A",
+            0
+          ],
+          [
+            "#EB0079",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.18,
+      "short": "NEO"
+    },
+    {
+      "id": "guava",
+      "name": "GUAVA",
+      "hex": "#FF7F8E",
+      "role": "EVEN",
+      "time": "EARLY",
+      "energy": "LOUD",
+      "size": "SMALL",
+      "ink": "dark",
+      "ink_hex": "#14101A",
+      "status_bar": "dark-content",
+      "gradient": {
+        "angle_deg": 180,
+        "stops": [
+          [
+            "#FF7F8E",
+            0
+          ],
+          [
+            "#FF2B44",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.38,
+      "short": "GUA"
+    },
+    {
+      "id": "magenta",
+      "name": "MAGENTA",
+      "hex": "#E0218A",
+      "role": "EVEN",
+      "time": "EARLY",
+      "energy": "LOUD",
+      "size": "BIG",
+      "ink": "light",
+      "ink_hex": "#FBFAFF",
+      "status_bar": "light-content",
+      "gradient": {
+        "angle_deg": 180,
+        "stops": [
+          [
+            "#E0218A",
+            0
+          ],
+          [
+            "#B0196C",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.18,
+      "short": "MAG"
+    },
+    {
+      "id": "rose_quartz",
+      "name": "ROSE QUARTZ",
+      "hex": "#F2A7BE",
+      "role": "GUEST",
+      "time": "EARLY",
+      "energy": "LOUD",
+      "size": "SMALL",
+      "ink": "dark",
+      "ink_hex": "#14101A",
+      "status_bar": "dark-content",
+      "gradient": {
+        "angle_deg": 205,
+        "stops": [
+          [
+            "#F2A7BE",
+            0
+          ],
+          [
+            "#E65984",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.38,
+      "short": "ROS"
+    },
+    {
+      "id": "bubblegum",
+      "name": "BUBBLEGUM",
+      "hex": "#FF8AC8",
+      "role": "GUEST",
+      "time": "EARLY",
+      "energy": "LOUD",
+      "size": "BIG",
+      "ink": "dark",
+      "ink_hex": "#14101A",
+      "status_bar": "dark-content",
+      "gradient": {
+        "angle_deg": 205,
+        "stops": [
+          [
+            "#FF8AC8",
+            0
+          ],
+          [
+            "#FF349F",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.38,
+      "short": "BUB"
+    },
+    {
+      "id": "midnight",
+      "name": "MIDNIGHT",
+      "hex": "#2B3A8C",
+      "role": "HOST",
+      "time": "LATE",
+      "energy": "QUIET",
+      "size": "SMALL",
+      "ink": "light",
+      "ink_hex": "#FBFAFF",
+      "status_bar": "light-content",
+      "gradient": {
+        "angle_deg": 155,
+        "stops": [
+          [
+            "#2B3A8C",
+            0
+          ],
+          [
+            "#222D6D",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.18,
+      "short": "MID"
+    },
+    {
+      "id": "ultraviolet",
+      "name": "ULTRAVIOLET",
+      "hex": "#6B3FE0",
+      "role": "HOST",
+      "time": "LATE",
+      "energy": "QUIET",
+      "size": "BIG",
+      "ink": "light",
+      "ink_hex": "#FBFAFF",
+      "status_bar": "light-content",
+      "gradient": {
+        "angle_deg": 155,
+        "stops": [
+          [
+            "#6B3FE0",
+            0
+          ],
+          [
+            "#4B1FC1",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.18,
+      "short": "ULT"
+    },
+    {
+      "id": "indigo",
+      "name": "INDIGO",
+      "hex": "#3F4BB8",
+      "role": "EVEN",
+      "time": "LATE",
+      "energy": "QUIET",
+      "size": "SMALL",
+      "ink": "light",
+      "ink_hex": "#FBFAFF",
+      "status_bar": "light-content",
+      "gradient": {
+        "angle_deg": 180,
+        "stops": [
+          [
+            "#3F4BB8",
+            0
+          ],
+          [
+            "#313A90",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.18,
+      "short": "IND"
+    },
+    {
+      "id": "cobalt",
+      "name": "COBALT",
+      "hex": "#1F5FD6",
+      "role": "EVEN",
+      "time": "LATE",
+      "energy": "QUIET",
+      "size": "BIG",
+      "ink": "light",
+      "ink_hex": "#FBFAFF",
+      "status_bar": "light-content",
+      "gradient": {
+        "angle_deg": 180,
+        "stops": [
+          [
+            "#1F5FD6",
+            0
+          ],
+          [
+            "#184AA7",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.18,
+      "short": "COB"
+    },
+    {
+      "id": "lavender",
+      "name": "LAVENDER",
+      "hex": "#A99BF0",
+      "role": "GUEST",
+      "time": "LATE",
+      "energy": "QUIET",
+      "size": "SMALL",
+      "ink": "dark",
+      "ink_hex": "#14101A",
+      "status_bar": "dark-content",
+      "gradient": {
+        "angle_deg": 205,
+        "stops": [
+          [
+            "#A99BF0",
+            0
+          ],
+          [
+            "#684FE5",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.38,
+      "short": "LAV"
+    },
+    {
+      "id": "periwinkle",
+      "name": "PERIWINKLE",
+      "hex": "#8FA6FF",
+      "role": "GUEST",
+      "time": "LATE",
+      "energy": "QUIET",
+      "size": "BIG",
+      "ink": "dark",
+      "ink_hex": "#14101A",
+      "status_bar": "dark-content",
+      "gradient": {
+        "angle_deg": 205,
+        "stops": [
+          [
+            "#8FA6FF",
+            0
+          ],
+          [
+            "#3760FF",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.38,
+      "short": "PER"
+    },
+    {
+      "id": "absinthe",
+      "name": "ABSINTHE",
+      "hex": "#B7E33B",
+      "role": "HOST",
+      "time": "EARLY",
+      "energy": "QUIET",
+      "size": "SMALL",
+      "ink": "dark",
+      "ink_hex": "#14101A",
+      "status_bar": "dark-content",
+      "gradient": {
+        "angle_deg": 155,
+        "stops": [
+          [
+            "#B7E33B",
+            0
+          ],
+          [
+            "#97C31C",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.38,
+      "short": "ABS"
+    },
+    {
+      "id": "jade",
+      "name": "JADE",
+      "hex": "#18B67A",
+      "role": "HOST",
+      "time": "EARLY",
+      "energy": "QUIET",
+      "size": "BIG",
+      "ink": "dark",
+      "ink_hex": "#14101A",
+      "status_bar": "dark-content",
+      "gradient": {
+        "angle_deg": 155,
+        "stops": [
+          [
+            "#18B67A",
+            0
+          ],
+          [
+            "#138E5F",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.38,
+      "short": "JAD"
+    },
+    {
+      "id": "sage",
+      "name": "SAGE",
+      "hex": "#8FB39A",
+      "role": "EVEN",
+      "time": "EARLY",
+      "energy": "QUIET",
+      "size": "SMALL",
+      "ink": "dark",
+      "ink_hex": "#14101A",
+      "status_bar": "dark-content",
+      "gradient": {
+        "angle_deg": 180,
+        "stops": [
+          [
+            "#8FB39A",
+            0
+          ],
+          [
+            "#669674",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.38,
+      "short": "SAG"
+    },
+    {
+      "id": "teal",
+      "name": "TEAL",
+      "hex": "#1FA6A0",
+      "role": "EVEN",
+      "time": "EARLY",
+      "energy": "QUIET",
+      "size": "BIG",
+      "ink": "dark",
+      "ink_hex": "#14101A",
+      "status_bar": "dark-content",
+      "gradient": {
+        "angle_deg": 180,
+        "stops": [
+          [
+            "#1FA6A0",
+            0
+          ],
+          [
+            "#18817D",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.38,
+      "short": "TEA"
+    },
+    {
+      "id": "mint",
+      "name": "MINT",
+      "hex": "#A8F0D0",
+      "role": "GUEST",
+      "time": "EARLY",
+      "energy": "QUIET",
+      "size": "SMALL",
+      "ink": "dark",
+      "ink_hex": "#14101A",
+      "status_bar": "dark-content",
+      "gradient": {
+        "angle_deg": 205,
+        "stops": [
+          [
+            "#A8F0D0",
+            0
+          ],
+          [
+            "#5BE3A7",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.38,
+      "short": "MIN"
+    },
+    {
+      "id": "seafoam",
+      "name": "SEAFOAM",
+      "hex": "#6FE0C8",
+      "role": "GUEST",
+      "time": "EARLY",
+      "energy": "QUIET",
+      "size": "BIG",
+      "ink": "dark",
+      "ink_hex": "#14101A",
+      "status_bar": "dark-content",
+      "gradient": {
+        "angle_deg": 205,
+        "stops": [
+          [
+            "#6FE0C8",
+            0
+          ],
+          [
+            "#32D3B1",
+            45
+          ],
+          [
+            "#060609",
+            100
+          ]
+        ]
+      },
+      "scrim": 0.38,
+      "short": "SEA"
+    }
+  ]
+}

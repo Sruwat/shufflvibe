@@ -12,12 +12,14 @@ from datetime import datetime, timezone
 from typing import Any
 
 import json
+import os
 from uuid import uuid4
 
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from .models import Base, Conversation, Message, Notification, PrivacySettings, Profile, Report, User
+from .product_policy import ROOM_MEMBER_INVITE_STATES, vibe_match_label
 
 
 class DomainStore:
@@ -60,7 +62,24 @@ class DomainStore:
             for statement in (
                 "ALTER TABLE plans ADD COLUMN metadata_json TEXT",
                 "ALTER TABLE rooms ADD COLUMN metadata_json TEXT",
+                "ALTER TABLE profiles ADD COLUMN avatar_url TEXT",
                 "ALTER TABLE privacy_settings ADD COLUMN visibility_json TEXT",
+                "ALTER TABLE room_members ADD COLUMN status VARCHAR(24) NOT NULL DEFAULT 'active'",
+                "ALTER TABLE room_members ADD COLUMN invited_by VARCHAR(180)",
+                "ALTER TABLE room_members ADD COLUMN updated_at VARCHAR(40)",
+                "ALTER TABLE join_requests ADD COLUMN invited_by VARCHAR(180)",
+                "ALTER TABLE join_requests ADD COLUMN created_at VARCHAR(40)",
+                "ALTER TABLE join_requests ADD COLUMN updated_at VARCHAR(40)",
+                "ALTER TABLE plans ADD COLUMN start_at VARCHAR(40)",
+                "ALTER TABLE plans ADD COLUMN end_at VARCHAR(40)",
+                "ALTER TABLE plans ADD COLUMN timezone VARCHAR(64)",
+                "ALTER TABLE rooms ADD COLUMN live_started_at VARCHAR(40)",
+                "ALTER TABLE rooms ADD COLUMN locked_at VARCHAR(40)",
+                "ALTER TABLE rooms ADD COLUMN closed_at VARCHAR(40)",
+                "ALTER TABLE rooms ADD COLUMN room_art_id VARCHAR(64)",
+                "ALTER TABLE room_proposals ADD COLUMN decided_at VARCHAR(40)",
+                "ALTER TABLE notifications ADD COLUMN created_at VARCHAR(40)",
+                "ALTER TABLE notifications ADD COLUMN read_at VARCHAR(40)",
             ):
                 try:
                     conn.execute(text(statement))
@@ -72,6 +91,9 @@ class DomainStore:
                     user_id VARCHAR(180) NOT NULL,
                     role VARCHAR(24) NOT NULL DEFAULT 'member',
                     joined_at VARCHAR(40) NOT NULL,
+                    status VARCHAR(24) NOT NULL DEFAULT 'active',
+                    invited_by VARCHAR(180),
+                    updated_at VARCHAR(40),
                     PRIMARY KEY (room_id, user_id)
                 )
             """))
@@ -100,6 +122,79 @@ class DomainStore:
                     user_id VARCHAR(180) NOT NULL,
                     read_at VARCHAR(40) NOT NULL,
                     PRIMARY KEY (notification_id, user_id)
+                )
+            """))
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS conversation_members (
+                    conversation_id VARCHAR(64) NOT NULL,
+                    user_id VARCHAR(180) NOT NULL,
+                    PRIMARY KEY (conversation_id, user_id)
+                )
+            """))
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS room_likes (
+                    room_id VARCHAR(36) NOT NULL,
+                    user_id VARCHAR(180) NOT NULL,
+                    created_at VARCHAR(40) NOT NULL,
+                    PRIMARY KEY (room_id, user_id)
+                )
+            """))
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS room_presence (
+                    room_id VARCHAR(36) NOT NULL,
+                    user_id VARCHAR(180) NOT NULL,
+                    stop_index INTEGER NOT NULL DEFAULT 0,
+                    relative_offset FLOAT NOT NULL DEFAULT 0,
+                    updated_at VARCHAR(40) NOT NULL,
+                    PRIMARY KEY (room_id, user_id)
+                )
+            """))
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS room_proposals (
+                    id VARCHAR(64) PRIMARY KEY,
+                    room_id VARCHAR(36) NOT NULL,
+                    proposer_id VARCHAR(180) NOT NULL,
+                    kind VARCHAR(32) NOT NULL,
+                    payload TEXT NOT NULL,
+                    status VARCHAR(24) NOT NULL DEFAULT 'pending',
+                    created_at VARCHAR(40) NOT NULL
+                )
+            """))
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS media_assets (
+                    id VARCHAR(64) PRIMARY KEY,
+                    owner_id VARCHAR(180) NOT NULL,
+                    kind VARCHAR(32) NOT NULL,
+                    storage_key VARCHAR(512) NOT NULL,
+                    content_type VARCHAR(120) NOT NULL,
+                    byte_size BIGINT NOT NULL,
+                    status VARCHAR(24) NOT NULL DEFAULT 'pending',
+                    created_at VARCHAR(40) NOT NULL,
+                    deleted_at VARCHAR(40)
+                )
+            """))
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS room_art (
+                    id VARCHAR(64) PRIMARY KEY,
+                    room_id VARCHAR(36) NOT NULL,
+                    media_id VARCHAR(64),
+                    preset_key VARCHAR(120),
+                    crop_json TEXT,
+                    created_by VARCHAR(180) NOT NULL,
+                    created_at VARCHAR(40) NOT NULL,
+                    active TINYINT(1) NOT NULL DEFAULT 1
+                )
+            """))
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS call_sessions (
+                    id VARCHAR(64) PRIMARY KEY,
+                    room_id VARCHAR(36) NOT NULL,
+                    provider VARCHAR(32) NOT NULL,
+                    provider_room VARCHAR(180) NOT NULL,
+                    status VARCHAR(24) NOT NULL DEFAULT 'active',
+                    created_by VARCHAR(180) NOT NULL,
+                    created_at VARCHAR(40) NOT NULL,
+                    ended_at VARCHAR(40)
                 )
             """))
             conn.execute(text("""
@@ -185,6 +280,82 @@ class DomainStore:
                     updated_by VARCHAR(180) NOT NULL DEFAULT 'system'
                 )
             """))
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS saved_venues (
+                    user_id VARCHAR(180) NOT NULL,
+                    venue_id VARCHAR(255) NOT NULL,
+                    created_at VARCHAR(40) NOT NULL,
+                    PRIMARY KEY (user_id, venue_id)
+                )
+            """))
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS stories (
+                    id VARCHAR(64) PRIMARY KEY,
+                    author_id VARCHAR(180) NOT NULL,
+                    media_url TEXT NOT NULL,
+                    media_type VARCHAR(32) NOT NULL DEFAULT 'image',
+                    caption VARCHAR(500) NOT NULL DEFAULT '',
+                    visibility VARCHAR(24) NOT NULL DEFAULT 'friends',
+                    created_at VARCHAR(40) NOT NULL,
+                    expires_at VARCHAR(40) NOT NULL
+                )
+            """))
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS posts (
+                    id VARCHAR(64) PRIMARY KEY,
+                    author_id VARCHAR(180) NOT NULL,
+                    room_id VARCHAR(64),
+                    title VARCHAR(180) NOT NULL,
+                    caption VARCHAR(1000) NOT NULL DEFAULT '',
+                    visibility VARCHAR(24) NOT NULL DEFAULT 'friends',
+                    sealed INTEGER NOT NULL DEFAULT 1,
+                    created_at VARCHAR(40) NOT NULL
+                )
+            """))
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS post_media (
+                    id VARCHAR(64) PRIMARY KEY,
+                    post_id VARCHAR(64) NOT NULL,
+                    media_url TEXT NOT NULL,
+                    sort_order INTEGER NOT NULL DEFAULT 0
+                )
+            """))
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS post_likes (
+                    post_id VARCHAR(64) NOT NULL,
+                    user_id VARCHAR(180) NOT NULL,
+                    created_at VARCHAR(40) NOT NULL,
+                    PRIMARY KEY (post_id, user_id)
+                )
+            """))
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS post_comments (
+                    id VARCHAR(64) PRIMARY KEY,
+                    post_id VARCHAR(64) NOT NULL,
+                    user_id VARCHAR(180) NOT NULL,
+                    body VARCHAR(1000) NOT NULL,
+                    created_at VARCHAR(40) NOT NULL,
+                    deleted INTEGER NOT NULL DEFAULT 0
+                )
+            """))
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS muted_users (
+                    user_id VARCHAR(180) NOT NULL,
+                    target_id VARCHAR(180) NOT NULL,
+                    created_at VARCHAR(40) NOT NULL,
+                    PRIMARY KEY (user_id, target_id)
+                )
+            """))
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS room_music (
+                    room_id VARCHAR(64) PRIMARY KEY,
+                    track_id VARCHAR(120) NOT NULL,
+                    title VARCHAR(180) NOT NULL,
+                    artist VARCHAR(180) NOT NULL,
+                    updated_by VARCHAR(180) NOT NULL,
+                    updated_at VARCHAR(40) NOT NULL
+                )
+            """))
             # Keep the existing contract fixture available from the canonical
             # store; it is a locked sample room, not an application fallback.
             ignore = "INSERT IGNORE" if conn.dialect.name == "mysql" else "INSERT OR IGNORE"
@@ -200,14 +371,24 @@ class DomainStore:
     def profile_get(self, user_id: str) -> dict[str, Any]:
         self.ensure_user(user_id)
         with self.engine.connect() as conn:
-            row = conn.execute(text("SELECT display_name,city,pronouns,bio,preferences FROM profiles WHERE user_id=:id"), {"id": user_id}).mappings().first()
+            row = conn.execute(text("SELECT display_name,city,pronouns,bio,preferences,avatar_url FROM profiles WHERE user_id=:id"), {"id": user_id}).mappings().first()
         if not row:
             return {"name": "", "city": "New Delhi", "pronouns": "", "bio": "", "preferences": {}}
         preferences = row.get("preferences") or {}
         if isinstance(preferences, str):
             try: preferences = json.loads(preferences)
             except ValueError: preferences = {}
-        return {"name": row.get("display_name") or "", "city": row.get("city") or "New Delhi", "pronouns": row.get("pronouns") or "", "bio": row.get("bio") or "", "preferences": preferences}
+        return {"name": row.get("display_name") or "", "city": row.get("city") or "New Delhi", "pronouns": row.get("pronouns") or "", "bio": row.get("bio") or "", "avatar_url": row.get("avatar_url") or "", "preferences": preferences}
+
+    @staticmethod
+    def _vibe_match(left: dict[str, Any], right: dict[str, Any]) -> tuple[int, str] | None:
+        shared = [key for key in set(left) & set(right) if isinstance(left.get(key), (int, float)) and isinstance(right.get(key), (int, float))]
+        if not shared:
+            return None
+        distance = sum(min(100.0, abs(float(left[key]) - float(right[key]))) for key in shared) / len(shared)
+        score = max(0, min(100, round(100 - distance)))
+        label = vibe_match_label(score)
+        return score, label
 
     def people_search(self, user_id: str, query: str = "", limit: int = 24) -> list[dict[str, Any]]:
         """Return discoverable member profiles for room and capsule invites."""
@@ -218,7 +399,8 @@ class DomainStore:
                 SELECT u.id AS id,
                        COALESCE(NULLIF(p.display_name, ''), u.name, '') AS name,
                        COALESCE(p.city, 'New Delhi') AS city,
-                       COALESCE(p.bio, '') AS bio
+                       COALESCE(p.bio, '') AS bio,
+                       COALESCE(ps.discoverability, 1) AS discoverable
                 FROM auth_users u
                 LEFT JOIN profiles p ON p.user_id = u.id
                 LEFT JOIN privacy_settings ps ON ps.user_id = u.id
@@ -229,12 +411,27 @@ class DomainStore:
                 ORDER BY LOWER(COALESCE(NULLIF(p.display_name, ''), u.name, '')) ASC
                 LIMIT :limit
             """), {"user_id": user_id, "query": query.strip().lower(), "needle": needle, "limit": limit}).mappings().all()
-        return [dict(row) for row in rows]
+        mine = self.latest_assessment(user_id)
+        mine_scores = (mine or {}).get("scores", {})
+        results: list[dict[str, Any]] = []
+        for row in rows:
+            item = dict(row)
+            latest = self.latest_assessment(str(item["id"]))
+            item.pop("discoverable", None)
+            item["vibe_name"] = (latest or {}).get("vibe_name", "")
+            item["vibe_completed_at"] = (latest or {}).get("completed_at")
+            item["vibe_available"] = bool(latest and latest.get("scores"))
+            match = self._vibe_match(mine_scores, (latest or {}).get("scores", {})) if mine_scores and latest else None
+            item["vibe_match_score"] = match[0] if match else None
+            item["vibe_match_label"] = match[1] if match else "Complete today’s vibe to see a match"
+            results.append(item)
+        results.sort(key=lambda item: (item["vibe_match_score"] is not None, item["vibe_match_score"] or -1, str(item.get("name", "")).lower()), reverse=True)
+        return results
 
     def profile_update(self, user_id: str, payload: dict[str, Any]) -> dict[str, Any]:
         self.ensure_user(user_id, name=payload.get("name", ""))
         with self.engine.begin() as conn:
-            conn.execute(text("""UPDATE profiles SET display_name=:name, city=:city, pronouns=:pronouns, bio=:bio, preferences=:preferences WHERE user_id=:id"""), {"id": user_id, "name": payload.get("name", ""), "city": payload.get("city", "New Delhi"), "pronouns": payload.get("pronouns", ""), "bio": payload.get("bio", ""), "preferences": self._json(payload.get("preferences", {}))})
+            conn.execute(text("""UPDATE profiles SET display_name=:name, city=:city, pronouns=:pronouns, bio=:bio, avatar_url=:avatar_url, preferences=:preferences WHERE user_id=:id"""), {"id": user_id, "name": payload.get("name", ""), "city": payload.get("city", "New Delhi"), "pronouns": payload.get("pronouns", ""), "bio": payload.get("bio", ""), "avatar_url": payload.get("avatar_url", ""), "preferences": self._json(payload.get("preferences", {}))})
         return self.profile_get(user_id)
 
     def profile_delete(self, user_id: str) -> None:
@@ -351,11 +548,11 @@ class DomainStore:
         self.ensure_user(plan["user_id"])
         with self.engine.begin() as conn:
             conn.execute(text("""INSERT INTO plans
-                (id,user_id,style,chemistry,status,metadata_json)
-                VALUES (:id,:user,:style,:chemistry,:status,:metadata)"""), {
+                (id,user_id,style,chemistry,status,metadata_json,start_at,end_at,timezone)
+                VALUES (:id,:user,:style,:chemistry,:status,:metadata,:start_at,:end_at,:timezone)"""), {
                 "id": plan["id"], "user": plan["user_id"], "style": plan.get("style", plan.get("title", "")),
                 "chemistry": self._json(plan.get("chemistry", {})), "status": plan.get("status", "draft"),
-                "metadata": self._json(plan),
+                "metadata": self._json(plan), "start_at": plan.get("start_at"), "end_at": plan.get("end_at"), "timezone": plan.get("timezone", "Asia/Kolkata"),
             })
             for stop in plan.get("selected_stops", []):
                 conn.execute(text("""INSERT INTO plan_stops
@@ -374,7 +571,7 @@ class DomainStore:
                 return None
             stops = conn.execute(text("SELECT * FROM plan_stops WHERE plan_id=:id ORDER BY stop_index"), {"id": plan_id}).mappings().all()
         plan = self._json_obj(row.get("metadata_json"))
-        plan.update({"id": row["id"], "user_id": row["user_id"], "style": row.get("style") or plan.get("style", ""), "status": row.get("status") or plan.get("status", "draft"), "locked": (row.get("status") == "locked") or bool(plan.get("locked"))})
+        plan.update({"id": row["id"], "user_id": row["user_id"], "style": row.get("style") or plan.get("style", ""), "status": row.get("status") or plan.get("status", "draft"), "locked": (row.get("status") == "locked") or bool(plan.get("locked")), "start_at": row.get("start_at") or plan.get("start_at"), "end_at": row.get("end_at") or plan.get("end_at"), "timezone": row.get("timezone") or plan.get("timezone") or "Asia/Kolkata"})
         selected = []
         for stop in stops:
             meta = self._json_obj(stop.get("arrival_window"))
@@ -412,6 +609,11 @@ class DomainStore:
             conn.execute(text("UPDATE plans SET status='locked',metadata_json=:metadata WHERE id=:id"), {"id": plan_id, "metadata": self._json(metadata)})
         return self.get_plan(plan_id)
 
+    def list_user_plans(self, user_id: str) -> list[dict[str, Any]]:
+        with self.engine.connect() as conn:
+            rows = conn.execute(text("SELECT id FROM plans WHERE user_id=:user AND status<>'skeleton' ORDER BY id DESC"), {"user": user_id}).all()
+        return [plan for row in rows if (plan := self.get_plan(str(row[0])))]
+
     def create_room(self, room: dict[str, Any]) -> dict[str, Any]:
         self.ensure_user(room["owner_id"])
         members = list(dict.fromkeys([room["owner_id"], *room.get("member_ids", room.get("members", []))]))
@@ -423,7 +625,7 @@ class DomainStore:
             })
             for member in members:
                 self.ensure_user(member)
-                conn.execute(text("INSERT INTO room_members(room_id,user_id,role,joined_at) VALUES (:room,:user,:role,:now)"), {"room": room["id"], "user": member, "role": "host" if member == room["owner_id"] else "member", "now": self._now().isoformat()})
+                conn.execute(text("INSERT INTO room_members(room_id,user_id,role,joined_at,status,updated_at) VALUES (:room,:user,:role,:now,'active',:now)"), {"room": room["id"], "user": member, "role": "host" if member == room["owner_id"] else "member", "now": self._now().isoformat()})
             conn.execute(text("INSERT INTO conversations(id,room_id,kind,title) VALUES (:id,:room,'group',:title)"), {"id": f"conversation-{room['id']}", "room": room["id"], "title": room["title"]})
         return self.get_room(room["id"])
 
@@ -431,9 +633,16 @@ class DomainStore:
         with self.engine.connect() as conn:
             row = conn.execute(text("SELECT * FROM rooms WHERE id=:id"), {"id": room_id}).mappings().first()
             if not row: return None
-            members = conn.execute(text("SELECT user_id FROM room_members WHERE room_id=:id ORDER BY joined_at"), {"id": room_id}).all()
+            members = conn.execute(text("SELECT user_id FROM room_members WHERE room_id=:id AND status='active' ORDER BY joined_at"), {"id": room_id}).all()
+            membership_rows = conn.execute(text("SELECT user_id,role,status,invited_by,joined_at,updated_at FROM room_members WHERE room_id=:id ORDER BY joined_at"), {"id": room_id}).mappings().all()
             invites = conn.execute(text("SELECT * FROM room_invites WHERE room_id=:id ORDER BY created_at DESC"), {"id": room_id}).mappings().all()
-        room = self._json_obj(row.get("metadata_json")); room.update({"id": row["id"], "owner_id": row["host_id"], "title": row["title"], "visibility": row["visibility"], "status": row["status"], "members": [str(item[0]) for item in members], "join_requests": room.get("join_requests", [])})
+            art = conn.execute(text("SELECT ra.id,ra.media_id,ra.preset_key,ra.crop_json,ra.created_by,ra.created_at,ma.storage_key,ma.status AS media_status FROM room_art ra LEFT JOIN media_assets ma ON ma.id=ra.media_id WHERE ra.room_id=:id AND ra.active=1 ORDER BY ra.created_at DESC LIMIT 1"), {"id": room_id}).mappings().first()
+        room = self._json_obj(row.get("metadata_json")); room.update({"id": row["id"], "owner_id": row["host_id"], "title": row["title"], "visibility": row["visibility"], "status": row["status"], "members": [str(item[0]) for item in members], "member_states": [dict(item) for item in membership_rows], "join_requests": room.get("join_requests", [])})
+        if art:
+            room["room_art"] = {**dict(art), "crop": self._json_obj(art.get("crop_json"))}
+            public_base = os.getenv("S3_PUBLIC_BASE_URL", "").strip()
+            if public_base and art.get("storage_key") and art.get("media_status") == "ready":
+                room["room_art"]["media_url"] = public_base.rstrip("/") + "/" + str(art["storage_key"]).lstrip("/")
         if invites: room["invite_token"] = invites[0].get("invite_token")
         return room
 
@@ -446,12 +655,88 @@ class DomainStore:
             conn.execute(text("UPDATE rooms SET title=COALESCE(:title,title),visibility=COALESCE(:visibility,visibility),status=COALESCE(:status,status),metadata_json=:metadata WHERE id=:id"), {**fields, "title": changes.get("title"), "visibility": changes.get("visibility"), "status": changes.get("status")})
         return self.get_room(room_id)
 
-    def add_member(self, room_id: str, user_id: str, role: str = "member") -> dict[str, Any] | None:
+    def update_plan_schedule(self, plan_id: str, *, start_at: str | None, end_at: str | None, timezone_name: str) -> dict[str, Any] | None:
+        with self.engine.begin() as conn:
+            result = conn.execute(text("UPDATE plans SET start_at=:start_at,end_at=:end_at,timezone=:timezone WHERE id=:id"), {"id": plan_id, "start_at": start_at, "end_at": end_at, "timezone": timezone_name})
+            if not result.rowcount:
+                return None
+        return self.get_plan(plan_id)
+
+    def set_room_runtime(self, room_id: str, *, status: str | None = None, live_started_at: str | None = None, locked_at: str | None = None, closed_at: str | None = None) -> dict[str, Any] | None:
+        with self.engine.begin() as conn:
+            row = conn.execute(text("SELECT id FROM rooms WHERE id=:id"), {"id": room_id}).first()
+            if not row:
+                return None
+            conn.execute(text("UPDATE rooms SET status=COALESCE(:status,status),live_started_at=COALESCE(:live_started_at,live_started_at),locked_at=COALESCE(:locked_at,locked_at),closed_at=COALESCE(:closed_at,closed_at) WHERE id=:id"), {"id": room_id, "status": status, "live_started_at": live_started_at, "locked_at": locked_at, "closed_at": closed_at})
+        return self.get_room(room_id)
+
+    def create_room_art(self, *, room_id: str, created_by: str, media_id: str | None, preset_key: str | None, crop: dict[str, Any] | None) -> dict[str, Any]:
+        art_id = f"art-{uuid4().hex}"
+        now = self._now().isoformat()
+        with self.engine.begin() as conn:
+            conn.execute(text("UPDATE room_art SET active=0 WHERE room_id=:room"), {"room": room_id})
+            conn.execute(text("INSERT INTO room_art(id,room_id,media_id,preset_key,crop_json,created_by,created_at,active) VALUES (:id,:room,:media,:preset,:crop,:user,:created,1)"), {"id": art_id, "room": room_id, "media": media_id, "preset": preset_key, "crop": self._json(crop or {}), "user": created_by, "created": now})
+            conn.execute(text("UPDATE rooms SET room_art_id=:art WHERE id=:room"), {"art": art_id, "room": room_id})
+        return self.get_room_art(art_id) or {"id": art_id, "room_id": room_id, "media_id": media_id, "preset_key": preset_key, "crop": crop or {}, "created_by": created_by, "created_at": now}
+
+    def get_room_art(self, art_id: str) -> dict[str, Any] | None:
+        with self.engine.connect() as conn:
+            row = conn.execute(text("SELECT id,room_id,media_id,preset_key,crop_json,created_by,created_at,active FROM room_art WHERE id=:id"), {"id": art_id}).mappings().first()
+        if not row:
+            return None
+        return {**dict(row), "crop": self._json_obj(row.get("crop_json"))}
+
+    def create_media_asset(self, *, media_id: str, owner_id: str, kind: str, storage_key: str, content_type: str, byte_size: int) -> dict[str, Any]:
+        now = self._now().isoformat()
+        with self.engine.begin() as conn:
+            conn.execute(text("INSERT INTO media_assets(id,owner_id,kind,storage_key,content_type,byte_size,status,created_at) VALUES (:id,:owner,:kind,:key,:type,:size,'pending',:created)"), {"id": media_id, "owner": owner_id, "kind": kind, "key": storage_key, "type": content_type, "size": byte_size, "created": now})
+        return {"id": media_id, "owner_id": owner_id, "kind": kind, "storage_key": storage_key, "content_type": content_type, "byte_size": byte_size, "status": "pending", "created_at": now}
+
+    def get_media_asset(self, media_id: str) -> dict[str, Any] | None:
+        with self.engine.connect() as conn:
+            row = conn.execute(text("SELECT id,owner_id,kind,storage_key,content_type,byte_size,status,created_at,deleted_at FROM media_assets WHERE id=:id"), {"id": media_id}).mappings().first()
+        return dict(row) if row else None
+
+    def complete_media_asset(self, media_id: str, owner_id: str) -> dict[str, Any] | None:
+        with self.engine.begin() as conn:
+            result = conn.execute(text("UPDATE media_assets SET status='ready' WHERE id=:id AND owner_id=:owner AND status='pending'"), {"id": media_id, "owner": owner_id})
+            if not result.rowcount:
+                return None
+        return self.get_media_asset(media_id)
+
+    def delete_media_asset(self, media_id: str, owner_id: str) -> bool:
+        with self.engine.begin() as conn:
+            result = conn.execute(text("UPDATE media_assets SET status='deleted',deleted_at=:now WHERE id=:id AND owner_id=:owner AND status<>'deleted'"), {"id": media_id, "owner": owner_id, "now": self._now().isoformat()})
+        return bool(result.rowcount)
+
+    def add_member(self, room_id: str, user_id: str, role: str = "member", *, status: str = "active", invited_by: str | None = None) -> dict[str, Any] | None:
+        if status not in ROOM_MEMBER_INVITE_STATES:
+            raise ValueError("invalid room membership status")
         self.ensure_user(user_id)
         with self.engine.begin() as conn:
-            if not conn.execute(text("SELECT 1 FROM room_members WHERE room_id=:room AND user_id=:user"), {"room": room_id, "user": user_id}).first():
-                conn.execute(text("INSERT INTO room_members(room_id,user_id,role,joined_at) VALUES (:room,:user,:role,:now)"), {"room": room_id, "user": user_id, "role": role, "now": self._now().isoformat()})
+            existing = conn.execute(text("SELECT status FROM room_members WHERE room_id=:room AND user_id=:user"), {"room": room_id, "user": user_id}).mappings().first()
+            now = self._now().isoformat()
+            if not existing:
+                conn.execute(text("INSERT INTO room_members(room_id,user_id,role,joined_at,status,invited_by,updated_at) VALUES (:room,:user,:role,:now,:status,:invited_by,:now)"), {"room": room_id, "user": user_id, "role": role, "now": now, "status": status, "invited_by": invited_by})
+            else:
+                conn.execute(text("UPDATE room_members SET role=:role,status=:status,invited_by=COALESCE(:invited_by,invited_by),updated_at=:now WHERE room_id=:room AND user_id=:user"), {"room": room_id, "user": user_id, "role": role, "status": status, "invited_by": invited_by, "now": now})
         return self.get_room(room_id)
+
+    def transition_member(self, room_id: str, user_id: str, status: str) -> dict[str, Any] | None:
+        if status not in ROOM_MEMBER_INVITE_STATES:
+            raise ValueError("invalid room membership status")
+        with self.engine.begin() as conn:
+            row = conn.execute(text("SELECT room_id,user_id,role,status,invited_by,joined_at FROM room_members WHERE room_id=:room AND user_id=:user"), {"room": room_id, "user": user_id}).mappings().first()
+            if not row:
+                return None
+            current = str(row["status"] or "active")
+            allowed = {"invited": {"accepted", "declined", "removed"}, "requested": {"accepted", "declined", "removed"}, "accepted": {"active", "removed"}, "active": {"removed"}, "declined": {"requested", "invited", "removed"}, "removed": {"invited", "requested"}}
+            if status != current and status not in allowed.get(current, set()):
+                raise ValueError(f"invalid membership transition: {current} -> {status}")
+            now = self._now().isoformat()
+            conn.execute(text("UPDATE room_members SET status=:status,updated_at=:now WHERE room_id=:room AND user_id=:user"), {"room": room_id, "user": user_id, "status": status, "now": now})
+            result = dict(row); result.update({"status": status, "updated_at": now})
+        return result
 
     def create_invite(self, room_id: str, created_by: str, token: str, expires_at: str | None) -> dict[str, Any]:
         invite_id = new_id = uuid4().hex
@@ -485,24 +770,32 @@ class DomainStore:
 
     def add_join_request(self, request: dict[str, Any]) -> dict[str, Any]:
         self.ensure_user(request["member_id"])
+        now = request.get("created_at") or self._now().isoformat()
         with self.engine.begin() as conn:
-            conn.execute(text("INSERT INTO join_requests(id,room_id,user_id,status,note) VALUES (:id,:room,:user,:status,:note)"), {"id": request["id"], "room": request["room_id"], "user": request["member_id"], "status": request["status"], "note": request.get("note", "")})
+            conn.execute(text("INSERT INTO join_requests(id,room_id,user_id,status,note,invited_by,created_at,updated_at) VALUES (:id,:room,:user,:status,:note,:invited_by,:created_at,:created_at)"), {"id": request["id"], "room": request["room_id"], "user": request["member_id"], "status": request["status"], "note": request.get("note", ""), "invited_by": request.get("invited_by"), "created_at": now})
+            member_params = {"room": request["room_id"], "user": request["member_id"], "now": now, "member_status": "invited" if request.get("invited_by") else "requested", "invited_by": request.get("invited_by")}
+            exists = conn.execute(text("SELECT 1 FROM room_members WHERE room_id=:room AND user_id=:user"), member_params).first()
+            if exists:
+                conn.execute(text("UPDATE room_members SET status=:member_status,invited_by=:invited_by,updated_at=:now WHERE room_id=:room AND user_id=:user"), member_params)
+            else:
+                conn.execute(text("INSERT INTO room_members(room_id,user_id,role,joined_at,status,invited_by,updated_at) VALUES (:room,:user,'member',:now,:member_status,:invited_by,:now)"), member_params)
         return request
 
     def join_requests(self, room_id: str, status: str = "pending") -> list[dict[str, Any]]:
         with self.engine.connect() as conn:
             clause = "room_id=:room" if status == "all" else "room_id=:room AND status=:status"
             params = {"room": room_id, "status": status}
-            rows = conn.execute(text(f"SELECT id,room_id,user_id,status,note FROM join_requests WHERE {clause} ORDER BY id"), params).mappings().all()
-        return [{"id": row["id"], "room_id": row["room_id"], "member_id": row["user_id"], "status": row["status"], "note": row["note"], "created_at": None} for row in rows]
+            rows = conn.execute(text(f"SELECT id,room_id,user_id,status,note,invited_by,created_at,updated_at FROM join_requests WHERE {clause} ORDER BY id"), params).mappings().all()
+        return [{"id": row["id"], "room_id": row["room_id"], "member_id": row["user_id"], "status": row["status"], "note": row["note"], "invited_by": row.get("invited_by"), "created_at": row.get("created_at"), "updated_at": row.get("updated_at")} for row in rows]
 
     def decide_join_request(self, request_id: str, status: str) -> dict[str, Any] | None:
         with self.engine.begin() as conn:
-            row = conn.execute(text("SELECT id,room_id,user_id,status,note FROM join_requests WHERE id=:id"), {"id": request_id}).mappings().first()
+            row = conn.execute(text("SELECT id,room_id,user_id,status,note,invited_by,created_at FROM join_requests WHERE id=:id"), {"id": request_id}).mappings().first()
             if not row: return None
-            conn.execute(text("UPDATE join_requests SET status=:status WHERE id=:id"), {"id": request_id, "status": status})
-        result = {"id": row["id"], "room_id": row["room_id"], "member_id": row["user_id"], "status": status, "note": row["note"]}
-        if status == "accepted": self.add_member(str(row["room_id"]), str(row["user_id"]))
+            conn.execute(text("UPDATE join_requests SET status=:status,updated_at=:now WHERE id=:id"), {"id": request_id, "status": status, "now": self._now().isoformat()})
+        result = {"id": row["id"], "room_id": row["room_id"], "member_id": row["user_id"], "status": status, "note": row["note"], "invited_by": row.get("invited_by"), "created_at": row.get("created_at")}
+        self.transition_member(str(row["room_id"]), str(row["user_id"]), "accepted" if status == "accepted" else "declined")
+        if status == "accepted": self.transition_member(str(row["room_id"]), str(row["user_id"]), "active")
         return result
 
     def get_capsule(self, capsule_id: str) -> dict[str, Any] | None:
@@ -530,7 +823,9 @@ class DomainStore:
                 LEFT JOIN room_members rm ON rm.room_id=c.room_id
                 LEFT JOIN gatherings g ON g.conversation_id=c.id
                 LEFT JOIN gathering_members gm ON gm.gathering_id=g.id
-                WHERE rm.user_id=:user OR gm.user_id=:user ORDER BY c.id
+                WHERE rm.user_id=:user OR gm.user_id=:user
+                UNION SELECT conversation_id FROM conversation_members WHERE user_id=:user
+                ORDER BY id
             """), {"user": user_id}).all()
         return [str(row[0]) for row in rows]
 
@@ -543,12 +838,16 @@ class DomainStore:
                 JOIN gatherings g ON g.conversation_id=c.id
                 JOIN gathering_members gm ON gm.gathering_id=g.id
                 WHERE c.id=:conversation AND gm.user_id=:user"""), {"conversation": conversation_id, "user": user_id}).first())
+            if conn.execute(text("SELECT 1 FROM conversation_members WHERE conversation_id=:conversation AND user_id=:user"), {"conversation": conversation_id, "user": user_id}).first():
+                return True
+            return False
 
     def conversation_room_members(self, conversation_id: str) -> tuple[str | None, list[str]]:
         with self.engine.connect() as conn:
             room_id = conn.execute(text("SELECT room_id FROM conversations WHERE id=:id"), {"id": conversation_id}).scalar()
             if not room_id:
-                return None, []
+                members = conn.execute(text("SELECT user_id FROM conversation_members WHERE conversation_id=:conversation ORDER BY user_id"), {"conversation": conversation_id}).all()
+                return None, [str(row[0]) for row in members]
             members = conn.execute(text("SELECT user_id FROM room_members WHERE room_id=:room ORDER BY joined_at"), {"room": room_id}).all()
         return str(room_id), [str(row[0]) for row in members]
 
@@ -559,8 +858,73 @@ class DomainStore:
                 WHERE m.conversation_id=:conversation AND m.sender_id<>:user
                 AND NOT EXISTS (SELECT 1 FROM message_receipts r WHERE r.message_id=m.id AND r.user_id=:user)"""), {"conversation": conversation_id, "user": user_id}).scalar()
         with self.engine.connect() as conn:
-            title = conn.execute(text("SELECT title FROM conversations WHERE id=:id"), {"id": conversation_id}).scalar()
-        return {"id": conversation_id, "kind": "group", "title": str(title or conversation_id), "unread": int(unread or 0), "messages": messages}
+            title, kind = conn.execute(text("SELECT title,kind FROM conversations WHERE id=:id"), {"id": conversation_id}).first() or (None, "group")
+        return {"id": conversation_id, "kind": str(kind or "group"), "title": str(title or conversation_id), "unread": int(unread or 0), "messages": messages}
+
+    def create_direct_conversation(self, user_id: str, target_id: str, title: str) -> dict[str, Any]:
+        conversation_id = f"conversation-direct-{uuid4().hex}"
+        with self.engine.begin() as conn:
+            conn.execute(text("INSERT INTO conversations(id,room_id,kind,title) VALUES (:id,NULL,'direct',:title)"), {"id": conversation_id, "title": title})
+            conn.execute(text("INSERT INTO conversation_members(conversation_id,user_id) VALUES (:conversation,:user),(:conversation,:target)"), {"conversation": conversation_id, "user": user_id, "target": target_id})
+        return self.conversation_summary(conversation_id, user_id)
+
+    def toggle_room_like(self, room_id: str, user_id: str) -> dict[str, Any]:
+        with self.engine.begin() as conn:
+            existing = conn.execute(text("SELECT 1 FROM room_likes WHERE room_id=:room AND user_id=:user"), {"room": room_id, "user": user_id}).first()
+            if existing:
+                conn.execute(text("DELETE FROM room_likes WHERE room_id=:room AND user_id=:user"), {"room": room_id, "user": user_id})
+                liked = False
+            else:
+                conn.execute(text("INSERT INTO room_likes(room_id,user_id,created_at) VALUES (:room,:user,:created)"), {"room": room_id, "user": user_id, "created": self._now().isoformat()})
+                liked = True
+            count = conn.execute(text("SELECT COUNT(*) FROM room_likes WHERE room_id=:room"), {"room": room_id}).scalar()
+        return {"room_id": room_id, "liked": liked, "likes": int(count or 0)}
+
+    def room_activity(self, room_id: str) -> dict[str, int]:
+        with self.engine.connect() as conn:
+            joins = conn.execute(text("SELECT COUNT(*) FROM join_requests WHERE room_id=:room AND status='pending'"), {"room": room_id}).scalar()
+            messages = conn.execute(text("SELECT COUNT(*) FROM messages m JOIN conversations c ON c.id=m.conversation_id WHERE c.room_id=:room"), {"room": room_id}).scalar()
+            likes = conn.execute(text("SELECT COUNT(*) FROM room_likes WHERE room_id=:room"), {"room": room_id}).scalar()
+        return {"join_requests": int(joins or 0), "messages": int(messages or 0), "likes": int(likes or 0)}
+
+    def add_room_proposal(self, proposal: dict[str, Any]) -> dict[str, Any]:
+        with self.engine.begin() as conn:
+            conn.execute(text("INSERT INTO room_proposals(id,room_id,proposer_id,kind,payload,status,created_at) VALUES (:id,:room,:user,:kind,:payload,'pending',:created)"), {"id": proposal["id"], "room": proposal["room_id"], "user": proposal["proposer_id"], "kind": proposal["kind"], "payload": self._json(proposal.get("payload", {})), "created": proposal["created_at"]})
+        return proposal
+
+    def room_proposals(self, room_id: str, status: str = "all") -> list[dict[str, Any]]:
+        clause = "" if status == "all" else " AND status=:status"
+        params = {"room": room_id, "status": status}
+        with self.engine.connect() as conn:
+            rows = conn.execute(text(f"SELECT id,room_id,proposer_id,kind,payload,status,created_at FROM room_proposals WHERE room_id=:room{clause} ORDER BY created_at DESC"), params).mappings().all()
+        return [{**dict(row), "payload": self._json_obj(row["payload"])} for row in rows]
+
+    def decide_room_proposal(self, proposal_id: str, status: str, room_id: str | None = None) -> dict[str, Any] | None:
+        with self.engine.begin() as conn:
+            clause = " AND room_id=:room" if room_id else ""
+            params = {"status": status, "id": proposal_id, "room": room_id}
+            result = conn.execute(text(f"UPDATE room_proposals SET status=:status WHERE id=:id{clause}"), params)
+            if not result.rowcount:
+                return None
+        with self.engine.connect() as conn:
+            row = conn.execute(text("SELECT id,room_id,proposer_id,kind,payload,status,created_at FROM room_proposals WHERE id=:id"), {"id": proposal_id}).mappings().first()
+        return {**dict(row), "payload": self._json_obj(row["payload"])} if row else None
+
+    def save_room_presence(self, room_id: str, user_id: str, stop_index: int, relative_offset: float) -> dict[str, Any]:
+        now = self._now().isoformat()
+        with self.engine.begin() as conn:
+            params = {"room": room_id, "user": user_id, "stop": stop_index, "offset": relative_offset, "updated": now}
+            exists = conn.execute(text("SELECT 1 FROM room_presence WHERE room_id=:room AND user_id=:user"), params).first()
+            if exists:
+                conn.execute(text("UPDATE room_presence SET stop_index=:stop,relative_offset=:offset,updated_at=:updated WHERE room_id=:room AND user_id=:user"), params)
+            else:
+                conn.execute(text("INSERT INTO room_presence(room_id,user_id,stop_index,relative_offset,updated_at) VALUES (:room,:user,:stop,:offset,:updated)"), params)
+        return {"room_id": room_id, "user_id": user_id, "stop_index": stop_index, "relative_offset": relative_offset, "updated_at": now}
+
+    def room_trajectory(self, room_id: str) -> list[dict[str, Any]]:
+        with self.engine.connect() as conn:
+            rows = conn.execute(text("SELECT rp.user_id,rp.stop_index,rp.relative_offset,rp.updated_at,COALESCE(p.display_name,rp.user_id) AS user_name,p.avatar_url FROM room_presence rp LEFT JOIN profiles p ON p.user_id=rp.user_id WHERE rp.room_id=:room ORDER BY rp.user_id"), {"room": room_id}).mappings().all()
+        return [dict(row) for row in rows]
 
     def conversation_messages(self, conversation_id: str) -> list[dict[str, Any]]:
         if not self.available:
@@ -599,13 +963,13 @@ class DomainStore:
             if unread_only:
                 query = query.where(Notification.read.is_(False))
             rows = session.scalars(query).all()
-            return [{"id": row.id, "user_id": row.user_id, "kind": row.kind, **(row.payload or {}), "read": bool(row.read)} for row in rows]
+            return [{"id": row.id, "user_id": row.user_id, "kind": row.kind, **(row.payload or {}), "read": bool(row.read), "created_at": row.created_at, "read_at": row.read_at} for row in rows]
 
     def add_notification(self, *, notification_id: str, user_id: str, kind: str, payload: dict[str, Any]) -> dict[str, Any]:
         self.ensure_user(user_id)
         with self.Session.begin() as session:
-            session.add(Notification(id=notification_id, user_id=user_id, kind=kind, payload=payload, read=False))
-        return {"id": notification_id, "user_id": user_id, "kind": kind, **payload, "read": False}
+            session.add(Notification(id=notification_id, user_id=user_id, kind=kind, payload=payload, read=False, created_at=self._now().isoformat()))
+        return {"id": notification_id, "user_id": user_id, "kind": kind, **payload, "read": False, "created_at": self._now().isoformat(), "read_at": None}
 
     def mark_notification_read(self, notification_id: str, user_id: str) -> bool:
         with self.Session.begin() as session:
@@ -613,6 +977,7 @@ class DomainStore:
             if not row or row.user_id != user_id:
                 return False
             row.read = True
+            row.read_at = self._now().isoformat()
             with self.engine.begin() as conn:
                 params = {"notification": notification_id, "user": user_id, "now": self._now().isoformat()}
                 if conn.execute(text("SELECT 1 FROM notification_reads WHERE notification_id=:notification AND user_id=:user"), params).first():
@@ -642,4 +1007,119 @@ class DomainStore:
                 return False
             row.status = status
             return True
+
+    def list_saved_venues(self, user_id: str) -> list[str]:
+        with self.engine.connect() as conn:
+            rows = conn.execute(text("SELECT venue_id FROM saved_venues WHERE user_id=:user ORDER BY created_at DESC"), {"user": user_id}).all()
+        return [str(row[0]) for row in rows]
+
+    def save_venue(self, user_id: str, venue_id: str) -> list[str]:
+        with self.engine.begin() as conn:
+            params = {"user": user_id, "venue": venue_id, "now": self._now().isoformat()}
+            if not conn.execute(text("SELECT 1 FROM saved_venues WHERE user_id=:user AND venue_id=:venue"), params).first():
+                conn.execute(text("INSERT INTO saved_venues(user_id,venue_id,created_at) VALUES (:user,:venue,:now)"), params)
+        return self.list_saved_venues(user_id)
+
+    def unsave_venue(self, user_id: str, venue_id: str) -> list[str]:
+        with self.engine.begin() as conn:
+            conn.execute(text("DELETE FROM saved_venues WHERE user_id=:user AND venue_id=:venue"), {"user": user_id, "venue": venue_id})
+        return self.list_saved_venues(user_id)
+
+    def create_story(self, story: dict[str, Any]) -> dict[str, Any]:
+        with self.engine.begin() as conn:
+            conn.execute(text("""INSERT INTO stories(id,author_id,media_url,media_type,caption,visibility,created_at,expires_at)
+                VALUES (:id,:author,:url,:type,:caption,:visibility,:created,:expires)"""), story)
+        return {
+            "id": story["id"], "author_id": story["author"], "media_url": story["url"],
+            "media_type": story["type"], "caption": story["caption"],
+            "visibility": story["visibility"], "created_at": story["created"], "expires_at": story["expires"],
+        }
+
+    def list_stories(self, user_id: str) -> list[dict[str, Any]]:
+        now = self._now().isoformat()
+        with self.engine.begin() as conn:
+            conn.execute(text("DELETE FROM stories WHERE expires_at <= :now"), {"now": now})
+            rows = conn.execute(text("""SELECT s.*, COALESCE(NULLIF(p.display_name,''), s.author_id) AS author_name
+                FROM stories s LEFT JOIN profiles p ON p.user_id=s.author_id
+                WHERE s.expires_at > :now AND (s.author_id=:user OR s.visibility='everyone' OR s.visibility='friends')
+                ORDER BY s.created_at DESC"""), {"now": now, "user": user_id}).mappings().all()
+        return [dict(row) for row in rows]
+
+    def delete_story(self, story_id: str, user_id: str) -> bool:
+        with self.engine.begin() as conn:
+            result = conn.execute(text("DELETE FROM stories WHERE id=:id AND author_id=:author"), {"id": story_id, "author": user_id})
+        return bool(result.rowcount)
+
+    def create_post(self, post: dict[str, Any], media: list[dict[str, Any]]) -> dict[str, Any]:
+        with self.engine.begin() as conn:
+            conn.execute(text("INSERT INTO posts(id,author_id,room_id,title,caption,visibility,sealed,created_at) VALUES (:id,:author_id,:room_id,:title,:caption,:visibility,:sealed,:created_at)"), post)
+            for item in media:
+                conn.execute(text("INSERT INTO post_media(id,post_id,media_url,sort_order) VALUES (:id,:post_id,:media_url,:sort_order)"), item)
+        return self.get_post(post["id"], post["author_id"]) or post
+
+    def get_post(self, post_id: str, user_id: str) -> dict[str, Any] | None:
+        with self.engine.connect() as conn:
+            row = conn.execute(text("SELECT p.*, COALESCE(NULLIF(pr.display_name,''),p.author_id) AS author_name, (SELECT COUNT(*) FROM post_likes l WHERE l.post_id=p.id) AS likes, (SELECT COUNT(*) FROM post_comments c WHERE c.post_id=p.id AND c.deleted=0) AS comments, EXISTS(SELECT 1 FROM post_likes l WHERE l.post_id=p.id AND l.user_id=:user) AS liked FROM posts p LEFT JOIN profiles pr ON pr.user_id=p.author_id WHERE p.id=:id"), {"id": post_id, "user": user_id}).mappings().first()
+            if not row: return None
+            media = conn.execute(text("SELECT id,media_url,sort_order FROM post_media WHERE post_id=:id ORDER BY sort_order,id"), {"id": post_id}).mappings().all()
+        result = dict(row)
+        result["media"] = [dict(item) for item in media]
+        # SQLite returns INTEGER booleans as 0/1 while MySQL may return a
+        # native boolean. Keep the API contract stable across local and
+        # production-backed environments.
+        result["sealed"] = bool(result.get("sealed"))
+        result["liked"] = bool(result.get("liked"))
+        return result
+
+    def list_posts(self, user_id: str, older: bool = False) -> list[dict[str, Any]]:
+        with self.engine.connect() as conn:
+            rows = conn.execute(text("SELECT p.id FROM posts p WHERE p.visibility IN ('friends','everyone') ORDER BY p.created_at DESC LIMIT :limit OFFSET :offset"), {"limit": 20, "offset": 20 if older else 0}).all()
+        return [item for row in rows if (item := self.get_post(str(row[0]), user_id))]
+
+    def toggle_post_like(self, post_id: str, user_id: str) -> dict[str, Any]:
+        with self.engine.begin() as conn:
+            params = {"post": post_id, "user": user_id, "now": self._now().isoformat()}
+            exists = conn.execute(text("SELECT 1 FROM post_likes WHERE post_id=:post AND user_id=:user"), params).first()
+            if exists: conn.execute(text("DELETE FROM post_likes WHERE post_id=:post AND user_id=:user"), params); liked = False
+            else: conn.execute(text("INSERT INTO post_likes(post_id,user_id,created_at) VALUES (:post,:user,:now)"), params); liked = True
+            count = conn.execute(text("SELECT COUNT(*) FROM post_likes WHERE post_id=:post"), params).scalar() or 0
+        return {"post_id": post_id, "liked": liked, "likes": int(count)}
+
+    def add_post_comment(self, comment: dict[str, Any]) -> dict[str, Any]:
+        with self.engine.begin() as conn: conn.execute(text("INSERT INTO post_comments(id,post_id,user_id,body,created_at) VALUES (:id,:post_id,:user_id,:body,:created_at)"), comment)
+        return comment
+
+    def list_post_comments(self, post_id: str) -> list[dict[str, Any]]:
+        with self.engine.connect() as conn: rows = conn.execute(text("SELECT c.*, COALESCE(NULLIF(p.display_name,''),c.user_id) AS user_name FROM post_comments c LEFT JOIN profiles p ON p.user_id=c.user_id WHERE c.post_id=:post AND c.deleted=0 ORDER BY c.created_at ASC"), {"post": post_id}).mappings().all()
+        return [dict(row) for row in rows]
+
+    def delete_post_comment(self, comment_id: str, user_id: str) -> bool:
+        with self.engine.begin() as conn: result = conn.execute(text("UPDATE post_comments SET deleted=1 WHERE id=:id AND user_id=:user"), {"id": comment_id, "user": user_id})
+        return bool(result.rowcount)
+
+    def mute_user(self, user_id: str, target_id: str) -> None:
+        with self.engine.begin() as conn:
+            insert = "INSERT IGNORE" if conn.dialect.name in {"mysql", "mariadb"} else "INSERT OR IGNORE"
+            conn.execute(text(f"{insert} INTO muted_users(user_id,target_id,created_at) VALUES (:user,:target,:now)"), {"user": user_id, "target": target_id, "now": self._now().isoformat()})
+
+    def unmute_user(self, user_id: str, target_id: str) -> None:
+        with self.engine.begin() as conn: conn.execute(text("DELETE FROM muted_users WHERE user_id=:user AND target_id=:target"), {"user": user_id, "target": target_id})
+
+    def muted_users(self, user_id: str) -> list[str]:
+        with self.engine.connect() as conn: rows = conn.execute(text("SELECT target_id FROM muted_users WHERE user_id=:user ORDER BY target_id"), {"user": user_id}).all()
+        return [str(row[0]) for row in rows]
+
+    def get_room_music(self, room_id: str) -> dict[str, Any] | None:
+        with self.engine.connect() as conn:
+            row = conn.execute(text("SELECT * FROM room_music WHERE room_id=:room"), {"room": room_id}).mappings().first()
+        return dict(row) if row else None
+
+    def set_room_music(self, room_id: str, track: dict[str, Any]) -> dict[str, Any]:
+        with self.engine.begin() as conn:
+            params = {**track, "room": room_id, "now": self._now().isoformat()}
+            if conn.execute(text("SELECT 1 FROM room_music WHERE room_id=:room"), params).first():
+                conn.execute(text("UPDATE room_music SET track_id=:track_id,title=:title,artist=:artist,updated_by=:updated_by,updated_at=:now WHERE room_id=:room"), params)
+            else:
+                conn.execute(text("INSERT INTO room_music(room_id,track_id,title,artist,updated_by,updated_at) VALUES (:room,:track_id,:title,:artist,:updated_by,:now)"), params)
+        return self.get_room_music(room_id) or {"room_id": room_id, **track}
 

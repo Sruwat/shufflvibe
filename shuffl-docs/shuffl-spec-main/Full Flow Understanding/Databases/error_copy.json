@@ -1,0 +1,110 @@
+{
+  "_about": "Texts for errors and refusals. Never show a technical error to the user. Each server error code has one text and one client action.",
+  "codes": [
+    {
+      "code": "NETWORK",
+      "text": "No connection. Showing what was saved.",
+      "action": "thin bar under the top row"
+    },
+    {
+      "code": "FAILED",
+      "text": "That did not work. Try again.",
+      "action": "small message at the bottom for 3 seconds"
+    },
+    {
+      "code": "VIBE_REQUIRED",
+      "text": "",
+      "action": "open the swipe gate (Section 2)"
+    },
+    {
+      "code": "NOT_VERIFIED",
+      "text": "Verify your profile to do this.",
+      "action": "pop-up with VERIFY NOW and LATER"
+    },
+    {
+      "code": "SUSPENDED",
+      "text": "Your account is paused while we read a report.",
+      "action": "pop-up with OK"
+    },
+    {
+      "code": "GONE",
+      "text": "This night has gone.",
+      "action": "remove the card; message at the bottom"
+    },
+    {
+      "code": "FULL",
+      "text": "This night is full.",
+      "action": "the button becomes FULL (disabled)"
+    },
+    {
+      "code": "DECLINED_BEFORE",
+      "text": "You said no to this night.",
+      "action": "disable the button"
+    },
+    {
+      "code": "NOT_FRIENDS",
+      "text": "You are not friends any more.",
+      "action": "disable the input bar"
+    },
+    {
+      "code": "INVITE_NOT_ALLOWED",
+      "text": "This person only takes invites from people they know.",
+      "action": "message at the bottom"
+    },
+    {
+      "code": "USERNAME_TAKEN",
+      "text": "That name is taken. Try another one.",
+      "action": "red line under the field"
+    },
+    {
+      "code": "USERNAME_RULES",
+      "text": "3 to 20 letters, numbers, dots or underscores.",
+      "action": "red line under the field"
+    },
+    {
+      "code": "USERNAME_TOO_SOON",
+      "text": "You can change your name again on {date}.",
+      "action": "line under the field"
+    },
+    {
+      "code": "OTP_WRONG",
+      "text": "Wrong code. Try again.",
+      "action": "boxes shake and clear"
+    },
+    {
+      "code": "OTP_LIMIT",
+      "text": "Too many tries. Wait an hour and try again.",
+      "action": "line under the boxes"
+    },
+    {
+      "code": "FACE_NO_MATCH",
+      "text": "We could not match your face with your picture. Try again, or change your picture.",
+      "action": "two buttons: TRY AGAIN, CHANGE PICTURE"
+    },
+    {
+      "code": "FACE_LIMIT",
+      "text": "Too many tries today. Try again tomorrow.",
+      "action": "line under the oval"
+    },
+    {
+      "code": "LOCK_COHOST_NO_VIBE",
+      "text": "{name} has not done today's swipe yet.",
+      "action": "lock stays disabled; line in the lock sheet"
+    },
+    {
+      "code": "LOCK_NO_STOPS",
+      "text": "Add a stop first.",
+      "action": "lock stays disabled"
+    },
+    {
+      "code": "GALLERY_LIMIT",
+      "text": "That is ten for this stop.",
+      "action": "shutter disabled for this stop"
+    },
+    {
+      "code": "ONLY_HOSTS",
+      "text": "Only the host and co-hosts can add people.",
+      "action": "message at the bottom"
+    }
+  ]
+}

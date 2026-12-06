@@ -34,6 +34,11 @@ def _load_local_env() -> None:
     This intentionally does not overwrite variables already supplied by the
     process environment, so deployment secrets remain authoritative.
     """
+    # Tests and deployment processes provide their own isolated environment.
+    # Loading a developer's backend/.env during test collection can silently
+    # enable production-only gates such as SHUFFL_REQUIRE_MYSQL.
+    if os.getenv("APP_ENV", "development").strip().lower() == "test" or os.getenv("SHUFFL_TEST_MODE") == "1":
+        return
     env_path = Path(__file__).resolve().parents[1] / ".env"
     if not env_path.exists():
         return
@@ -81,7 +86,7 @@ async def app_lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="SHUFFL API", version="0.2.0", lifespan=app_lifespan)
+app = FastAPI(title="SHFFL API", version="0.2.0", lifespan=app_lifespan)
 app.mount("/admin", StaticFiles(directory=str(Path(__file__).resolve().parents[2] / "admin_dashboard"), html=True), name="admin-dashboard")
 MEDIA_ROOT = Path(__file__).resolve().parents[1] / "data" / "media"
 MEDIA_ROOT.mkdir(parents=True, exist_ok=True)
@@ -98,6 +103,33 @@ app.add_middleware(
 )
 _public_limiter = SlidingWindowLimiter(env_int("SHUFFL_RATE_LIMIT_PER_MINUTE", 120))
 _stop_options_limiter = SlidingWindowLimiter(env_int("SHUFFL_STOP_OPTIONS_RATE_LIMIT_PER_MINUTE", 30))
+
+_FULL_FLOW_DATABASE_DIR = Path(__file__).resolve().parents[2] / "shuffl-docs" / "shuffl-spec-main" / "Full Flow Understanding" / "Databases"
+_full_flow_database_cache: dict[str, Any] | None = None
+
+
+def _full_flow_database() -> dict[str, Any]:
+    """Load the final-flow copy/config database as one read-only API contract."""
+    global _full_flow_database_cache
+    if _full_flow_database_cache is not None:
+        return _full_flow_database_cache
+    if not _FULL_FLOW_DATABASE_DIR.exists():
+        raise HTTPException(status_code=503, detail="Full-flow database is unavailable")
+    payload: dict[str, Any] = {}
+    for source in sorted(_FULL_FLOW_DATABASE_DIR.glob("*.json")):
+        try:
+            payload[source.stem] = json.loads(source.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise HTTPException(status_code=503, detail=f"Invalid full-flow database: {source.name}") from exc
+    _full_flow_database_cache = payload
+    return payload
+
+
+@app.get("/v1/reference-data")
+def reference_data() -> dict[str, Any]:
+    """Expose the authoritative Full Flow Understanding databases to clients."""
+    data = _full_flow_database()
+    return {"version": "full-flow-understanding", "sources": sorted(data), "data": data}
 
 
 async def operational_middleware(request, call_next):
@@ -203,11 +235,11 @@ class AssessmentCompletion(BaseModel):
 
 class SkeletonRequest(BaseModel):
     scores: dict[str, float] = Field(default_factory=dict)
-    stops: int = Field(ge=1, le=3)
+    stops: int = Field(ge=1, le=6)
     energy: float = Field(ge=0, le=100)
     crowd: float = Field(ge=0, le=100)
     tags: list[str] = Field(default_factory=list, max_length=8)
-    stop_durations: list[float] = Field(default_factory=list, max_length=3)
+    stop_durations: list[float] = Field(default_factory=list, max_length=6)
     source: str = Field(default="assessment", max_length=40)
 
 
@@ -232,12 +264,14 @@ class SelectedPlanRequest(BaseModel):
     title: str = Field(min_length=1, max_length=160)
     duration_hours: float = Field(gt=0, le=16)
     scores: dict[str, float] = Field(default_factory=dict)
-    stops: list[SelectedPlanStop] = Field(min_length=1, max_length=3)
+    # A draft may be created before the user selects the first venue. Locking
+    # still rejects empty/incomplete plans; scheduling a draft is allowed.
+    stops: list[SelectedPlanStop] = Field(default_factory=list, max_length=6)
     chemistry: dict[str, Any] = Field(default_factory=dict)
 
 
 class SelectedPlanStopsUpdate(BaseModel):
-    stops: list[SelectedPlanStop] = Field(min_length=1, max_length=3)
+    stops: list[SelectedPlanStop] = Field(min_length=1, max_length=6)
 
 
 class RoomRequest(BaseModel):
@@ -249,6 +283,7 @@ class RoomRequest(BaseModel):
 class RoomUpdate(BaseModel):
     title: str | None = Field(default=None, min_length=1, max_length=160)
     visibility: str | None = None
+    status: str | None = None
 
 
 class InviteJoinRequest(BaseModel):
@@ -271,6 +306,37 @@ class JoinDecision(BaseModel):
     status: str
 
 
+class RoomProposalCreate(BaseModel):
+    kind: str = Field(default="venue", min_length=1, max_length=32)
+    payload: dict[str, Any] = Field(default_factory=dict)
+
+
+class RoomProposalDecision(BaseModel):
+    status: str
+
+
+class RoomMemberInvite(BaseModel):
+    target_user_id: str = Field(min_length=1, max_length=180)
+
+
+class PlanScheduleRequest(BaseModel):
+    start_at: str | None = None
+    end_at: str | None = None
+    timezone: str = Field(default="Asia/Kolkata", min_length=1, max_length=64)
+
+
+class RoomArtRequest(BaseModel):
+    media_id: str | None = None
+    preset_key: str | None = Field(default=None, max_length=120)
+    crop: dict[str, Any] = Field(default_factory=dict)
+
+
+class MediaUploadIntent(BaseModel):
+    kind: str = Field(default="room_art", pattern="^(room_art|avatar)$")
+    content_type: str = Field(min_length=3, max_length=120)
+    byte_size: int = Field(gt=0, le=10_000_000)
+
+
 class CapsuleRequest(BaseModel):
     room_id: str
     member_ids: list[str] = Field(default_factory=list)
@@ -284,6 +350,15 @@ class CapsuleApproval(BaseModel):
 class MessageRequest(BaseModel):
     conversation_id: str
     body: str = Field(min_length=1, max_length=4000)
+
+
+class DirectConversationRequest(BaseModel):
+    target_user_id: str = Field(min_length=1, max_length=180)
+
+
+class RoomPresenceUpdate(BaseModel):
+    stop_index: int = Field(default=0, ge=0, le=20)
+    relative_offset: float = Field(default=0, ge=-1, le=1)
 
 
 class ReportRequest(BaseModel):
@@ -307,7 +382,38 @@ class ProfileUpdate(BaseModel):
     city: str = Field(default="New Delhi", max_length=120)
     pronouns: str = Field(default="", max_length=40)
     bio: str = Field(default="", max_length=500)
+    avatar_url: str = Field(default="", max_length=2000)
     preferences: dict[str, float] = Field(default_factory=dict)
+
+
+class StoryCreate(BaseModel):
+    media_url: str = Field(min_length=1, max_length=2000)
+    media_type: str = Field(default="image", max_length=32)
+    caption: str = Field(default="", max_length=500)
+    visibility: str = Field(default="friends", max_length=24)
+
+
+class PostCreate(BaseModel):
+    room_id: str | None = None
+    title: str = Field(min_length=1, max_length=180)
+    caption: str = Field(default="", max_length=1000)
+    visibility: str = Field(default="friends", max_length=24)
+    sealed: bool = True
+    media_urls: list[str] = Field(default_factory=list, max_length=12)
+
+
+class PostCommentCreate(BaseModel):
+    body: str = Field(min_length=1, max_length=1000)
+
+
+class MuteRequest(BaseModel):
+    target_id: str = Field(min_length=1, max_length=200)
+
+
+class MusicTrack(BaseModel):
+    track_id: str = Field(min_length=1, max_length=120)
+    title: str = Field(min_length=1, max_length=180)
+    artist: str = Field(min_length=1, max_length=180)
 
 
 class FriendRequestPayload(BaseModel):
@@ -571,6 +677,7 @@ def _room_snapshot(room_id: str) -> dict[str, Any]:
         "type": "room_state",
         "room": {key: value for key, value in room.items() if key != "join_requests"},
         "plan": _domain_store.get_plan(room.get("plan_id")) if _domain_store.available else None,
+        "trajectory": _domain_store.room_trajectory(room_id) if _domain_store.available else [],
     }
 
 
@@ -1376,8 +1483,12 @@ def google_login(payload: GoogleAuthRequest) -> dict[str, Any]:
     the audience must match GOOGLE_OAUTH_CLIENT_ID. Access tokens are never
     accepted as a substitute for an ID token.
     """
-    client_id = os.getenv("GOOGLE_OAUTH_CLIENT_ID", "").strip()
-    if not client_id:
+    allowed_client_ids = {
+        os.getenv("GOOGLE_OAUTH_CLIENT_ID", "").strip(),
+        os.getenv("GOOGLE_ANDROID_OAUTH_CLIENT_ID", "").strip(),
+        os.getenv("GOOGLE_IOS_OAUTH_CLIENT_ID", "").strip(),
+    } - {""}
+    if not allowed_client_ids:
         raise HTTPException(status_code=503, detail="Google login is not configured")
     try:
         query = urllib.parse.urlencode({"id_token": payload.id_token})
@@ -1385,7 +1496,7 @@ def google_login(payload: GoogleAuthRequest) -> dict[str, Any]:
             claims = __import__("json").loads(response.read().decode("utf-8"))
     except Exception as exc:
         raise HTTPException(status_code=401, detail="Google token could not be verified") from exc
-    if claims.get("aud") != client_id or claims.get("iss") not in {"accounts.google.com", "https://accounts.google.com"}:
+    if claims.get("aud") not in allowed_client_ids or claims.get("iss") not in {"accounts.google.com", "https://accounts.google.com"}:
         raise HTTPException(status_code=401, detail="Google token audience or issuer is invalid")
     if str(claims.get("email_verified", "")).lower() != "true":
         raise HTTPException(status_code=401, detail="Google email is not verified")
@@ -1928,6 +2039,31 @@ def get_plan(plan_id: str, authorization: str | None = Header(default=None)) -> 
     return plan
 
 
+@app.put("/v1/plans/{plan_id}/schedule")
+def schedule_plan(plan_id: str, payload: PlanScheduleRequest, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    plan = _domain_store.get_plan(plan_id)
+    if plan is None:
+        raise HTTPException(status_code=404, detail="Plan not found")
+    if plan.get("user_id") != _request_user_id(authorization):
+        raise HTTPException(status_code=403, detail="Only the plan owner can schedule this plan")
+    if plan.get("locked"):
+        raise HTTPException(status_code=409, detail="Locked plans cannot change their schedule")
+    if bool(payload.start_at) != bool(payload.end_at):
+        raise HTTPException(status_code=422, detail="start_at and end_at must be supplied together")
+    if payload.start_at and payload.end_at and payload.start_at >= payload.end_at:
+        raise HTTPException(status_code=422, detail="end_at must be after start_at")
+    return _domain_store.update_plan_schedule(plan_id, start_at=payload.start_at, end_at=payload.end_at, timezone_name=payload.timezone) or plan
+
+
+@app.get("/v1/plans")
+def list_plans(authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    return {"items": _domain_store.list_user_plans(_request_user_id(authorization))}
+
+
 @app.patch("/v1/plans/{plan_id}/stops")
 def update_plan_stops(plan_id: str, payload: SelectedPlanStopsUpdate, authorization: str | None = Header(default=None)) -> dict[str, Any]:
     if not _domain_store.available:
@@ -2113,6 +2249,186 @@ def public_live_venue(venue_id: str, authorization: str | None = Header(default=
     return {"venue_id": venue_id, "google_live": live, "persisted": False}
 
 
+@app.get("/v1/saved-venues")
+def list_saved_venues(authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    return {"items": _domain_store.list_saved_venues(user_id)}
+
+
+@app.post("/v1/saved-venues/{venue_id}")
+def save_venue(venue_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    venue = store.get_venue(venue_id)
+    if not venue or venue.get("verification_status") == "rejected":
+        raise HTTPException(status_code=404, detail="Venue not found")
+    return {"venue_id": venue_id, "saved": True, "items": _domain_store.save_venue(user_id, venue_id)}
+
+
+@app.delete("/v1/saved-venues/{venue_id}")
+def unsave_venue(venue_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    return {"venue_id": venue_id, "saved": False, "items": _domain_store.unsave_venue(user_id, venue_id)}
+
+
+@app.get("/v1/stories")
+def list_stories(authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    return {"items": _domain_store.list_stories(user_id)}
+
+
+@app.post("/v1/stories")
+def create_story(payload: StoryCreate, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    if payload.media_type not in {"image", "video"}:
+        raise HTTPException(status_code=422, detail="media_type must be image or video")
+    if payload.visibility not in {"friends", "everyone", "private"}:
+        raise HTTPException(status_code=422, detail="invalid story visibility")
+    created = datetime.now(timezone.utc)
+    story = {
+        "id": new_id("story"),
+        "author": user_id,
+        "url": payload.media_url,
+        "type": payload.media_type,
+        "caption": payload.caption.strip(),
+        "visibility": payload.visibility,
+        "created": created.isoformat(),
+        "expires": (created + __import__('datetime').timedelta(hours=24)).isoformat(),
+    }
+    return _domain_store.create_story(story)
+
+
+@app.post("/v1/stories/upload")
+async def upload_story_media(file: UploadFile = File(...), authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    suffix = Path(file.filename or "upload").suffix.lower()
+    allowed = {".jpg", ".jpeg", ".png", ".webp", ".mp4", ".mov", ".m4v"}
+    if suffix not in allowed:
+        raise HTTPException(status_code=422, detail="Only JPG, PNG, WEBP, MP4, MOV or M4V stories are supported")
+    content = await file.read()
+    if len(content) > 25 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Story media must be 25MB or smaller")
+    media_id = new_id("story-media")
+    target_dir = MEDIA_ROOT / "stories" / user_id
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target = target_dir / f"{media_id}{suffix}"
+    target.write_bytes(content)
+    return {"media_url": f"/media/stories/{user_id}/{target.name}", "media_type": "video" if suffix in {".mp4", ".mov", ".m4v"} else "image"}
+
+
+@app.delete("/v1/stories/{story_id}")
+def delete_story(story_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    if not _domain_store.delete_story(story_id, user_id):
+        raise HTTPException(status_code=404, detail="Story not found")
+    return {"deleted": True, "id": story_id}
+
+
+@app.get("/v1/posts")
+def list_posts(older: bool = False, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    if not _domain_store.available: raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    return {"items": _domain_store.list_posts(user_id, older=older)}
+
+
+@app.post("/v1/posts")
+def create_post(payload: PostCreate, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    if not _domain_store.available: raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    if payload.visibility not in {"friends", "everyone", "private"}: raise HTTPException(status_code=422, detail="invalid post visibility")
+    post_id = new_id("post")
+    post = {"id": post_id, "author_id": user_id, "room_id": payload.room_id, "title": payload.title.strip(), "caption": payload.caption.strip(), "visibility": payload.visibility, "sealed": int(payload.sealed), "created_at": datetime.now(timezone.utc).isoformat()}
+    media = [{"id": new_id("post-media"), "post_id": post_id, "media_url": url, "sort_order": index} for index, url in enumerate(payload.media_urls)]
+    return _domain_store.create_post(post, media)
+
+
+@app.post("/v1/posts/{post_id}/like")
+def like_post(post_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    if not _domain_store.available: raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    if not _domain_store.get_post(post_id, user_id): raise HTTPException(status_code=404, detail="Post not found")
+    return _domain_store.toggle_post_like(post_id, user_id)
+
+
+@app.get("/v1/posts/{post_id}/comments")
+def list_post_comments(post_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    _request_user_id(authorization)
+    if not _domain_store.available: raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    return {"items": _domain_store.list_post_comments(post_id)}
+
+
+@app.post("/v1/posts/{post_id}/comments")
+def create_post_comment(post_id: str, payload: PostCommentCreate, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    if not _domain_store.available: raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    if not _domain_store.get_post(post_id, user_id): raise HTTPException(status_code=404, detail="Post not found")
+    comment = {"id": new_id("comment"), "post_id": post_id, "user_id": user_id, "body": payload.body.strip(), "created_at": datetime.now(timezone.utc).isoformat()}
+    return _domain_store.add_post_comment(comment)
+
+
+@app.delete("/v1/posts/comments/{comment_id}")
+def delete_post_comment(comment_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    if not _domain_store.available: raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    if not _domain_store.delete_post_comment(comment_id, user_id): raise HTTPException(status_code=404, detail="Comment not found")
+    return {"deleted": True, "id": comment_id}
+
+
+CURATED_MUSIC: tuple[dict[str, str], ...] = (
+    {"track_id": "midnight-city", "title": "Midnight City", "artist": "M83"},
+    {"track_id": "sunset-lover", "title": "Sunset Lover", "artist": "Petit Biscuit"},
+    {"track_id": "electric-feel", "title": "Electric Feel", "artist": "MGMT"},
+    {"track_id": "sky-full-of-stars", "title": "A Sky Full of Stars", "artist": "Coldplay"},
+)
+
+
+@app.get("/v1/music")
+def list_music() -> dict[str, Any]:
+    return {"items": list(CURATED_MUSIC), "source": "shuffl_curated_catalogue", "streaming": False}
+
+
+@app.get("/v1/rooms/{room_id}/music")
+def get_room_music(room_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    room = _domain_store.get_room(room_id)
+    if room is None:
+        raise HTTPException(status_code=404, detail="Room not found")
+    if user_id not in room.get("members", []):
+        raise HTTPException(status_code=403, detail="You are not a member of this room")
+    return {"track": _domain_store.get_room_music(room_id)}
+
+
+@app.patch("/v1/rooms/{room_id}/music")
+def set_room_music(room_id: str, payload: MusicTrack, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    room = _domain_store.get_room(room_id)
+    if room is None:
+        raise HTTPException(status_code=404, detail="Room not found")
+    if room.get("owner_id") != user_id:
+        raise HTTPException(status_code=403, detail="Only the room host can set the soundtrack")
+    track = next((item for item in CURATED_MUSIC if item["track_id"] == payload.track_id), None)
+    if track is None:
+        raise HTTPException(status_code=422, detail="Choose a track from the SHUFFL catalogue")
+    saved = _domain_store.set_room_music(room_id, {**track, "updated_by": user_id})
+    _queue_room_event(room_id, "music_updated", track=saved)
+    return {"track": saved}
+
+
 def _venue_fit(item: dict[str, Any], target: dict[str, float]) -> float:
     scores = item.get("scores") or {}
     aliases = {"ENRG": "energy", "CROWD": "crowd", "TALK": "conversation", "MOVE": "movement", "GAMES": "games", "FOOD": "food", "LIVE": "live_music", "POL": "politics", "SCEN": "scene", "HERIT": "heritage"}
@@ -2170,8 +2486,117 @@ def rooms(status: str | None = None, visibility: str | None = None, authorizatio
             selected_stops = plan.get("selected_stops", [])
             item["selected_stops"] = selected_stops
             item["stop_count"] = len(selected_stops) or plan.get("stops", 0)
+        if _domain_store.available:
+            item["activity"] = _domain_store.room_activity(str(room["id"]))
         public_items.append(item)
     return {"items": public_items}
+
+
+@app.put("/v1/rooms/{room_id}/art")
+def set_room_art(room_id: str, payload: RoomArtRequest, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    user_id = _request_user_id(authorization)
+    room = _domain_store.get_room(room_id)
+    if room is None:
+        raise HTTPException(status_code=404, detail="Room not found")
+    if room.get("owner_id") != user_id:
+        raise HTTPException(status_code=403, detail="Only the room host can change room art")
+    if not payload.media_id and not payload.preset_key:
+        raise HTTPException(status_code=422, detail="media_id or preset_key is required")
+    if payload.media_id:
+        media = _domain_store.get_media_asset(payload.media_id)
+        if not media or media.get("owner_id") != user_id or media.get("status") != "ready" or media.get("kind") != "room_art":
+            raise HTTPException(status_code=422, detail="Room-art media is not ready or is not owned by you")
+    art = _domain_store.create_room_art(room_id=room_id, created_by=user_id, media_id=payload.media_id, preset_key=payload.preset_key, crop=payload.crop)
+    _queue_room_event(room_id, "room_art_updated", room_art=art)
+    return art
+
+
+@app.post("/v1/media/upload-intent")
+def media_upload_intent(payload: MediaUploadIntent, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    if payload.content_type not in {"image/jpeg", "image/png", "image/webp"}:
+        raise HTTPException(status_code=422, detail="Only JPEG, PNG and WebP images are supported")
+    user_id = _request_user_id(authorization)
+    media_id = f"media-{uuid4().hex}"
+    storage_key = f"{payload.kind}/{user_id}/{media_id}"
+    asset = _domain_store.create_media_asset(media_id=media_id, owner_id=user_id, kind=payload.kind, storage_key=storage_key, content_type=payload.content_type, byte_size=payload.byte_size)
+    bucket = os.getenv("S3_BUCKET", "").strip()
+    if not bucket:
+        return {"asset": asset, "upload_url": None, "storage_configured": False}
+    try:
+        import boto3
+        client = boto3.client("s3", endpoint_url=os.getenv("S3_ENDPOINT_URL") or None, region_name=os.getenv("S3_REGION") or None, aws_access_key_id=os.getenv("S3_ACCESS_KEY_ID") or None, aws_secret_access_key=os.getenv("S3_SECRET_ACCESS_KEY") or None)
+        upload_url = client.generate_presigned_url("put_object", Params={"Bucket": bucket, "Key": storage_key, "ContentType": payload.content_type}, ExpiresIn=900, HttpMethod="PUT")
+    except Exception as exc:
+        _log.warning("media_upload_intent_failed media_id=%s error=%s", media_id, type(exc).__name__)
+        return {"asset": asset, "upload_url": None, "storage_configured": False}
+    return {"asset": asset, "upload_url": upload_url, "storage_configured": True}
+
+
+@app.post("/v1/media/{media_id}/complete")
+def complete_media_upload(media_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    asset = _domain_store.complete_media_asset(media_id, _request_user_id(authorization))
+    if asset is None:
+        raise HTTPException(status_code=404, detail="Media asset not found or already completed")
+    return asset
+
+
+@app.delete("/v1/media/{media_id}")
+def delete_media(media_id: str, authorization: str | None = Header(default=None)) -> dict[str, bool]:
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    if not _domain_store.delete_media_asset(media_id, _request_user_id(authorization)):
+        raise HTTPException(status_code=404, detail="Media asset not found")
+    return {"deleted": True}
+
+
+@app.get("/v1/rooms/discovery")
+def room_discovery(q: str = "", time_window: str | None = None, distance: str | None = None, chemistry_min: int | None = Query(default=None, ge=0, le=100), section: str | None = None, cursor: str | None = None, limit: int = Query(default=20, ge=1, le=50), authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    """Return the two documented discovery sections without exposing raw location."""
+    user_id = _request_user_id(authorization)
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    visible = rooms(status="hosted", visibility="public", authorization=authorization).get("items", [])
+    needle = q.strip().lower()
+    if needle:
+        visible = [item for item in visible if needle in str(item.get("title", "")).lower() or needle in str(item.get("owner_id", "")).lower() or any(needle in str(stop.get("name", "")).lower() or needle in str(stop.get("area", "")).lower() for stop in item.get("selected_stops", []))]
+    if time_window:
+        visible = [item for item in visible if time_window in str((item.get("metadata") or {}).get("time_window", item.get("time_window", "")))]
+    mine = _domain_store.latest_assessment(user_id) or {}
+    mine_scores = mine.get("scores", {})
+    your_mix: list[dict[str, Any]] = []
+    vibe_nights: list[dict[str, Any]] = []
+    for item in visible:
+        members = [member for member in item.get("members", []) if member != user_id]
+        matches: list[int] = []
+        for member in members:
+            latest = _domain_store.latest_assessment(str(member)) or {}
+            match = _domain_store._vibe_match(mine_scores, latest.get("scores", {})) if mine_scores and latest.get("scores") else None
+            if match:
+                matches.append(match[0])
+        compatibility = round(sum(matches) / len(matches)) if matches else None
+        activity = item.get("activity") or {}
+        activity_score = int(activity.get("messages", 0)) * 2 + int(activity.get("join_requests", 0)) + int(activity.get("likes", 0))
+        item["vibe_compatibility"] = compatibility
+        item["activity_level"] = "hot" if activity_score >= 8 else "active" if activity_score >= 2 else "quiet"
+        item["stale"] = activity_score == 0
+        item["join_state"] = "member" if user_id in item.get("members", []) else "available"
+        item["distance_mode"] = "approximate_area" if distance else None
+        if chemistry_min is None or (compatibility is not None and compatibility >= chemistry_min):
+            vibe_nights.append(item)
+        your_mix.append(item)
+    your_mix.sort(key=lambda item: (int(item.get("activity", {}).get("likes", 0)), int(item.get("activity", {}).get("messages", 0)), str(item.get("title", "")).lower()), reverse=True)
+    vibe_nights.sort(key=lambda item: (item.get("vibe_compatibility") is not None, item.get("vibe_compatibility") or -1, int(item.get("activity", {}).get("messages", 0))), reverse=True)
+    if section == "your_mix":
+        vibe_nights = []
+    elif section == "vibe_nights":
+        your_mix = []
+    return {"your_mix": your_mix[:limit], "vibe_nights": vibe_nights[:limit], "items": (your_mix or vibe_nights)[:limit], "next_cursor": None, "filters": {"time_window": time_window, "distance": distance, "chemistry_min": chemistry_min, "cursor": cursor}}
 
 
 @app.patch("/v1/rooms/{room_id}")
@@ -2181,7 +2606,8 @@ def update_room(room_id: str, payload: RoomUpdate, authorization: str | None = H
     room = _domain_store.get_room(room_id)
     if room is None:
         raise HTTPException(status_code=404, detail="Room not found")
-    if room.get("owner_id", "demo-user") != _request_user_id(authorization):
+    user_id = _request_user_id(authorization)
+    if room.get("owner_id", "demo-user") != user_id:
         raise HTTPException(status_code=403, detail="Only the room host can edit this room")
     changes: dict[str, Any] = {}
     if payload.title is not None:
@@ -2192,7 +2618,16 @@ def update_room(room_id: str, payload: RoomUpdate, authorization: str | None = H
         if room["status"] == "hosted":
             raise HTTPException(status_code=409, detail="Visibility is frozen after hosting")
         changes["visibility"] = payload.visibility
+    if payload.status is not None:
+        if payload.status not in {"draft", "closed"}:
+            raise HTTPException(status_code=422, detail="invalid room status")
+        if room["status"] != "hosted" and payload.status == "closed":
+            raise HTTPException(status_code=409, detail="Only a hosted room can be closed")
+        changes["status"] = payload.status
     result = _domain_store.update_room(room_id, **changes)
+    if payload.status == "closed":
+        result = _domain_store.set_room_runtime(room_id, status="closed", closed_at=datetime.now(timezone.utc).isoformat()) or result
+        _record_notification(room.get("owner_id", user_id), "room_closed", {"title": "Room closed", "body": f"{room['title']} is no longer accepting activity.", "room_id": room_id})
     _queue_room_event(room_id, "room_updated")
     return result or room
 
@@ -2219,7 +2654,8 @@ def host_room(room_id: str, plan_id: str, authorization: str | None = Header(def
     with _domain_store.engine.begin() as conn:
         metadata = json.dumps({**room, "plan_id": plan_id, "chemistry": plan.get("chemistry", {})})
         conn.execute(text("UPDATE rooms SET metadata_json=:metadata WHERE id=:id"), {"id": room_id, "metadata": metadata})
-    room = _domain_store.get_room(room_id) or room
+    room = _domain_store.set_room_runtime(room_id, status="hosted", live_started_at=datetime.now(timezone.utc).isoformat(), locked_at=datetime.now(timezone.utc).isoformat()) or _domain_store.get_room(room_id) or room
+    _record_notification(user_id, "room_hosted", {"title": "Your room is live", "body": f"{room['title']} is now live.", "room_id": room_id})
     _queue_room_event(room_id, "room_hosted", plan_id=plan_id)
     return room
 
@@ -2263,7 +2699,10 @@ def join_room(payload: JoinRequest, authorization: str | None = Header(default=N
     if existing:
         return existing
     request = {"id": new_id("join"), "room_id": payload.room_id, "member_id": member_id, "status": "pending", "note": payload.note.strip(), "fit": fit["eligible"], "fit_reasons": fit["reasons"], "created_at": datetime.now(timezone.utc).isoformat()}
-    return _domain_store.add_join_request(request)
+    created = _domain_store.add_join_request(request)
+    _record_notification(room.get("owner_id", member_id), "room_join_request", {"title": "New room join request", "body": f"{member_id} asked to join {room['title']}.", "room_id": payload.room_id, "member_id": member_id, "request_id": request["id"]})
+    _queue_room_event(payload.room_id, "join_request_created", request=created)
+    return created
 
 
 @app.get("/v1/rooms/{room_id}/join-requests")
@@ -2347,6 +2786,93 @@ def create_room_invite(room_id: str, authorization: str | None = Header(default=
     return {**invite, "invite_url": f"shuffl://join/{room_id}?token={token}"}
 
 
+@app.post("/v1/rooms/{room_id}/member-invites")
+def invite_room_member(room_id: str, payload: RoomMemberInvite, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    room = _domain_store.get_room(room_id) if _domain_store.available else None
+    if room is None:
+        raise HTTPException(status_code=404, detail="Room not found")
+    if user_id not in room.get("members", []):
+        raise HTTPException(status_code=403, detail="Only room members can invite friends")
+    if payload.target_user_id in room.get("members", []):
+        raise HTTPException(status_code=409, detail="That user is already in the room")
+    pending = next((item for item in _domain_store.join_requests(room_id, "pending") if item["member_id"] == payload.target_user_id), None)
+    if pending:
+        return pending
+    request = {"id": new_id("join"), "room_id": room_id, "member_id": payload.target_user_id, "status": "pending", "note": f"Invited by {user_id}", "invited_by": user_id, "fit": None, "fit_reasons": [], "created_at": datetime.now(timezone.utc).isoformat()}
+    created = _domain_store.add_join_request(request)
+    _record_notification(payload.target_user_id, "room_invite", {"title": "You were invited to a night", "body": f"{room['title']} is waiting for you.", "room_id": room_id, "invited_by": user_id})
+    _record_notification(room.get("owner_id", user_id), "room_request", {"title": "A friend was invited to your room", "body": f"{payload.target_user_id} was invited to {room['title']}.", "room_id": room_id, "member_id": payload.target_user_id})
+    return created
+
+
+@app.post("/v1/rooms/{room_id}/member-invites/{request_id}/decision")
+def decide_member_invite(room_id: str, request_id: str, payload: JoinDecision, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    """Allow the invited user to accept or decline a direct room invitation."""
+    if payload.status not in {"accepted", "declined"}:
+        raise HTTPException(status_code=422, detail="status must be accepted or declined")
+    user_id = _request_user_id(authorization)
+    request = next((item for item in _domain_store.join_requests(room_id, "all") if item["id"] == request_id), None)
+    if request is None:
+        raise HTTPException(status_code=404, detail="Room invitation not found")
+    if request["member_id"] != user_id:
+        raise HTTPException(status_code=403, detail="Only the invited user can respond")
+    if request.get("invited_by") is None:
+        raise HTTPException(status_code=409, detail="This is a join request, not a direct invitation")
+    if request["status"] != "pending":
+        raise HTTPException(status_code=409, detail="Room invitation already resolved")
+    updated = _domain_store.decide_join_request(request_id, payload.status)
+    room = _domain_store.get_room(room_id)
+    if room and request.get("invited_by"):
+        _record_notification(request["invited_by"], "room_invite_decision", {"title": "Room invitation updated", "body": f"{user_id} {payload.status} your invitation to {room['title']}.", "room_id": room_id, "member_id": user_id})
+    _record_notification(user_id, "room_invite_decision", {"title": "Room invitation updated", "body": f"You {payload.status} the invitation to {room['title'] if room else 'the room'}.", "room_id": room_id, "member_id": user_id})
+    _queue_room_event(room_id, "member_joined" if payload.status == "accepted" else "member_invite_declined", member_id=user_id, status=payload.status)
+    return {"request": updated, "room": room}
+
+
+@app.get("/v1/rooms/{room_id}/proposals")
+def list_room_proposals(room_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    room = _domain_store.get_room(room_id) if _domain_store.available else None
+    if room is None or user_id not in room.get("members", []):
+        raise HTTPException(status_code=403, detail="Only room members can view proposals")
+    return {"items": _domain_store.room_proposals(room_id)}
+
+
+@app.post("/v1/rooms/{room_id}/proposals")
+def create_room_proposal(room_id: str, payload: RoomProposalCreate, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    room = _domain_store.get_room(room_id) if _domain_store.available else None
+    if room is None or user_id not in room.get("members", []):
+        raise HTTPException(status_code=403, detail="Only room members can propose options")
+    proposal = {"id": new_id("proposal"), "room_id": room_id, "proposer_id": user_id, "kind": payload.kind, "payload": payload.payload, "created_at": datetime.now(timezone.utc).isoformat()}
+    created = _domain_store.add_room_proposal(proposal)
+    _record_notification(room.get("owner_id", user_id), "room_proposal", {"title": "New room proposal", "body": f"A member proposed a {payload.kind}.", "room_id": room_id, "proposal_id": proposal["id"]})
+    _queue_room_event(room_id, "proposal_created", proposal=created)
+    return created
+
+
+@app.post("/v1/rooms/{room_id}/proposals/{proposal_id}/decision")
+def decide_room_proposal(room_id: str, proposal_id: str, payload: RoomProposalDecision, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    room = _domain_store.get_room(room_id) if _domain_store.available else None
+    if room is None or room.get("owner_id") != user_id:
+        raise HTTPException(status_code=403, detail="Only the room host can decide proposals")
+    if payload.status not in {"accepted", "declined", "ignored"}:
+        raise HTTPException(status_code=422, detail="Invalid proposal status")
+    existing = next((item for item in _domain_store.room_proposals(room_id, "all") if item["id"] == proposal_id), None)
+    if existing is None:
+        raise HTTPException(status_code=404, detail="Room proposal not found")
+    if existing["status"] != "pending":
+        raise HTTPException(status_code=409, detail="Room proposal already resolved")
+    proposal = _domain_store.decide_room_proposal(proposal_id, payload.status, room_id)
+    if proposal is None:
+        raise HTTPException(status_code=404, detail="Room proposal not found")
+    _record_notification(proposal["proposer_id"], "room_proposal_decision", {"title": "Proposal updated", "body": f"Your proposal was {payload.status}.", "room_id": room_id, "proposal_id": proposal_id})
+    _queue_room_event(room_id, "proposal_decided", proposal=proposal)
+    return proposal
+
+
 @app.post("/v1/rooms/join-by-invite")
 def join_by_invite(payload: InviteJoinRequest, authorization: str | None = Header(default=None)) -> dict[str, Any]:
     user_id = _request_user_id(authorization)
@@ -2356,6 +2882,7 @@ def join_by_invite(payload: InviteJoinRequest, authorization: str | None = Heade
     if room.get("status") != "hosted":
         raise HTTPException(status_code=409, detail="This room is not accepting members")
     room = _domain_store.use_invite(payload.invite_token, user_id) or room
+    _record_notification(room.get("owner_id", user_id), "room_member_joined", {"title": "A member joined your room", "body": f"{user_id} joined {room['title']}.", "room_id": room["id"], "member_id": user_id})
     _queue_room_event(room["id"], "member_joined", member_id=user_id)
     return {key: value for key, value in room.items() if key != "join_requests"}
 
@@ -2374,7 +2901,7 @@ def approve_capsule(capsule_id: str, payload: CapsuleApproval, authorization: st
     capsule = _domain_store.approve_capsule(capsule_id, member_id, payload.approved) or capsule
     capsule_room = _domain_store.get_room(capsule.get("room_id")) if _domain_store.available else None
     notification_target = (capsule_room or {}).get("owner_id", member_id)
-    _record_notification(notification_target, "capsule_approval", {"title": "Capsule approval updated", "body": f"{member_id} {'approved' if payload.approved else 'declined'} the capsule."})
+    _record_notification(notification_target, "capsule_approval", {"title": "Capsule approval updated", "body": f"{member_id} {'approved' if payload.approved else 'declined'} the capsule.", "room_id": capsule.get("room_id"), "capsule_id": capsule_id, "member_id": member_id})
     return capsule
 
 
@@ -2384,6 +2911,29 @@ def conversations(authorization: str | None = Header(default=None)) -> dict[str,
         raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
     user_id = _request_user_id(authorization)
     return {"items": [_domain_store.conversation_summary(conversation_id, user_id) for conversation_id in _domain_store.conversation_ids(user_id)]}
+
+
+@app.post("/v1/conversations/direct")
+def create_direct_conversation(payload: DirectConversationRequest, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    user_id = _request_user_id(authorization)
+    target_id = payload.target_user_id.strip()
+    if target_id == user_id:
+        raise HTTPException(status_code=422, detail="You cannot message yourself")
+    with _domain_store.engine.connect() as conn:
+        friendship = conn.execute(text("""
+            SELECT 1 FROM friendships
+            WHERE status='accepted' AND ((requester_id=:user AND addressee_id=:target) OR (requester_id=:target AND addressee_id=:user))
+        """), {"user": user_id, "target": target_id}).first()
+        blocked = conn.execute(text("""
+            SELECT 1 FROM blocked_users WHERE (user_id=:user AND target_id=:target) OR (user_id=:target AND target_id=:user)
+        """), {"user": user_id, "target": target_id}).first()
+    if not friendship:
+        raise HTTPException(status_code=403, detail="Direct messaging requires an accepted friendship")
+    if blocked:
+        raise HTTPException(status_code=403, detail="Messaging is unavailable for this connection")
+    return _domain_store.create_direct_conversation(user_id, target_id, "Direct conversation")
 
 
 @app.post("/v1/conversations/messages")
@@ -2408,6 +2958,87 @@ def send_message(payload: MessageRequest, authorization: str | None = Header(def
     return message
 
 
+@app.post("/v1/rooms/{room_id}/call-token")
+def room_call_token(room_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    user_id = _request_user_id(authorization)
+    room = _domain_store.get_room(room_id)
+    if not room or user_id not in room.get("members", []):
+        raise HTTPException(status_code=403, detail="Only room members can start a room call")
+    if room.get("status") != "hosted":
+        raise HTTPException(status_code=409, detail="Calls are available only while the room is live")
+    api_key = os.getenv("LIVEKIT_API_KEY", "").strip()
+    api_secret = os.getenv("LIVEKIT_API_SECRET", "").strip()
+    livekit_url = os.getenv("LIVEKIT_URL", "").strip()
+    if not api_key or not api_secret or not livekit_url:
+        raise HTTPException(status_code=503, detail="LiveKit is not configured")
+    try:
+        from livekit.api import AccessToken, VideoGrants
+        provider_room = f"shuffl-room-{room_id}"
+        token = AccessToken(api_key, api_secret).with_identity(user_id).with_name(user_id).with_grants(VideoGrants(room_join=True, room=provider_room)).to_jwt()
+    except Exception as exc:
+        _log.warning("livekit_token_failed room_id=%s error=%s", room_id, type(exc).__name__)
+        raise HTTPException(status_code=503, detail="LiveKit token service is unavailable") from exc
+    call_id = f"call-{uuid4().hex}"
+    now = datetime.now(timezone.utc).isoformat()
+    with _domain_store.engine.begin() as conn:
+        conn.execute(text("INSERT INTO call_sessions(id,room_id,provider,provider_room,status,created_by,created_at) VALUES (:id,:room,'livekit',:provider_room,'active',:user,:created)"), {"id": call_id, "room": room_id, "provider_room": provider_room, "user": user_id, "created": now})
+    _queue_room_event(room_id, "call_started", call_id=call_id, member_id=user_id)
+    return {"call_id": call_id, "provider": "livekit", "url": livekit_url, "token": token, "room_name": provider_room}
+
+
+@app.post("/v1/rooms/{room_id}/call/{call_id}/leave")
+def leave_room_call(room_id: str, call_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization)
+    room = _domain_store.get_room(room_id)
+    if not room or user_id not in room.get("members", []):
+        raise HTTPException(status_code=403, detail="Only room members can leave a room call")
+    with _domain_store.engine.begin() as conn:
+        row = conn.execute(text("SELECT id FROM call_sessions WHERE id=:id AND room_id=:room"), {"id": call_id, "room": room_id}).first()
+        if not row:
+            raise HTTPException(status_code=404, detail="Call session not found")
+        conn.execute(text("UPDATE call_sessions SET status='ended',ended_at=:ended WHERE id=:id"), {"id": call_id, "ended": datetime.now(timezone.utc).isoformat()})
+    _queue_room_event(room_id, "call_ended", call_id=call_id, member_id=user_id)
+    return {"call_id": call_id, "status": "ended"}
+
+
+@app.post("/v1/rooms/{room_id}/like")
+def like_room(room_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    if not _domain_store.get_room(room_id):
+        raise HTTPException(status_code=404, detail="Room not found")
+    return _domain_store.toggle_room_like(room_id, _request_user_id(authorization))
+
+
+@app.post("/v1/rooms/{room_id}/presence")
+def update_room_presence(room_id: str, payload: RoomPresenceUpdate, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    user_id = _request_user_id(authorization)
+    room = _domain_store.get_room(room_id)
+    if not room or user_id not in room.get("members", []):
+        raise HTTPException(status_code=403, detail="Only room members can share night presence")
+    plan_id = room.get("plan_id")
+    if plan_id and not _domain_store.location_consent(plan_id, user_id):
+        raise HTTPException(status_code=409, detail="Per-plan location consent is required")
+    result = _domain_store.save_room_presence(room_id, user_id, payload.stop_index, payload.relative_offset)
+    _queue_room_event(room_id, "presence_updated", trajectory=_domain_store.room_trajectory(room_id))
+    return result
+
+
+@app.get("/v1/rooms/{room_id}/trajectory")
+def get_room_trajectory(room_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    if not _domain_store.available:
+        raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    user_id = _request_user_id(authorization)
+    room = _domain_store.get_room(room_id)
+    if not room or user_id not in room.get("members", []):
+        raise HTTPException(status_code=403, detail="Only room members can view night trajectory")
+    return {"room_id": room_id, "items": _domain_store.room_trajectory(room_id)}
+
+
 @app.post("/v1/conversations/{conversation_id}/read")
 def mark_conversation_read(conversation_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
     if not _domain_store.available:
@@ -2420,11 +3051,14 @@ def mark_conversation_read(conversation_id: str, authorization: str | None = Hea
 
 
 @app.get("/v1/notifications")
-def notifications(unread_only: bool = False, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+def notifications(unread_only: bool = False, room_id: str | None = None, authorization: str | None = Header(default=None)) -> dict[str, Any]:
     if not _domain_store.available:
         raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
     user_id = _request_user_id(authorization)
-    return {"items": _domain_store.list_notifications(user_id, unread_only)}
+    items = _domain_store.list_notifications(user_id, unread_only)
+    if room_id:
+        items = [item for item in items if item.get("room_id") == room_id]
+    return {"items": items}
 
 
 @app.post("/v1/notifications/{notification_id}/read")
@@ -2478,6 +3112,28 @@ def unblock_user(target_id: str, authorization: str | None = Header(default=None
         raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
     _domain_store.unblock_user(_request_user_id(authorization), target_id)
     return {"target_id": target_id, "blocked": False}
+
+
+@app.get("/v1/mutes")
+def muted_users(authorization: str | None = Header(default=None)) -> dict[str, list[str]]:
+    if not _domain_store.available: raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    return {"items": _domain_store.muted_users(_request_user_id(authorization))}
+
+
+@app.post("/v1/mutes")
+def mute_user(payload: MuteRequest, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user_id = _request_user_id(authorization); target = payload.target_id.strip()
+    if target == user_id: raise HTTPException(status_code=422, detail="You cannot mute your own account")
+    if not _domain_store.available: raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    _domain_store.mute_user(user_id, target)
+    return {"target_id": target, "muted": True}
+
+
+@app.delete("/v1/mutes/{target_id}")
+def unmute_user(target_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    if not _domain_store.available: raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
+    target = target_id.strip(); _domain_store.unmute_user(_request_user_id(authorization), target)
+    return {"target_id": target, "muted": False}
 
 
 @app.get("/v1/plans/{plan_id}/location-consent")
@@ -2546,3 +3202,104 @@ def update_feature_flag(payload: FeatureFlagUpdate, authorization: str | None = 
     if not _domain_store.available:
         raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
     return _domain_store.set_feature_flag(payload.name, payload.enabled, _request_user_id(authorization))
+
+
+# Canonical final-flow vocabulary. These routes intentionally delegate to the
+# durable v1 handlers during the migration window; new clients use /v2 while
+# old clients remain readable until the staging cutover is complete.
+def _night_response(value: dict[str, Any]) -> dict[str, Any]:
+    response = dict(value)
+    response["night_id"] = response.get("id")
+    if "selected_stops" in response:
+        response["stops"] = response["selected_stops"]
+    return response
+
+
+@app.post("/v2/nights")
+def v2_create_night(payload: SelectedPlanRequest, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    return _night_response(create_selected_plan(payload, authorization))
+
+
+@app.post("/v2/nights/generate")
+def v2_generate_night(payload: PlanRequest, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    return _night_response(generate_plan(payload, authorization))
+
+
+@app.get("/v2/nights")
+def v2_list_nights(authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    result = list_plans(authorization)
+    return {"items": [_night_response(item) for item in result.get("items", [])]}
+
+
+@app.get("/v2/nights/discovery")
+def v2_discover_nights(
+    q: str = "",
+    time_window: str | None = None,
+    distance: str | None = None,
+    chemistry_min: int | None = Query(default=None, ge=0, le=100),
+    section: str | None = None,
+    cursor: str | None = None,
+    limit: int = Query(default=20, ge=1, le=50),
+    authorization: str | None = Header(default=None),
+) -> dict[str, Any]:
+    result = room_discovery(q, time_window, distance, chemistry_min, section, cursor, limit, authorization)
+    return {
+        **result,
+        "your_mix": [_night_response(item) for item in result.get("your_mix", [])],
+        "vibe_nights": [_night_response(item) for item in result.get("vibe_nights", [])],
+        "items": [_night_response(item) for item in result.get("items", [])],
+    }
+
+
+@app.get("/v2/nights/{night_id}")
+def v2_get_night(night_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    return _night_response(get_plan(night_id, authorization))
+
+
+@app.patch("/v2/nights/{night_id}/stops")
+def v2_update_stops(night_id: str, payload: SelectedPlanStopsUpdate, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    return _night_response(update_plan_stops(night_id, payload, authorization))
+
+
+@app.post("/v2/nights/{night_id}/lock")
+def v2_lock_night(night_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    return _night_response(lock_plan(night_id, authorization))
+
+
+@app.post("/v2/nights/{night_id}/invites")
+def v2_create_invite(night_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    result = create_room_invite(night_id, authorization)
+    return {**result, "night_id": night_id}
+
+
+@app.post("/v2/nights/{night_id}/member-invites")
+def v2_invite_member(night_id: str, payload: RoomMemberInvite, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    result = invite_room_member(night_id, payload, authorization)
+    return {**result, "night_id": night_id}
+
+
+@app.post("/v2/nights/{night_id}/member-invites/{request_id}/decision")
+def v2_decide_member_invite(
+    night_id: str,
+    request_id: str,
+    payload: JoinDecision,
+    authorization: str | None = Header(default=None),
+) -> dict[str, Any]:
+    result = decide_member_invite(night_id, request_id, payload, authorization)
+    return {**result, "night_id": night_id}
+
+
+@app.get("/v2/nights/{night_id}/guests")
+def v2_guest_list(night_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    room = _domain_store.get_room(night_id) if _domain_store.available else None
+    if room is None:
+        raise HTTPException(status_code=404, detail="Night not found")
+    user_id = _request_user_id(authorization)
+    if user_id not in room.get("members", []):
+        raise HTTPException(status_code=403, detail="Only night members can view the guest list")
+    return {"night_id": night_id, "members": room.get("members", [])}
+
+
+@app.post("/v2/nights/join-by-invite")
+def v2_join_by_invite(payload: InviteJoinRequest, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    return _night_response(join_by_invite(payload, authorization))

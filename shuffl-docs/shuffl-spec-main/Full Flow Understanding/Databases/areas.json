@@ -1,0 +1,345 @@
+{
+  "_about": "The areas of Delhi NCR. Used for the AREA selector of a custom place (Section 10), for the first and last area on night cards, and for distances to custom places (we use the centre of the area because a custom place has no exact position). The centres are APPROXIMATE: check each one once before launch. These are our own approximate points, not data from Google.",
+  "areas": [
+    {
+      "id": "hkv",
+      "name": "Hauz Khas Village",
+      "region": "South Delhi",
+      "centre": {
+        "lat": 28.5535,
+        "lng": 77.1946
+      },
+      "line": "lanes, lake, rooftops; packed by ten, emptying by one"
+    },
+    {
+      "id": "cp",
+      "name": "Connaught Place",
+      "region": "Central Delhi",
+      "centre": {
+        "lat": 28.6315,
+        "lng": 77.2167
+      },
+      "line": "the colonial arcade, every kind of bar; big and loud late"
+    },
+    {
+      "id": "khan",
+      "name": "Khan Market",
+      "region": "Central Delhi",
+      "centre": {
+        "lat": 28.6003,
+        "lng": 77.227
+      },
+      "line": "dressed-up dinner; shuts early"
+    },
+    {
+      "id": "aero",
+      "name": "Aerocity",
+      "region": "South West Delhi",
+      "centre": {
+        "lat": 28.5494,
+        "lng": 77.1209
+      },
+      "line": "hotel bars and clubs; polished, and open when nothing else is"
+    },
+    {
+      "id": "mehrauli",
+      "name": "Mehrauli / Qutub",
+      "region": "South Delhi",
+      "centre": {
+        "lat": 28.5244,
+        "lng": 77.1855
+      },
+      "line": "the minar lit up behind the terrace"
+    },
+    {
+      "id": "champa",
+      "name": "Champa Gali (Saidulajab)",
+      "region": "South Delhi",
+      "centre": {
+        "lat": 28.5155,
+        "lng": 77.202
+      },
+      "line": "fairy-lit courtyard lane; cafés more than bars"
+    },
+    {
+      "id": "chhatarpur",
+      "name": "Chhatarpur / Dhan Mill",
+      "region": "South Delhi",
+      "centre": {
+        "lat": 28.5021,
+        "lng": 77.1752
+      },
+      "line": "warehouse-chic compound and farm restaurants"
+    },
+    {
+      "id": "gk",
+      "name": "Greater Kailash (M blocks)",
+      "region": "South Delhi",
+      "centre": {
+        "lat": 28.542,
+        "lng": 77.238
+      },
+      "line": "market-block bars; busy, unremarkable street"
+    },
+    {
+      "id": "defcol",
+      "name": "Defence Colony",
+      "region": "South Delhi",
+      "centre": {
+        "lat": 28.5733,
+        "lng": 77.231
+      },
+      "line": "leafy, polished, dinner-then-home"
+    },
+    {
+      "id": "saket",
+      "name": "Saket",
+      "region": "South Delhi",
+      "centre": {
+        "lat": 28.5286,
+        "lng": 77.219
+      },
+      "line": "mall plaza crowd; lively early, mall hours"
+    },
+    {
+      "id": "vk",
+      "name": "Vasant Kunj",
+      "region": "South West Delhi",
+      "centre": {
+        "lat": 28.542,
+        "lng": 77.156
+      },
+      "line": "luxury-mall polished"
+    },
+    {
+      "id": "nehru",
+      "name": "Nehru Place / Epicuria",
+      "region": "South Delhi",
+      "centre": {
+        "lat": 28.5491,
+        "lng": 77.2513
+      },
+      "line": "metro-station bars; functional"
+    },
+    {
+      "id": "lodhi",
+      "name": "Lodhi Colony",
+      "region": "Central Delhi",
+      "centre": {
+        "lat": 28.585,
+        "lng": 77.223
+      },
+      "line": "murals, wide avenues, gardens; beautiful and quiet"
+    },
+    {
+      "id": "shahpur",
+      "name": "Shahpur Jat",
+      "region": "South Delhi",
+      "centre": {
+        "lat": 28.548,
+        "lng": 77.215
+      },
+      "line": "boutique-and-café village; early"
+    },
+    {
+      "id": "greenpark",
+      "name": "Green Park / Safdarjung",
+      "region": "South Delhi",
+      "centre": {
+        "lat": 28.559,
+        "lng": 77.207
+      },
+      "line": "neighbourhood bars; easy, unshowy"
+    },
+    {
+      "id": "sunder",
+      "name": "Sunder Nursery / Humayun's Tomb",
+      "region": "Central Delhi",
+      "centre": {
+        "lat": 28.593,
+        "lng": 77.244
+      },
+      "line": "the most beautiful early evening in Delhi"
+    },
+    {
+      "id": "purani",
+      "name": "Old Delhi (Chandni Chowk, Jama Masjid)",
+      "region": "Old Delhi",
+      "centre": {
+        "lat": 28.656,
+        "lng": 77.23
+      },
+      "line": "the food streets; packed, unlike anywhere else"
+    },
+    {
+      "id": "mkt",
+      "name": "Majnu ka Tilla",
+      "region": "North Delhi",
+      "centre": {
+        "lat": 28.702,
+        "lng": 77.227
+      },
+      "line": "Tibetan lanes, momos and beer; low-key"
+    },
+    {
+      "id": "karol",
+      "name": "Karol Bagh",
+      "region": "Central Delhi",
+      "centre": {
+        "lat": 28.651,
+        "lng": 77.19
+      },
+      "line": "market crowd; not a night-out street"
+    },
+    {
+      "id": "rajouri",
+      "name": "Rajouri Garden / Punjabi Bagh",
+      "region": "West Delhi",
+      "centre": {
+        "lat": 28.649,
+        "lng": 77.122
+      },
+      "line": "west Delhi's club strip; loud, late"
+    },
+    {
+      "id": "lajpat",
+      "name": "Lajpat Nagar",
+      "region": "South Delhi",
+      "centre": {
+        "lat": 28.5677,
+        "lng": 77.2433
+      },
+      "line": "market; shuts with the shops"
+    },
+    {
+      "id": "paharganj",
+      "name": "Paharganj",
+      "region": "Central Delhi",
+      "centre": {
+        "lat": 28.644,
+        "lng": 77.213
+      },
+      "line": "backpacker strip; rooftops, cheap, late"
+    },
+    {
+      "id": "cyberhub",
+      "name": "Cyber Hub",
+      "region": "Gurugram",
+      "centre": {
+        "lat": 28.495,
+        "lng": 77.089
+      },
+      "line": "the big open-air strip; lit up, packed"
+    },
+    {
+      "id": "s29",
+      "name": "Sector 29",
+      "region": "Gurugram",
+      "centre": {
+        "lat": 28.469,
+        "lng": 77.064
+      },
+      "line": "the bar-and-brewery block; loud, late, casual"
+    },
+    {
+      "id": "gcr",
+      "name": "Golf Course Road",
+      "region": "Gurugram",
+      "centre": {
+        "lat": 28.45,
+        "lng": 77.1
+      },
+      "line": "tower-base bars; polished, late licence"
+    },
+    {
+      "id": "mgroad",
+      "name": "MG Road",
+      "region": "Gurugram",
+      "centre": {
+        "lat": 28.48,
+        "lng": 77.08
+      },
+      "line": "old-Gurgaon clubs and mall bars"
+    },
+    {
+      "id": "sohna",
+      "name": "Sohna Road / Sector 49-50",
+      "region": "Gurugram",
+      "centre": {
+        "lat": 28.41,
+        "lng": 77.042
+      },
+      "line": "neighbourhood breweries; local crowd"
+    },
+    {
+      "id": "s15",
+      "name": "32nd Avenue / Sector 15",
+      "region": "Gurugram",
+      "centre": {
+        "lat": 28.46,
+        "lng": 77.048
+      },
+      "line": "one polished block"
+    },
+    {
+      "id": "wm65",
+      "name": "Worldmark 65 / Sector 65",
+      "region": "Gurugram",
+      "centre": {
+        "lat": 28.404,
+        "lng": 77.071
+      },
+      "line": "new, polished, quiet outside"
+    },
+    {
+      "id": "s18",
+      "name": "Noida Sector 18",
+      "region": "Noida",
+      "centre": {
+        "lat": 28.57,
+        "lng": 77.321
+      },
+      "line": "Noida's centre; mall crowd, a few late bars"
+    },
+    {
+      "id": "galleria",
+      "name": "Gardens Galleria (Sector 38A)",
+      "region": "Noida",
+      "centre": {
+        "lat": 28.567,
+        "lng": 77.325
+      },
+      "line": "the open-air bar row"
+    },
+    {
+      "id": "gn",
+      "name": "Greater Noida",
+      "region": "Noida",
+      "centre": {
+        "lat": 28.466,
+        "lng": 77.51
+      },
+      "line": "student crowd; early"
+    },
+    {
+      "id": "indira",
+      "name": "Indirapuram / Vaishali",
+      "region": "Ghaziabad",
+      "centre": {
+        "lat": 28.641,
+        "lng": 77.371
+      },
+      "line": "mall-anchored; local"
+    },
+    {
+      "id": "fbd",
+      "name": "Faridabad (Sector 15-16)",
+      "region": "Faridabad",
+      "centre": {
+        "lat": 28.397,
+        "lng": 77.315
+      },
+      "line": "local; early"
+    }
+  ]
+}

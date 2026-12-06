@@ -1,0 +1,82 @@
+{
+  "_about": "Pronoun forms for every text that talks about another person. Texts in other files use the tokens in curly brackets, for example \"{They_ll} get you up.\" With pronoun \"she\" this becomes \"She'll get you up.\" The setting \"none\" (PREFER NOT TO SAY) uses \"they\".",
+  "choices": [
+    {
+      "id": "he",
+      "label": "HE / HIM"
+    },
+    {
+      "id": "she",
+      "label": "SHE / HER"
+    },
+    {
+      "id": "they",
+      "label": "THEY / THEM"
+    },
+    {
+      "id": "none",
+      "label": "PREFER NOT TO SAY",
+      "uses": "they"
+    }
+  ],
+  "tokens": {
+    "they": {
+      "they": "they",
+      "They": "They",
+      "them": "them",
+      "their": "their",
+      "Their": "Their",
+      "they_re": "they're",
+      "They_re": "They're",
+      "they_ll": "they'll",
+      "They_ll": "They'll",
+      "they_d": "they'd",
+      "They_d": "They'd",
+      "they_ve": "they've",
+      "s": "",
+      "do": "do",
+      "are": "are",
+      "have": "have",
+      "THEY_LL": "THEY'LL"
+    },
+    "she": {
+      "they": "she",
+      "They": "She",
+      "them": "her",
+      "their": "her",
+      "Their": "Her",
+      "they_re": "she's",
+      "They_re": "She's",
+      "they_ll": "she'll",
+      "They_ll": "She'll",
+      "they_d": "she'd",
+      "They_d": "She'd",
+      "they_ve": "she's",
+      "s": "s",
+      "do": "does",
+      "are": "is",
+      "have": "has",
+      "THEY_LL": "SHE'LL"
+    },
+    "he": {
+      "they": "he",
+      "They": "He",
+      "them": "him",
+      "their": "his",
+      "Their": "His",
+      "they_re": "he's",
+      "They_re": "He's",
+      "they_ll": "he'll",
+      "They_ll": "He'll",
+      "they_d": "he'd",
+      "They_d": "He'd",
+      "they_ve": "he's",
+      "s": "s",
+      "do": "does",
+      "are": "is",
+      "have": "has",
+      "THEY_LL": "HE'LL"
+    }
+  },
+  "token_rule": "Replace every {token} with the form for the person the text is about. {s} is the verb ending (\"want{s}\" -> \"wants\" for she/he, \"want\" for they)."
+}

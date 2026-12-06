@@ -1,0 +1,79 @@
+{
+  "_about": "The award chips in the recap (Section 19). Chips are given in this order. One chip per person at most. A single-winner chip with a tie goes to nobody. If the winner already has a chip, nobody gets this one (it never goes to the second place). Chips are computed once, when the night ends.",
+  "chips": [
+    {
+      "id": "FIRST_NIGHT_OUT",
+      "label": "FIRST NIGHT OUT",
+      "winners": "many",
+      "rule": "This is the first night that ran for this person (nights_so_far was 0 before it)."
+    },
+    {
+      "id": "EARLIEST_EVERY_STOP",
+      "label": "EARLIEST AT EVERY STOP",
+      "winners": "one",
+      "rule": "Reached 2 or more stops, and was the first to arrive at every stop they reached."
+    },
+    {
+      "id": "TOOK_THE_PICTURES",
+      "label": "TOOK THE PICTURES",
+      "winners": "one",
+      "floor": 2,
+      "rule": "Most gallery items in this night (photos and videos). At least 2."
+    },
+    {
+      "id": "MOST_TALKATIVE",
+      "label": "MOST TALKATIVE",
+      "winners": "one",
+      "floor": 5,
+      "rule": "Most messages in the night's chat. At least 5."
+    },
+    {
+      "id": "BROUGHT_THE_ROOM",
+      "label": "BROUGHT THE ROOM",
+      "winners": "one",
+      "floor": 2,
+      "rule": "Invited the most people who then reached at least one stop. At least 2."
+    },
+    {
+      "id": "PICKED_THE_PLACE",
+      "label": "PICKED THE PLACE",
+      "winners": "one",
+      "rule": "A co-host whose proposed venue was added to the plan and reached by somebody. If several co-hosts qualify: the one whose stop had the most arrivals."
+    },
+    {
+      "id": "FIRST_THROUGH_THE_DOOR",
+      "label": "FIRST THROUGH THE DOOR",
+      "winners": "one",
+      "rule": "The first arrival of the whole night. Only when nobody got EARLIEST AT EVERY STOP."
+    },
+    {
+      "id": "STAYED_TO_THE_END",
+      "label": "STAYED TO THE END",
+      "winners": "one",
+      "rule": "The only person who reached the last stop that anybody reached."
+    },
+    {
+      "id": "BUILT_THIS_NIGHT",
+      "label": "BUILT THIS NIGHT",
+      "winners": "one",
+      "rule": "The host."
+    },
+    {
+      "id": "RAN_IT_WITH_ME",
+      "label": "RAN IT WITH ME",
+      "winners": "many",
+      "rule": "A co-host."
+    },
+    {
+      "id": "MADE_EVERY_STOP",
+      "label": "MADE EVERY STOP",
+      "winners": "many",
+      "rule": "Reached every stop of the plan (the plan has 2 or more stops)."
+    }
+  ],
+  "never": "No negative chips, ever (no \"last to arrive\", no \"said nothing\"). Chips are shown only in the recap.",
+  "empty": {
+    "headline": "NOTHING TO HAND OUT",
+    "line": "One stop, one arrival each, nothing said. The carousel still runs — the chips do not."
+  }
+}

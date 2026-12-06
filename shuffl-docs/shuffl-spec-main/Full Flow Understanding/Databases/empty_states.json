@@ -1,0 +1,261 @@
+{
+  "_about": "Every empty state of the app (Section 31). Texts may contain {n}: a real number from the server. If the real number is 0, leave that sentence out. Never invent a number.",
+  "states": [
+    {
+      "place": "Home · first-night strip",
+      "headline": "YOUR FIRST NIGHT · 2 OF 3",
+      "line": "three steps (Section 4)",
+      "buttons": [
+        "VERIFY ›",
+        "SHFFL ›"
+      ]
+    },
+    {
+      "place": "Home · Now Playing",
+      "headline": "YOU ARE NOT IN ANY NIGHTS",
+      "line": "Nine nights are running in Delhi tonight. Find one somebody is already building, or start your own.",
+      "buttons": [
+        "FIND NIGHTS",
+        "BUILD ONE"
+      ]
+    },
+    {
+      "place": "Home · past nights",
+      "headline": "NOTHING BEHIND YOU YET",
+      "line": "Nights you have been in are listed here.",
+      "buttons": []
+    },
+    {
+      "place": "Home · Out Now (small box)",
+      "headline": "NOBODY YOU KNOW IS OUT",
+      "line": "When a friend builds a night — or somebody whose guest list you are on does — it turns up here before it starts.",
+      "buttons": [
+        "FIND PEOPLE ON YOUR VIBE"
+      ]
+    },
+    {
+      "place": "Home · Out Now, user has no friends",
+      "headline": "NOBODY YOU KNOW IS OUT + the invite card",
+      "line": "BRING THE PEOPLE YOU ALREADY GO OUT WITH",
+      "buttons": [
+        "INVITE SOMEBODY"
+      ]
+    },
+    {
+      "place": "Home · Invites, user is in no night",
+      "headline": "NOBODY HAS INVITED YOU YET",
+      "line": "Invites turn up when somebody wants you in their night. Twelve people are on your vibe today.",
+      "buttons": [
+        "SEE WHO IS ON YOUR VIBE"
+      ]
+    },
+    {
+      "place": "Home · Invites, user is in a night",
+      "headline": "NOBODY HAS ASKED YET",
+      "line": "Invites and requests land here.",
+      "buttons": [
+        "ADD PEOPLE TO YOUR NIGHT"
+      ]
+    },
+    {
+      "place": "Home · Notifications",
+      "headline": "NOTHING HAS HAPPENED TO YOU YET",
+      "line": "This fills the first time somebody likes a night you posted, comments on one, or becomes your friend.",
+      "buttons": [
+        "INVITE SOMEBODY"
+      ]
+    },
+    {
+      "place": "SHFFL tab",
+      "headline": "not an empty state",
+      "line": "The sealed box is the normal first screen of every day.",
+      "buttons": [
+        "ADD NIGHT"
+      ]
+    },
+    {
+      "place": "Builder · meters",
+      "headline": "—",
+      "line": "empty tracks and EMPTY UNTIL THE FIRST STOP",
+      "buttons": []
+    },
+    {
+      "place": "Venue pop-up · pictures",
+      "headline": "—",
+      "line": "NO ONE HAS POSTED FROM PERCH YET on generated art",
+      "buttons": []
+    },
+    {
+      "place": "Nights · no nights at all",
+      "headline": "NOTHING IS RUNNING YET TONIGHT",
+      "line": "Nights appear here when somebody locks one. You can start one.",
+      "buttons": [
+        "BUILD ONE"
+      ]
+    },
+    {
+      "place": "Nights · filters or search leave nothing",
+      "headline": "NOTHING MATCHES THAT TONIGHT",
+      "line": "Two filters is a narrow cut on a Tuesday. Nine nights are running without them.\" Under the box: the row RUNNING TONIGHT · NOT ON YOUR FILTERS with those nights at half opacity.",
+      "buttons": [
+        "CLEAR FILTERS",
+        "SEE EVERYTHING"
+      ]
+    },
+    {
+      "place": "Night screen · activity",
+      "headline": "—",
+      "line": "Nothing has happened in the last 30 seconds.",
+      "buttons": [
+        "the pinned FIND PEOPLE row"
+      ]
+    },
+    {
+      "place": "Night screen · messages",
+      "headline": "—",
+      "line": "Nothing said yet. Five people, three stops, and somebody has to go first.",
+      "buttons": [
+        "the input bar"
+      ]
+    },
+    {
+      "place": "Night screen · requests",
+      "headline": "—",
+      "line": "the button says NO REQUESTS",
+      "buttons": []
+    },
+    {
+      "place": "Recap · no chips",
+      "headline": "NOTHING TO HAND OUT",
+      "line": "One stop, one arrival each, nothing said.",
+      "buttons": []
+    },
+    {
+      "place": "Recap · no pictures kept",
+      "headline": "YOUR GALLERY row, dashed",
+      "line": "NOTHING KEPT · THE CAMERA FIRED TWICE",
+      "buttons": []
+    },
+    {
+      "place": "People · stories",
+      "headline": "—",
+      "line": "Nobody you know has posted today. Yours would be the first.",
+      "buttons": [
+        "the user's own +"
+      ]
+    },
+    {
+      "place": "People · requests",
+      "headline": "—",
+      "line": "the REQUESTS pill is grey with no count",
+      "buttons": []
+    },
+    {
+      "place": "People · vibe matches",
+      "headline": "NOBODY IS ON YOUR VIBE YET TODAY",
+      "line": "It fills up in the evening, when more people have done their swipe.",
+      "buttons": [
+        "EXPLORE PROFILES"
+      ]
+    },
+    {
+      "place": "People · search",
+      "headline": "NOBODY BY THAT NAME",
+      "line": "Try a vibe instead — talkative, quiet planner, out late.",
+      "buttons": [
+        "SEE YOUR VIBE MATCHES"
+      ]
+    },
+    {
+      "place": "People · posts, no friends",
+      "headline": "AND YOU HAVE NONE YET (invite card)",
+      "line": "Posts and stories are friends only. The quickest way to have some is to bring people you already know.",
+      "buttons": [
+        "SEND AN INVITE"
+      ]
+    },
+    {
+      "place": "People · posts, nothing in 24 hours",
+      "headline": "NOBODY HAS POSTED TODAY",
+      "line": "A post is a night somebody shared. Post one of yours with the +, or look further back.",
+      "buttons": [
+        "the + and VIEW OLDER"
+      ]
+    },
+    {
+      "place": "Guest List sheet · your list",
+      "headline": "YOUR GUEST LIST IS EMPTY",
+      "line": "Keep the people you would go out with. They see when you build a night.",
+      "buttons": [
+        "EXPLORE PROFILES"
+      ]
+    },
+    {
+      "place": "Profile View · posts (not a friend)",
+      "headline": "—",
+      "line": "POSTS AND STORIES ARE FOR FRIENDS",
+      "buttons": []
+    },
+    {
+      "place": "Profile View · in common",
+      "headline": "—",
+      "line": "Nothing in common today — which is its own kind of night.",
+      "buttons": []
+    },
+    {
+      "place": "Messages · agree bar",
+      "headline": "dimmed bar with empty circles",
+      "line": "Add friends and the ones who fit your vibe today show up here — with the line that says why.",
+      "buttons": []
+    },
+    {
+      "place": "Messages · chats",
+      "headline": "NOTHING YET",
+      "line": "Messages here are with friends. Find somebody on your vibe in People, become friends, and the chat starts here.",
+      "buttons": [
+        "FIND PEOPLE ON YOUR VIBE",
+        "MAKE A GROUP"
+      ]
+    },
+    {
+      "place": "Messages · note under the box",
+      "headline": "A NIGHT'S CHAT IS NOT HERE",
+      "line": "Every night has its own chat, and it lives on the night screen — it starts and ends with the night.",
+      "buttons": []
+    },
+    {
+      "place": "Your Profile · colour",
+      "headline": "NO COLOUR YET + the row of colours",
+      "line": "One of these will be yours. It is earned, not picked.",
+      "buttons": []
+    },
+    {
+      "place": "Your Profile · chip",
+      "headline": "NO TYPE YET",
+      "line": "AFTER THREE NIGHTS",
+      "buttons": []
+    },
+    {
+      "place": "Your Profile · nights",
+      "headline": "NO NIGHTS YET",
+      "line": "SIDE A AND SIDE B FILL AS YOU GO",
+      "buttons": [
+        "BUILD YOUR FIRST NIGHT"
+      ]
+    },
+    {
+      "place": "Your Profile · friends",
+      "headline": "—",
+      "line": "No friends yet. Friends come from your guest list, or from people you invite.",
+      "buttons": [
+        "INVITE A FRIEND"
+      ]
+    },
+    {
+      "place": "Settings · blocked / muted",
+      "headline": "—",
+      "line": "You have not blocked anybody.\" / \"You have not muted anybody.",
+      "buttons": []
+    }
+  ]
+}

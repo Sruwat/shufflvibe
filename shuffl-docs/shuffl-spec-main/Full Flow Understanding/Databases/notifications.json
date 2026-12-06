@@ -1,0 +1,233 @@
+{
+  "_about": "Every notification kind. row = the line in the bell list (Section 8). push = the phone push notification. switch = the Settings switch that turns this push off (Section 30); rows are always created. All push texts are short. Bold parts in rows are white. {night} is the night name.",
+  "kinds": [
+    {
+      "kind": "friend_accepted",
+      "row": "**{name}** and you are now friends.",
+      "mark": "green smile",
+      "opens": "Profile View of {name}",
+      "push": {
+        "title": "New friend",
+        "body": "{name} and you are now friends."
+      },
+      "switch": "Friends and guest list"
+    },
+    {
+      "kind": "friend_request",
+      "row": "**{name}** wants to be your friend.",
+      "mark": "green smile",
+      "opens": "Profile View of {name}",
+      "push": {
+        "title": "Friend request",
+        "body": "{name} wants to be your friend."
+      },
+      "switch": "Friends and guest list"
+    },
+    {
+      "kind": "post_like",
+      "row": "**{name}** liked your night **{night}**.",
+      "row_grouped": "**{name}** and {n} others liked your night **{night}**.",
+      "mark": "pink heart",
+      "opens": "the post, opened",
+      "push": {
+        "title": "{night}",
+        "body": "{name} liked your night."
+      },
+      "push_rule": "At most one push per post every 30 minutes; it names the newest liker.",
+      "switch": "Likes and comments"
+    },
+    {
+      "kind": "post_comment",
+      "row": "**{name}** commented: *\"{comment}\"*",
+      "mark": "cyan speech mark",
+      "opens": "the post, opened, with the comments sheet",
+      "push": {
+        "title": "{name} commented",
+        "body": "{comment}"
+      },
+      "switch": "Likes and comments"
+    },
+    {
+      "kind": "post_you_were_in",
+      "row": "**{name}** posted a night **you were part of**.",
+      "mark": "gold circle",
+      "opens": "the post, opened",
+      "push": {
+        "title": "{night}",
+        "body": "{name} posted a night you were part of."
+      },
+      "switch": "Posts from friends"
+    },
+    {
+      "kind": "post_other",
+      "row": "**{name}** posted a night {they} hosted.",
+      "row_member": "**{name}** posted a night {they} {have} been part of.",
+      "mark": "grey circle",
+      "opens": "the post, opened",
+      "push": null
+    },
+    {
+      "kind": "guest_list_added",
+      "row": "**{name}** added you to {their} guest list.",
+      "mark": "cyan star",
+      "opens": "the Guest List sheet on the People screen",
+      "push": {
+        "title": "Guest list",
+        "body": "{name} wants you on {their} guest list."
+      },
+      "switch": "Friends and guest list"
+    },
+    {
+      "kind": "guest_list_accepted",
+      "row": "**{name}** accepted. {They_re} on your guest list.",
+      "mark": "cyan star",
+      "opens": "Profile View of {name}",
+      "push": {
+        "title": "Guest list",
+        "body": "{name} accepted. {They_re} on your guest list."
+      },
+      "switch": "Friends and guest list"
+    },
+    {
+      "kind": "night_locked",
+      "row": "**{night}** was locked by **{name}**.",
+      "mark": "pink circle",
+      "opens": "the night screen",
+      "push": {
+        "title": "{night}",
+        "body": "Locked. See you at {time}."
+      },
+      "switch": "Invites"
+    },
+    {
+      "kind": "ask_accepted",
+      "row": "**{name}** let you into **{night}**.",
+      "mark": "pink circle",
+      "opens": "the night screen",
+      "push": {
+        "title": "You're in",
+        "body": "{name} let you into {night}."
+      },
+      "switch": "Invites"
+    },
+    {
+      "kind": "ask_declined",
+      "row": "Your ask for **{night}** was not accepted.",
+      "mark": "grey circle",
+      "opens": "nothing",
+      "push": {
+        "title": "{night}",
+        "body": "Your ask was not accepted this time."
+      },
+      "switch": "Invites"
+    }
+  ],
+  "push_only": [
+    {
+      "kind": "invite_night",
+      "body": "{name} invited you to {night}.",
+      "opens": "Home, the invite card",
+      "switch": "Invites"
+    },
+    {
+      "kind": "invite_cohost",
+      "body": "{name} wants you as a co-host on {night}.",
+      "opens": "Home, the invite card",
+      "switch": "Invites"
+    },
+    {
+      "kind": "invite_join_with",
+      "body": "{name} wants you to join {night} together. 24 minutes to answer.",
+      "opens": "Home, the invite card",
+      "switch": "Invites"
+    },
+    {
+      "kind": "join_with_expired",
+      "body": "Your ask for {night} ran out of time.",
+      "opens": "Home",
+      "switch": "Invites"
+    },
+    {
+      "kind": "request_to_join",
+      "body": "{name} asked to join {night}.",
+      "opens": "the night screen, requests",
+      "switch": "Requests to join"
+    },
+    {
+      "kind": "building",
+      "body": "{name} is building a night. Ask to join before it locks.",
+      "opens": "Home, Out Now",
+      "switch": "Somebody is building a night"
+    },
+    {
+      "kind": "message",
+      "body": "{name}: {text}",
+      "group_body": "{group} · {name}: {text}",
+      "opens": "the chat",
+      "switch": "Messages from friends"
+    },
+    {
+      "kind": "night_message",
+      "body": "{night} · {name}: {text}",
+      "opens": "the night screen",
+      "switch": "Messages and calls"
+    },
+    {
+      "kind": "call_started",
+      "body": "{name} started a call in {night}.",
+      "opens": "the call",
+      "switch": "Messages and calls"
+    },
+    {
+      "kind": "friend_call",
+      "body": "{name} is calling.",
+      "opens": "the call",
+      "switch": "Messages from friends"
+    },
+    {
+      "kind": "reached_stop",
+      "body": "{stop} reached: Snap this memory?",
+      "opens": "the night screen",
+      "switch": "Reaching a stop"
+    },
+    {
+      "kind": "member_joined",
+      "body": "{name} joined {night}.",
+      "opens": "the night screen",
+      "switch": "Somebody joined or left"
+    },
+    {
+      "kind": "member_left",
+      "body": "{name} left the night.",
+      "opens": "the night screen",
+      "switch": "Somebody joined or left",
+      "rule": "Only while the night is running."
+    },
+    {
+      "kind": "recap_ready",
+      "body": "Your recap of {night} is ready.",
+      "opens": "the recap",
+      "switch": "Invites"
+    },
+    {
+      "kind": "daily_swipe",
+      "body": "Your vibe reset. Twelve cards and tonight opens up.",
+      "opens": "the swipe gate",
+      "switch": "Your daily swipe",
+      "rule": "At 18:00, only if the user has no vibe today."
+    },
+    {
+      "kind": "story_reply",
+      "body": "{name} replied to your story.",
+      "opens": "the chat",
+      "switch": "Messages from friends"
+    }
+  ],
+  "rules": [
+    "Pause until tomorrow: no pushes until the next 01:30. Rows are still created.",
+    "A muted person never causes a push (their invites go straight to IGNORED).",
+    "No push for anything from a blocked person (nothing is created at all).",
+    "Push for a running night only goes to members of that night.",
+    "Rows older than 30 days are deleted."
+  ]
+}

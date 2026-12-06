@@ -1,0 +1,56 @@
+{
+  "_about": "The accent colour of a vibe comes from its FIRST factor and pole. It colours the vibe name, rings, chip outlines and small buttons on the vibe screen and the vibe reveal.",
+  "accents": {
+    "ENRG": [
+      "#7FA6FF",
+      "#FF5C8A"
+    ],
+    "AFFIL": [
+      "#FFB27A",
+      "#C08BFF"
+    ],
+    "TALK": [
+      "#24E0FF",
+      "#FFC247"
+    ],
+    "FOCUS": [
+      "#FF8FB5",
+      "#8DF0C8"
+    ],
+    "MOVE": [
+      "#B8A6EC",
+      "#FF7A1A"
+    ],
+    "SPONT": [
+      "#7FD9EE",
+      "#FF2E7A"
+    ]
+  },
+  "bands": [
+    {
+      "name": "DRIFT",
+      "from": 0,
+      "to": 25,
+      "colour": "#5C6BD6"
+    },
+    {
+      "name": "SWELL",
+      "from": 26,
+      "to": 50,
+      "colour": "#7A5CFF"
+    },
+    {
+      "name": "PULSE",
+      "from": 51,
+      "to": 75,
+      "colour": "#FF7A1A"
+    },
+    {
+      "name": "BURST",
+      "from": 76,
+      "to": 100,
+      "colour": "#FF2E7A"
+    }
+  ],
+  "band_rule": "The band comes from the ENRG score of the vibe."
+}

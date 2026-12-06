@@ -1,0 +1,36 @@
+{
+  "_about": "The one sentence about the night in the recap (Section 19). First half: the adjective of the night's frozen blend (blend_styles.json, field read). Second half: how the activity moved from stop to stop.",
+  "template": "{A} **{adjective}** room {opening}, and a night that **{closing}**.",
+  "template_one_stop": "{A} **{adjective}** room, and a night that **stayed in one place**.",
+  "article": "A, or An before a vowel sound.",
+  "activity": "activity of a stop = arrivals at that stop + messages in the night chat during the stop's time window + gallery items at that stop. mean = the average over the stops that were reached.",
+  "opening": [
+    {
+      "when": "first stop >= 1.3 x mean",
+      "text": "that was going from the first stop"
+    },
+    {
+      "when": "first stop <= 0.7 x mean",
+      "text": "that took a while to find itself"
+    },
+    {
+      "when": "otherwise",
+      "text": "that found its feet early"
+    }
+  ],
+  "closing": [
+    {
+      "when": "last reached stop >= 1.3 x first stop",
+      "text": "ended louder than it started"
+    },
+    {
+      "when": "last reached stop <= 0.7 x first stop",
+      "text": "wound down gently"
+    },
+    {
+      "when": "otherwise",
+      "text": "kept its level all the way"
+    }
+  ],
+  "example": "An **electric** room that took a while to find itself, and a night that **ended louder than it started**."
+}

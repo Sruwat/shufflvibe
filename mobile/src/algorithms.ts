@@ -7,8 +7,24 @@ export function cardDeck(): { id:string; factor:Factor; side:'A'|'B' }[] {
 }
 export function adaptiveDeck(max=14) { const result = factors.map(factor => ({ id: `V-${factor}-A`, factor, side: 'A' as const })); return result.slice(0, Math.max(0, max)); }
 const VIBE_WEIGHT: Record<Factor, number> = { ENRG: 18, AFFIL: 16, CROWD: 14, TALK: 14, ROAM: 14, MOVE: 12, GAMES: 12 };
-const NAME_WORDS: Record<Factor, [string, string, string, string]> = { ENRG: ['Low-Key','Slow-Burner','Peak','Climber'], AFFIL: ['Mingling','Mingler','Inner-Circle','Insider'], CROWD: ['Quiet','Quiet-One','Big-Room','Crowd-Chaser'], TALK: ['Loud','Noise-Seeker','Talking','Table-Talker'], ROAM: ['Settled','Settler','Nomad','Nomad'], MOVE: ['Seated','Sitter','Moving','Floor-Filler'], GAMES: ['No-Games','Lounger','Arcade','Score-Keeper'] };
-const SINGLE_NAME: Record<Factor, [string, string]> = { ENRG: ['Slow Burner','Night Climber'], AFFIL: ['Room Worker','Inner Circle'], CROWD: ['Quiet One','Crowd Chaser'], TALK: ['Noise Seeker','Table Talker'], ROAM: ['Settler','Nomad'], MOVE: ['Sitter','Floor Filler'], GAMES: ['Lounger','Score Keeper'] };
+// These are the only public vibe words. Keep the generator constrained to the
+// product vocabulary so an arbitrary score combination can never produce an
+// invented label such as “Seated Lounger”.
+const NAME_WORDS: Record<Factor, [string, string, string, string]> = {
+ ENRG: ['Slow-Burner','Slow-Burner','Climber','Climber'],
+ AFFIL: ['Insider','Insider','Mingler','Mingler'],
+ CROWD: ['Sitter','Sitter','Noise-Seeker','Noise-Seeker'],
+ TALK: ['Sitter','Sitter','Table-Talker','Table-Talker'],
+ ROAM: ['Sitter','Sitter','Wildcard','Wildcard'],
+ MOVE: ['Sitter','Sitter','Floor-Filler','Floor-Filler'],
+ GAMES: ['Sitter','Sitter','Mingler','Mingler'],
+};
+const SINGLE_NAME: Record<Factor, [string, string]> = {
+ ENRG: ['Slow-Burner','Climber'], AFFIL: ['Insider','Mingler'],
+ CROWD: ['Sitter','Noise-Seeker'], TALK: ['Sitter','Table-Talker'],
+ ROAM: ['Sitter','Wildcard'], MOVE: ['Sitter','Floor-Filler'],
+ GAMES: ['Sitter','Mingler'],
+};
 
 export function vibeName(scores: Partial<Record<Factor, number>>, latencyFirmness: Partial<Record<Factor, number>> = {}, chosenTop?: Factor) {
  const distance = (factor: Factor) => Math.abs((scores[factor] ?? 50) - 50);
@@ -24,6 +40,9 @@ export function vibeName(scores: Partial<Record<Factor, number>>, latencyFirmnes
    : rankedSecond[0];
  const pole = (factor: Factor) => (scores[factor] ?? 50) >= 50 ? 2 : 0;
  if (!second) return SINGLE_NAME[first][pole(first) / 2];
- return `${NAME_WORDS[first][pole(first)]} ${NAME_WORDS[second][pole(second) + 1]}`;
+ const candidate = `${NAME_WORDS[first][pole(first)]} ${NAME_WORDS[second][pole(second) + 1]}`;
+ const allowed = new Set(['Slow-Burner','Mingler','Noise-Seeker','Headliner','Sitter','Planner','Climber','Insider','Table-Talker','Front-Rower','Floor-Filler','Wildcard']);
+ const words = candidate.split(' ');
+ return words.every((word) => allowed.has(word)) ? candidate : SINGLE_NAME[first][pole(first) / 2];
 }
 export function createPlan(scores:Partial<Record<Factor,number>>) { const energy=scores.ENRG??62; return { style: energy>=70?'Could Go Late':'Settle Then Roam', stops: energy>=70?3:2, duration: energy>=70?'8:30 PM – 12:30 AM':'8:30 PM – 11:30 PM' }; }

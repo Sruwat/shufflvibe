@@ -1,0 +1,41 @@
+{
+  "_about": "The six reasons on the report sheet (Section 28), in this order.",
+  "reasons": [
+    {
+      "id": "abusive_in_night",
+      "text": "They were abusive in a night",
+      "small": "MESSAGES, THE CALL, OR WHAT THEY DID"
+    },
+    {
+      "id": "uncomfortable_in_person",
+      "text": "They made me uncomfortable in person",
+      "small": "SOMETHING THAT HAPPENED OUT"
+    },
+    {
+      "id": "photos_or_bio",
+      "text": "Their photos or their bio",
+      "small": "WHAT THEY HAVE POSTED"
+    },
+    {
+      "id": "impersonation",
+      "text": "Pretending to be someone else",
+      "small": ""
+    },
+    {
+      "id": "spam",
+      "text": "Spam or promotion",
+      "small": ""
+    },
+    {
+      "id": "other",
+      "text": "Something else",
+      "small": ""
+    }
+  ],
+  "night_rule": "Step 2 lists the nights both people were in during the last 30 days, plus NOT IN A NIGHT.",
+  "resolutions": [
+    "NO_ACTION",
+    "WARNED",
+    "REMOVED"
+  ]
+}

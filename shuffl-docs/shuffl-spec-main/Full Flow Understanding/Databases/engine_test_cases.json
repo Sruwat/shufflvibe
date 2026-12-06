@@ -1,0 +1,1104 @@
+{
+  "_about": "Worked examples made with the exact rules of Back End Logic. Use them as unit tests: feed the input to your implementation and compare with \"expect\". Scores are already computed in \"vibe\" and reused as input in the other groups. shown_pct uses chemistry_scale.json. Rounding: compare raw numbers to 3 decimals.",
+  "vibe": [
+    {
+      "name": "meera",
+      "answers": [
+        {
+          "card": "ENRG_A",
+          "swipe": "left"
+        },
+        {
+          "card": "ENRG_B",
+          "swipe": "left"
+        },
+        {
+          "card": "AFFIL_A",
+          "swipe": "up"
+        },
+        {
+          "card": "AFFIL_B",
+          "swipe": "down"
+        },
+        {
+          "card": "TALK_A",
+          "swipe": "down"
+        },
+        {
+          "card": "TALK_B",
+          "swipe": "right"
+        },
+        {
+          "card": "FOCUS_A",
+          "swipe": "right"
+        },
+        {
+          "card": "FOCUS_B",
+          "swipe": "down"
+        },
+        {
+          "card": "MOVE_A",
+          "swipe": "up"
+        },
+        {
+          "card": "MOVE_B",
+          "swipe": "down"
+        },
+        {
+          "card": "SPONT_A",
+          "swipe": "right"
+        },
+        {
+          "card": "SPONT_B",
+          "swipe": "down"
+        }
+      ],
+      "mean_latency_ms": {
+        "ENRG": 1360,
+        "AFFIL": 1740,
+        "TALK": 1720,
+        "FOCUS": 1200,
+        "MOVE": 1120,
+        "SPONT": 2310
+      },
+      "expect": {
+        "scores": {
+          "ENRG": 50,
+          "AFFIL": 88,
+          "TALK": 25,
+          "FOCUS": 75,
+          "MOVE": 88,
+          "SPONT": 75
+        },
+        "vibe_name": "MOVING INSIDER",
+        "first": [
+          "MOVE",
+          "high"
+        ],
+        "second": [
+          "AFFIL",
+          "high"
+        ],
+        "description": "You will be on your feet before midnight, and you came with your people and you are staying with them.",
+        "band": "SWELL",
+        "accent": "#FF7A1A"
+      }
+    },
+    {
+      "name": "kabir",
+      "answers": [
+        {
+          "card": "ENRG_A",
+          "swipe": "left"
+        },
+        {
+          "card": "ENRG_B",
+          "swipe": "left"
+        },
+        {
+          "card": "AFFIL_A",
+          "swipe": "right"
+        },
+        {
+          "card": "AFFIL_B",
+          "swipe": "left"
+        },
+        {
+          "card": "TALK_A",
+          "swipe": "down"
+        },
+        {
+          "card": "TALK_B",
+          "swipe": "up"
+        },
+        {
+          "card": "FOCUS_A",
+          "swipe": "right"
+        },
+        {
+          "card": "FOCUS_B",
+          "swipe": "up"
+        },
+        {
+          "card": "MOVE_A",
+          "swipe": "left"
+        },
+        {
+          "card": "MOVE_B",
+          "swipe": "left"
+        },
+        {
+          "card": "SPONT_A",
+          "swipe": "left"
+        },
+        {
+          "card": "SPONT_B",
+          "swipe": "right"
+        }
+      ],
+      "mean_latency_ms": {
+        "ENRG": 2900,
+        "AFFIL": 2900,
+        "TALK": 2270,
+        "FOCUS": 1170,
+        "MOVE": 1590,
+        "SPONT": 2030
+      },
+      "expect": {
+        "scores": {
+          "ENRG": 50,
+          "AFFIL": 62,
+          "TALK": 12,
+          "FOCUS": 37,
+          "MOVE": 50,
+          "SPONT": 38
+        },
+        "vibe_name": "NOISE SEEKER",
+        "first": [
+          "TALK",
+          "low"
+        ],
+        "second": null,
+        "description": "You would rather it got loud enough to stop talking.",
+        "band": "SWELL",
+        "accent": "#24E0FF"
+      }
+    },
+    {
+      "name": "zoya",
+      "answers": [
+        {
+          "card": "ENRG_A",
+          "swipe": "down"
+        },
+        {
+          "card": "ENRG_B",
+          "swipe": "up"
+        },
+        {
+          "card": "AFFIL_A",
+          "swipe": "down"
+        },
+        {
+          "card": "AFFIL_B",
+          "swipe": "right"
+        },
+        {
+          "card": "TALK_A",
+          "swipe": "left"
+        },
+        {
+          "card": "TALK_B",
+          "swipe": "right"
+        },
+        {
+          "card": "FOCUS_A",
+          "swipe": "left"
+        },
+        {
+          "card": "FOCUS_B",
+          "swipe": "left"
+        },
+        {
+          "card": "MOVE_A",
+          "swipe": "left"
+        },
+        {
+          "card": "MOVE_B",
+          "swipe": "right"
+        },
+        {
+          "card": "SPONT_A",
+          "swipe": "right"
+        },
+        {
+          "card": "SPONT_B",
+          "swipe": "right"
+        }
+      ],
+      "mean_latency_ms": {
+        "ENRG": 2510,
+        "AFFIL": 1000,
+        "TALK": 2800,
+        "FOCUS": 1810,
+        "MOVE": 2840,
+        "SPONT": 2000
+      },
+      "expect": {
+        "scores": {
+          "ENRG": 12,
+          "AFFIL": 25,
+          "TALK": 38,
+          "FOCUS": 50,
+          "MOVE": 38,
+          "SPONT": 50
+        },
+        "vibe_name": "LOW-KEY MINGLER",
+        "first": [
+          "ENRG",
+          "low"
+        ],
+        "second": [
+          "AFFIL",
+          "low"
+        ],
+        "description": "You are not chasing the peak, and you came to meet the room.",
+        "band": "DRIFT",
+        "accent": "#7FA6FF"
+      }
+    },
+    {
+      "name": "dev",
+      "answers": [
+        {
+          "card": "ENRG_A",
+          "swipe": "up"
+        },
+        {
+          "card": "ENRG_B",
+          "swipe": "down"
+        },
+        {
+          "card": "AFFIL_A",
+          "swipe": "left"
+        },
+        {
+          "card": "AFFIL_B",
+          "swipe": "right"
+        },
+        {
+          "card": "TALK_A",
+          "swipe": "left"
+        },
+        {
+          "card": "TALK_B",
+          "swipe": "right"
+        },
+        {
+          "card": "FOCUS_A",
+          "swipe": "up"
+        },
+        {
+          "card": "FOCUS_B",
+          "swipe": "right"
+        },
+        {
+          "card": "MOVE_A",
+          "swipe": "up"
+        },
+        {
+          "card": "MOVE_B",
+          "swipe": "down"
+        },
+        {
+          "card": "SPONT_A",
+          "swipe": "down"
+        },
+        {
+          "card": "SPONT_B",
+          "swipe": "right"
+        }
+      ],
+      "mean_latency_ms": {
+        "ENRG": 2830,
+        "AFFIL": 3210,
+        "TALK": 960,
+        "FOCUS": 2690,
+        "MOVE": 920,
+        "SPONT": 1510
+      },
+      "expect": {
+        "scores": {
+          "ENRG": 88,
+          "AFFIL": 38,
+          "TALK": 38,
+          "FOCUS": 63,
+          "MOVE": 88,
+          "SPONT": 25
+        },
+        "vibe_name": "MOVING CLIMBER",
+        "first": [
+          "MOVE",
+          "high"
+        ],
+        "second": [
+          "ENRG",
+          "high"
+        ],
+        "description": "You will be on your feet before midnight, and you are going until it is over.",
+        "band": "BURST",
+        "accent": "#FF7A1A"
+      }
+    },
+    {
+      "name": "nitya",
+      "answers": [
+        {
+          "card": "ENRG_A",
+          "swipe": "up"
+        },
+        {
+          "card": "ENRG_B",
+          "swipe": "down"
+        },
+        {
+          "card": "AFFIL_A",
+          "swipe": "left"
+        },
+        {
+          "card": "AFFIL_B",
+          "swipe": "left"
+        },
+        {
+          "card": "TALK_A",
+          "swipe": "right"
+        },
+        {
+          "card": "TALK_B",
+          "swipe": "left"
+        },
+        {
+          "card": "FOCUS_A",
+          "swipe": "left"
+        },
+        {
+          "card": "FOCUS_B",
+          "swipe": "right"
+        },
+        {
+          "card": "MOVE_A",
+          "swipe": "right"
+        },
+        {
+          "card": "MOVE_B",
+          "swipe": "left"
+        },
+        {
+          "card": "SPONT_A",
+          "swipe": "right"
+        },
+        {
+          "card": "SPONT_B",
+          "swipe": "right"
+        }
+      ],
+      "mean_latency_ms": {
+        "ENRG": 2430,
+        "AFFIL": 1960,
+        "TALK": 2150,
+        "FOCUS": 2190,
+        "MOVE": 1580,
+        "SPONT": 2430
+      },
+      "expect": {
+        "scores": {
+          "ENRG": 88,
+          "AFFIL": 50,
+          "TALK": 62,
+          "FOCUS": 38,
+          "MOVE": 62,
+          "SPONT": 50
+        },
+        "vibe_name": "NIGHT CLIMBER",
+        "first": [
+          "ENRG",
+          "high"
+        ],
+        "second": null,
+        "description": "You are going until it is over.",
+        "band": "BURST",
+        "accent": "#FF5C8A"
+      }
+    },
+    {
+      "name": "aarav",
+      "answers": [
+        {
+          "card": "ENRG_A",
+          "swipe": "right"
+        },
+        {
+          "card": "ENRG_B",
+          "swipe": "right"
+        },
+        {
+          "card": "AFFIL_A",
+          "swipe": "left"
+        },
+        {
+          "card": "AFFIL_B",
+          "swipe": "left"
+        },
+        {
+          "card": "TALK_A",
+          "swipe": "up"
+        },
+        {
+          "card": "TALK_B",
+          "swipe": "left"
+        },
+        {
+          "card": "FOCUS_A",
+          "swipe": "right"
+        },
+        {
+          "card": "FOCUS_B",
+          "swipe": "left"
+        },
+        {
+          "card": "MOVE_A",
+          "swipe": "right"
+        },
+        {
+          "card": "MOVE_B",
+          "swipe": "left"
+        },
+        {
+          "card": "SPONT_A",
+          "swipe": "left"
+        },
+        {
+          "card": "SPONT_B",
+          "swipe": "right"
+        }
+      ],
+      "mean_latency_ms": {
+        "ENRG": 1880,
+        "AFFIL": 1620,
+        "TALK": 2070,
+        "FOCUS": 3140,
+        "MOVE": 2150,
+        "SPONT": 2260
+      },
+      "expect": {
+        "scores": {
+          "ENRG": 50,
+          "AFFIL": 50,
+          "TALK": 75,
+          "FOCUS": 62,
+          "MOVE": 62,
+          "SPONT": 38
+        },
+        "vibe_name": "TABLE TALKER",
+        "first": [
+          "TALK",
+          "high"
+        ],
+        "second": null,
+        "description": "You want somewhere you can actually hear each other.",
+        "band": "SWELL",
+        "accent": "#FFC247"
+      }
+    }
+  ],
+  "pair": [
+    {
+      "viewer": {
+        "ENRG": 50,
+        "AFFIL": 88,
+        "TALK": 25,
+        "FOCUS": 75,
+        "MOVE": 88,
+        "SPONT": 75
+      },
+      "other": {
+        "ENRG": 50,
+        "AFFIL": 62,
+        "TALK": 12,
+        "FOCUS": 37,
+        "MOVE": 50,
+        "SPONT": 38
+      },
+      "other_pronoun": "he",
+      "expect": {
+        "raw": 0.8934,
+        "shown_pct": 57,
+        "order": [
+          "TALK",
+          "AFFIL",
+          "FOCUS",
+          "MOVE",
+          "SPONT",
+          "ENRG"
+        ],
+        "headline": "YOU'LL CARRY THIS ONE",
+        "line_1": "Neither of you needs to hear a word. Go somewhere loud.",
+        "line_2": "You'll be the one keeping everyone together."
+      }
+    },
+    {
+      "viewer": {
+        "ENRG": 50,
+        "AFFIL": 88,
+        "TALK": 25,
+        "FOCUS": 75,
+        "MOVE": 88,
+        "SPONT": 75
+      },
+      "other": {
+        "ENRG": 12,
+        "AFFIL": 25,
+        "TALK": 38,
+        "FOCUS": 50,
+        "MOVE": 38,
+        "SPONT": 50
+      },
+      "other_pronoun": "she",
+      "expect": {
+        "raw": 0.9097,
+        "shown_pct": 71,
+        "order": [
+          "AFFIL",
+          "ENRG",
+          "MOVE",
+          "TALK",
+          "FOCUS",
+          "SPONT"
+        ],
+        "headline": "YOU'LL TRADE OFF",
+        "line_1": "You want your people; she wants the room. Two nights happening at one table.",
+        "line_2": "She'll keep it gentler than you might have."
+      }
+    },
+    {
+      "viewer": {
+        "ENRG": 88,
+        "AFFIL": 38,
+        "TALK": 38,
+        "FOCUS": 63,
+        "MOVE": 88,
+        "SPONT": 25
+      },
+      "other": {
+        "ENRG": 88,
+        "AFFIL": 50,
+        "TALK": 62,
+        "FOCUS": 38,
+        "MOVE": 62,
+        "SPONT": 50
+      },
+      "other_pronoun": "she",
+      "expect": {
+        "raw": 0.926,
+        "shown_pct": 83,
+        "order": [
+          "ENRG",
+          "MOVE",
+          "FOCUS",
+          "TALK",
+          "SPONT",
+          "AFFIL"
+        ],
+        "headline": "PUSH AND PULL",
+        "line_1": "Neither of you is going home early.",
+        "line_2": "You'll get up first and she'll follow."
+      }
+    },
+    {
+      "viewer": {
+        "ENRG": 50,
+        "AFFIL": 50,
+        "TALK": 75,
+        "FOCUS": 62,
+        "MOVE": 62,
+        "SPONT": 38
+      },
+      "other": {
+        "ENRG": 88,
+        "AFFIL": 38,
+        "TALK": 38,
+        "FOCUS": 63,
+        "MOVE": 88,
+        "SPONT": 25
+      },
+      "other_pronoun": "they",
+      "expect": {
+        "raw": 0.8503,
+        "shown_pct": 25,
+        "order": [
+          "ENRG",
+          "MOVE",
+          "TALK",
+          "SPONT",
+          "FOCUS",
+          "AFFIL"
+        ],
+        "headline": "YOU'LL TRADE OFF",
+        "line_1": "They'll take the night further than you planned it.",
+        "line_2": "They'll get you up."
+      }
+    },
+    {
+      "viewer": {
+        "ENRG": 12,
+        "AFFIL": 25,
+        "TALK": 38,
+        "FOCUS": 50,
+        "MOVE": 38,
+        "SPONT": 50
+      },
+      "other": {
+        "ENRG": 12,
+        "AFFIL": 25,
+        "TALK": 38,
+        "FOCUS": 50,
+        "MOVE": 38,
+        "SPONT": 50
+      },
+      "other_pronoun": "she",
+      "expect": {
+        "raw": 1.0,
+        "shown_pct": 99,
+        "order": [
+          "ENRG",
+          "AFFIL",
+          "TALK",
+          "MOVE",
+          "FOCUS",
+          "SPONT"
+        ],
+        "headline": "NOBODY'S PUSHING",
+        "line_1": "A calm night, and you both actually want one.",
+        "line_2": "Neither of you is sitting still. You'll know half the room by midnight."
+      }
+    }
+  ],
+  "room": [
+    {
+      "members": [
+        {
+          "ENRG": 50,
+          "AFFIL": 88,
+          "TALK": 25,
+          "FOCUS": 75,
+          "MOVE": 88,
+          "SPONT": 75
+        },
+        {
+          "ENRG": 50,
+          "AFFIL": 62,
+          "TALK": 12,
+          "FOCUS": 37,
+          "MOVE": 50,
+          "SPONT": 38
+        },
+        {
+          "ENRG": 12,
+          "AFFIL": 25,
+          "TALK": 38,
+          "FOCUS": 50,
+          "MOVE": 38,
+          "SPONT": 50
+        }
+      ],
+      "expect": {
+        "room": {
+          "ENRG": 31.1,
+          "AFFIL": 58.3,
+          "TALK": 17.2,
+          "FOCUS": 63.8,
+          "MOVE": 72.2,
+          "SPONT": 50.2
+        },
+        "splits": [
+          "AFFIL"
+        ],
+        "room_name": "LOUD FLOOR-FILLER",
+        "blend_at_lock": "Down the Front"
+      }
+    },
+    {
+      "members": [
+        {
+          "ENRG": 88,
+          "AFFIL": 38,
+          "TALK": 38,
+          "FOCUS": 63,
+          "MOVE": 88,
+          "SPONT": 25
+        },
+        {
+          "ENRG": 88,
+          "AFFIL": 50,
+          "TALK": 62,
+          "FOCUS": 38,
+          "MOVE": 62,
+          "SPONT": 50
+        }
+      ],
+      "expect": {
+        "room": {
+          "ENRG": 93.0,
+          "AFFIL": 70.0,
+          "TALK": 54.8,
+          "FOCUS": 57.4,
+          "MOVE": 84.1,
+          "SPONT": 32.5
+        },
+        "splits": [],
+        "room_name": "PEAK FLOOR-FILLER",
+        "blend_at_lock": "Table Then Floor"
+      }
+    },
+    {
+      "members": [
+        {
+          "ENRG": 25,
+          "AFFIL": 88,
+          "TALK": 75,
+          "FOCUS": 37,
+          "MOVE": 88,
+          "SPONT": 38
+        },
+        {
+          "ENRG": 12,
+          "AFFIL": 75,
+          "TALK": 12,
+          "FOCUS": 62,
+          "MOVE": 50,
+          "SPONT": 62
+        },
+        {
+          "ENRG": 50,
+          "AFFIL": 38,
+          "TALK": 63,
+          "FOCUS": 88,
+          "MOVE": 12,
+          "SPONT": 88
+        },
+        {
+          "ENRG": 25,
+          "AFFIL": 62,
+          "TALK": 88,
+          "FOCUS": 62,
+          "MOVE": 88,
+          "SPONT": 25
+        },
+        {
+          "ENRG": 50,
+          "AFFIL": 25,
+          "TALK": 38,
+          "FOCUS": 62,
+          "MOVE": 50,
+          "SPONT": 75
+        }
+      ],
+      "expect": {
+        "room": {
+          "ENRG": 26.9,
+          "AFFIL": 57.6,
+          "TALK": 69.1,
+          "FOCUS": 80.2,
+          "MOVE": 70.8,
+          "SPONT": 47.7
+        },
+        "splits": [
+          "AFFIL",
+          "MOVE"
+        ],
+        "room_name": "FRONT-ROW SLOW-BURNER",
+        "blend_at_lock": "The Quiet Crowd"
+      }
+    },
+    {
+      "members": [
+        {
+          "ENRG": 25,
+          "AFFIL": 88,
+          "TALK": 62,
+          "FOCUS": 25,
+          "MOVE": 12,
+          "SPONT": 75
+        },
+        {
+          "ENRG": 12,
+          "AFFIL": 50,
+          "TALK": 62,
+          "FOCUS": 38,
+          "MOVE": 50,
+          "SPONT": 25
+        },
+        {
+          "ENRG": 50,
+          "AFFIL": 25,
+          "TALK": 75,
+          "FOCUS": 38,
+          "MOVE": 12,
+          "SPONT": 62
+        },
+        {
+          "ENRG": 75,
+          "AFFIL": 25,
+          "TALK": 25,
+          "FOCUS": 88,
+          "MOVE": 62,
+          "SPONT": 88
+        },
+        {
+          "ENRG": 75,
+          "AFFIL": 50,
+          "TALK": 88,
+          "FOCUS": 50,
+          "MOVE": 50,
+          "SPONT": 50
+        },
+        {
+          "ENRG": 12,
+          "AFFIL": 38,
+          "TALK": 75,
+          "FOCUS": 50,
+          "MOVE": 50,
+          "SPONT": 38
+        },
+        {
+          "ENRG": 75,
+          "AFFIL": 25,
+          "TALK": 25,
+          "FOCUS": 62,
+          "MOVE": 38,
+          "SPONT": 12
+        }
+      ],
+      "expect": {
+        "room": {
+          "ENRG": 57.4,
+          "AFFIL": 43.0,
+          "TALK": 72.5,
+          "FOCUS": 67.6,
+          "MOVE": 30.0,
+          "SPONT": 37.5
+        },
+        "splits": [
+          "AFFIL"
+        ],
+        "room_name": "TALKING SITTER",
+        "blend_at_lock": "The Quiet Crowd"
+      }
+    }
+  ],
+  "join": [
+    {
+      "joiner": {
+        "ENRG": 50,
+        "AFFIL": 50,
+        "TALK": 75,
+        "FOCUS": 62,
+        "MOVE": 62,
+        "SPONT": 38
+      },
+      "joiner_pronoun": "they",
+      "members": [
+        {
+          "ENRG": 50,
+          "AFFIL": 88,
+          "TALK": 25,
+          "FOCUS": 75,
+          "MOVE": 88,
+          "SPONT": 75
+        },
+        {
+          "ENRG": 50,
+          "AFFIL": 62,
+          "TALK": 12,
+          "FOCUS": 37,
+          "MOVE": 50,
+          "SPONT": 38
+        },
+        {
+          "ENRG": 12,
+          "AFFIL": 25,
+          "TALK": 38,
+          "FOCUS": 50,
+          "MOVE": 38,
+          "SPONT": 50
+        }
+      ],
+      "expect": {
+        "match_raw": 0.7833,
+        "match_shown_pct": 59,
+        "disturbance": 0.037,
+        "headline": "THERE IS A HALF OF THIS ROOM FOR YOU",
+        "lines": [
+          "This room is in two halves and you are not firmly in either — take whichever suits.",
+          "It will be louder than you would have picked, so do not plan on talking.",
+          "You will be the one pushing this room along."
+        ],
+        "room_name": "LOUD FLOOR-FILLER",
+        "blend_before": "Down the Front",
+        "blend_after_join": "Down the Front",
+        "blend_line_shown": false,
+        "friend_star": false,
+        "claim": "They'd out-talk everyone in there"
+      }
+    },
+    {
+      "joiner": {
+        "ENRG": 25,
+        "AFFIL": 88,
+        "TALK": 75,
+        "FOCUS": 37,
+        "MOVE": 88,
+        "SPONT": 38
+      },
+      "joiner_pronoun": "she",
+      "members": [
+        {
+          "ENRG": 12,
+          "AFFIL": 75,
+          "TALK": 12,
+          "FOCUS": 62,
+          "MOVE": 50,
+          "SPONT": 62
+        },
+        {
+          "ENRG": 50,
+          "AFFIL": 38,
+          "TALK": 63,
+          "FOCUS": 88,
+          "MOVE": 12,
+          "SPONT": 88
+        },
+        {
+          "ENRG": 25,
+          "AFFIL": 62,
+          "TALK": 88,
+          "FOCUS": 62,
+          "MOVE": 88,
+          "SPONT": 25
+        },
+        {
+          "ENRG": 50,
+          "AFFIL": 25,
+          "TALK": 38,
+          "FOCUS": 62,
+          "MOVE": 50,
+          "SPONT": 75
+        }
+      ],
+      "expect": {
+        "match_raw": 0.8355,
+        "match_shown_pct": 82,
+        "disturbance": 0.042,
+        "headline": "THERE IS A HALF OF THIS ROOM FOR YOU",
+        "lines": [
+          "There is a table in this room, and it is yours.",
+          "There is a floor here and people already on it.",
+          "They are here for whatever is on. You would be fine without it."
+        ],
+        "room_name": "FRONT-ROW SLOW-BURNER",
+        "blend_before": "The Quiet Crowd",
+        "blend_after_join": "The Quiet Crowd",
+        "blend_line_shown": false,
+        "friend_star": true,
+        "claim": "She'd get this room on the floor"
+      }
+    },
+    {
+      "joiner": {
+        "ENRG": 88,
+        "AFFIL": 50,
+        "TALK": 62,
+        "FOCUS": 38,
+        "MOVE": 62,
+        "SPONT": 50
+      },
+      "joiner_pronoun": "he",
+      "members": [
+        {
+          "ENRG": 88,
+          "AFFIL": 38,
+          "TALK": 38,
+          "FOCUS": 63,
+          "MOVE": 88,
+          "SPONT": 25
+        }
+      ],
+      "expect": {
+        "match_raw": 0.8179,
+        "match_shown_pct": 82,
+        "disturbance": 0.113,
+        "headline": "YOU WOULD SLOT STRAIGHT IN",
+        "lines": [
+          "They are here for whatever is on. You would be fine without it.",
+          "It will be louder than you would have picked, so do not plan on talking.",
+          "They will be on their feet before you are."
+        ],
+        "room_name": "PEAK FLOOR-FILLER",
+        "blend_before": "Big Room, Loud Night",
+        "blend_after_join": "Table Then Floor",
+        "blend_line_shown": true,
+        "friend_star": true,
+        "claim": "He'd hold the table"
+      }
+    },
+    {
+      "joiner": {
+        "ENRG": 12,
+        "AFFIL": 50,
+        "TALK": 62,
+        "FOCUS": 38,
+        "MOVE": 50,
+        "SPONT": 25
+      },
+      "joiner_pronoun": "she",
+      "members": [
+        {
+          "ENRG": 50,
+          "AFFIL": 25,
+          "TALK": 75,
+          "FOCUS": 38,
+          "MOVE": 12,
+          "SPONT": 62
+        },
+        {
+          "ENRG": 75,
+          "AFFIL": 25,
+          "TALK": 25,
+          "FOCUS": 88,
+          "MOVE": 62,
+          "SPONT": 88
+        },
+        {
+          "ENRG": 75,
+          "AFFIL": 50,
+          "TALK": 88,
+          "FOCUS": 50,
+          "MOVE": 50,
+          "SPONT": 50
+        },
+        {
+          "ENRG": 12,
+          "AFFIL": 38,
+          "TALK": 75,
+          "FOCUS": 50,
+          "MOVE": 50,
+          "SPONT": 38
+        },
+        {
+          "ENRG": 75,
+          "AFFIL": 25,
+          "TALK": 25,
+          "FOCUS": 62,
+          "MOVE": 38,
+          "SPONT": 12
+        }
+      ],
+      "expect": {
+        "match_raw": 0.7274,
+        "match_shown_pct": 23,
+        "disturbance": 0.029,
+        "headline": "A DIFFERENT NIGHT FROM YOURS",
+        "lines": [
+          "They will take this further than you would have.",
+          "They are here for whatever is on. You would be fine without it."
+        ],
+        "room_name": "FRONT-ROW CLIMBER",
+        "blend_before": "The Quiet Crowd",
+        "blend_after_join": "The Quiet Crowd",
+        "blend_line_shown": false,
+        "friend_star": false,
+        "claim": "She'd be the reason it stays easy"
+      }
+    }
+  ]
+}

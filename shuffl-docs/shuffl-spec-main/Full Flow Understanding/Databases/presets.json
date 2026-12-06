@@ -1,0 +1,153 @@
+{
+  "_about": "The presets of the night builder (Section 10). A preset only ORDERS the venue suggestions and writes the reason line. It never adds a stop and never hides a venue. leans = how much each preference counts (0-1). stops = per-stop leans when the stops are different (stop 1, stop 2 ...); the last entry is used for any later stop. loudness = target LOUDNESS for that stop (or null).",
+  "presets": [
+    {
+      "id": "pregame_clubbing",
+      "name": "Pre-game Clubbing Night",
+      "small": "LEANS POL + LIVE · 3–4 STOPS",
+      "stops_min": 3,
+      "stops_max": 4,
+      "radius_km": 4.0,
+      "stops": [
+        {
+          "leans": {
+            "POL": 1.0,
+            "LIVE": 0.6,
+            "SCEN": 0.4
+          },
+          "loudness": 45
+        },
+        {
+          "leans": {
+            "POL": 1.0,
+            "LIVE": 0.8,
+            "LATE": 0.4
+          },
+          "loudness": 65
+        },
+        {
+          "leans": {
+            "LIVE": 1.0,
+            "POL": 0.6,
+            "LATE": 1.0
+          },
+          "loudness": 85
+        }
+      ],
+      "picture": "gen:preset_pregame"
+    },
+    {
+      "id": "pub_crawl",
+      "name": "Pub Crawl",
+      "small": "LEANS POL · 4–6 STOPS · TIGHT RADIUS",
+      "stops_min": 4,
+      "stops_max": 6,
+      "radius_km": 1.0,
+      "stops": [
+        {
+          "leans": {
+            "POL": 1.0,
+            "GAMES": 0.4,
+            "LATE": 0.3
+          },
+          "loudness": 60
+        }
+      ],
+      "picture": "gen:preset_pubcrawl"
+    },
+    {
+      "id": "dessert_run",
+      "name": "Dessert Run",
+      "small": "LEANS FOOD + NOV · 2–3 STOPS",
+      "stops_min": 2,
+      "stops_max": 3,
+      "radius_km": 3.0,
+      "stops": [
+        {
+          "leans": {
+            "FOOD": 1.0,
+            "NOV": 0.8,
+            "SCEN": 0.3
+          },
+          "loudness": 35
+        }
+      ],
+      "picture": "gen:preset_dessert"
+    },
+    {
+      "id": "dinner_show",
+      "name": "Dinner and a Show",
+      "small": "LEANS FOOD + LIVE · 2 STOPS",
+      "stops_min": 2,
+      "stops_max": 2,
+      "radius_km": 5.0,
+      "stops": [
+        {
+          "leans": {
+            "FOOD": 1.0,
+            "POL": 0.4
+          },
+          "loudness": 40
+        },
+        {
+          "leans": {
+            "LIVE": 1.0,
+            "LATE": 0.3
+          },
+          "loudness": 70
+        }
+      ],
+      "picture": "gen:preset_dinnershow"
+    },
+    {
+      "id": "old_delhi",
+      "name": "Old Delhi Evening",
+      "small": "LEANS HERIT + FOOD · 3–4 STOPS",
+      "stops_min": 3,
+      "stops_max": 4,
+      "radius_km": 2.0,
+      "stops": [
+        {
+          "leans": {
+            "HERIT": 1.0,
+            "FOOD": 0.8,
+            "SCEN": 0.4
+          },
+          "loudness": null
+        }
+      ],
+      "area_bonus": [
+        "purani",
+        "mehrauli",
+        "sunder",
+        "lodhi",
+        "mkt"
+      ],
+      "picture": "gen:preset_olddelhi"
+    },
+    {
+      "id": "games_night",
+      "name": "Games Night",
+      "small": "LEANS GAMES · 1–2 STOPS",
+      "stops_min": 1,
+      "stops_max": 2,
+      "radius_km": 3.0,
+      "stops": [
+        {
+          "leans": {
+            "GAMES": 1.0,
+            "FOOD": 0.3
+          },
+          "loudness": 55
+        }
+      ],
+      "picture": "gen:preset_games"
+    }
+  ],
+  "by_myself": {
+    "id": "by_myself",
+    "name": "CREATE BY MYSELF",
+    "small": "NO RECOMMENDATIONS · SEARCH ONLY",
+    "chip": "BY MYSELF · CHANGE"
+  }
+}

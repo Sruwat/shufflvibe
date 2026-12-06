@@ -1,0 +1,145 @@
+{
+  "_about": "The going-out chip (\"LOUD HOST\"), the frequency line and the sentence on Your Profile and the Profile View (Back End Logic, \"Going-out type\"). Computed from the last 20 nights that ran for the user. Shown after 3 nights that ran. Recomputed after every night.",
+  "window_nights": 20,
+  "min_nights": 3,
+  "role": {
+    "rule": "host_share = (nights hosted + 0.5 x nights co-hosted) / nights",
+    "HOST": {
+      "when": "host_share >= 0.5",
+      "noun": "HOST",
+      "fragment": "usually **hosting**"
+    },
+    "REGULAR": {
+      "when": "0.2 <= host_share < 0.5",
+      "noun": "REGULAR",
+      "fragment": "**hosting about half the time**"
+    },
+    "GUEST": {
+      "when": "host_share < 0.2",
+      "noun": "GUEST",
+      "fragment": "usually **a guest**"
+    }
+  },
+  "measures": [
+    {
+      "id": "loud",
+      "value": "mean LOUDNESS of the stops the user reached",
+      "centre": 50,
+      "scale": 30,
+      "high": {
+        "word": "LOUD",
+        "fragment": "and wherever the noise is"
+      },
+      "low": {
+        "word": "QUIET",
+        "fragment": "and somewhere you can hear yourself"
+      }
+    },
+    {
+      "id": "late",
+      "value": "median end time (minutes after 20:00) of the user's nights",
+      "centre": 210,
+      "scale": 120,
+      "high": {
+        "word": "LATE",
+        "fragment": "and rarely the first to leave"
+      },
+      "low": {
+        "word": "EARLY",
+        "fragment": "and home before the last round"
+      }
+    },
+    {
+      "id": "size",
+      "value": "median number of people in the night at its end",
+      "centre": 4.5,
+      "scale": 3,
+      "high": {
+        "word": "BIG-GROUP",
+        "fragment": "and always with a crowd"
+      },
+      "low": {
+        "word": "SMALL-GROUP",
+        "fragment": "and with a small table"
+      }
+    },
+    {
+      "id": "stops",
+      "value": "median number of stops the user reached",
+      "centre": 2,
+      "scale": 1.5,
+      "high": {
+        "word": "ROAMING",
+        "fragment": "and never in one place for long"
+      },
+      "low": {
+        "word": "SETTLED",
+        "fragment": "and happy to stay put"
+      }
+    },
+    {
+      "id": "newness",
+      "value": "share of stops at venues the user had not reached before",
+      "centre": 0.55,
+      "scale": 0.3,
+      "high": {
+        "word": "ADVENTUROUS",
+        "fragment": "and always somewhere new"
+      },
+      "low": {
+        "word": "LOYAL",
+        "fragment": "and back at the usual places"
+      }
+    },
+    {
+      "id": "company",
+      "value": "share of the other people in the night who were already friends",
+      "centre": 0.55,
+      "scale": 0.3,
+      "high": {
+        "word": "CLOSE-KNIT",
+        "fragment": "and with the same faces"
+      },
+      "low": {
+        "word": "SOCIAL",
+        "fragment": "and out to meet people"
+      }
+    }
+  ],
+  "distance": "d = (value - centre) / scale. The adjective is the pole word of the measure with the largest |d|, if |d| >= 0.5. Otherwise the adjective is EASY.",
+  "easy": {
+    "word": "EASY",
+    "fragment": "and always up for the next one"
+  },
+  "chip": "{ADJECTIVE} {ROLE NOUN}   (example: LOUD HOST)",
+  "sentence": "Mostly **{adjective in lower case}**, {role fragment}, {fragment of the second measure}.",
+  "sentence_note": "The second measure is the one with the second largest |d| (it must be >= 0.5). If there is none, use the EASY fragment. If the adjective is EASY, the sentence starts \"Easy-going, \".",
+  "example": "Mostly **loud**, usually **hosting**, and rarely the first to leave.",
+  "frequency": [
+    {
+      "per_week_at_least": 2.5,
+      "text": "THREE TIMES A WEEK"
+    },
+    {
+      "per_week_at_least": 1.5,
+      "text": "TWICE A WEEK"
+    },
+    {
+      "per_week_at_least": 0.75,
+      "text": "ONCE A WEEK"
+    },
+    {
+      "per_week_at_least": 0.4,
+      "text": "EVERY OTHER WEEK"
+    },
+    {
+      "per_week_at_least": 0.2,
+      "text": "ONCE A MONTH"
+    },
+    {
+      "per_week_at_least": 0,
+      "text": "NOW AND THEN"
+    }
+  ],
+  "frequency_rule": "Nights that ran in the last 8 weeks / 8. The line is \"{TEXT} · {N} NIGHTS\" where N is nights so far (all time)."
+}

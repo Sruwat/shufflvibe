@@ -1,0 +1,132 @@
+{
+  "_about": "The 12 cards of the daily swipe. Two cards for each of the six vibe factors. key = +1: the card describes the HIGH pole. key = -1: the card describes the LOW pole, so its value is reversed (100 - value). See Back End Logic, \"The vibe\".",
+  "swipes": [
+    {
+      "direction": "up",
+      "label": "THAT'S ME",
+      "value": 88,
+      "colour": "#FFC247",
+      "strength": "strong"
+    },
+    {
+      "direction": "right",
+      "label": "SOUNDS RIGHT",
+      "value": 62,
+      "colour": "#3BD1A0",
+      "strength": "mild"
+    },
+    {
+      "direction": "left",
+      "label": "NOT ME",
+      "value": 38,
+      "colour": "#9C98AE",
+      "strength": "mild"
+    },
+    {
+      "direction": "down",
+      "label": "NO WAY",
+      "value": 12,
+      "colour": "#FF4D6A",
+      "strength": "strong"
+    }
+  ],
+  "order_rule": "Shuffle the 12 cards per user per day (seed = hash(user_id, shffl_day)). The two cards of one factor must be at least 3 positions apart. Retry the shuffle until true.",
+  "cards": [
+    {
+      "id": "ENRG_A",
+      "factor": "ENRG",
+      "key": 1,
+      "text": "You want the night to keep getting louder.",
+      "art": "gen:enrg_high",
+      "image_brief": "A room at one in the morning, fuller than at nine, still going."
+    },
+    {
+      "id": "ENRG_B",
+      "factor": "ENRG",
+      "key": -1,
+      "text": "A slow room with low light is a good night.",
+      "art": "gen:enrg_low",
+      "image_brief": "Low light, a slow room, the night at its level and staying there."
+    },
+    {
+      "id": "AFFIL_A",
+      "factor": "AFFIL",
+      "key": 1,
+      "text": "You would rather stay with your own people all night.",
+      "art": "gen:affil_high",
+      "image_brief": "Your own people at your own table, the rest of the room out of focus."
+    },
+    {
+      "id": "AFFIL_B",
+      "factor": "AFFIL",
+      "key": -1,
+      "text": "You would rather be the one who knows the bartender.",
+      "art": "gen:affil_low",
+      "image_brief": "Strangers at the bar, two of them turning to talk to you."
+    },
+    {
+      "id": "TALK_A",
+      "factor": "TALK",
+      "key": 1,
+      "text": "The best part of a night is the conversation.",
+      "art": "gen:talk_high",
+      "image_brief": "A table where everyone is mid-sentence, leaning in."
+    },
+    {
+      "id": "TALK_B",
+      "factor": "TALK",
+      "key": -1,
+      "text": "You want it loud enough that nobody has to talk.",
+      "art": "gen:talk_low",
+      "image_brief": "Speakers, bass, people mouthing words across a floor."
+    },
+    {
+      "id": "FOCUS_A",
+      "factor": "FOCUS",
+      "key": 1,
+      "text": "A night is better with something on: a band, a set, a match.",
+      "art": "gen:focus_high",
+      "image_brief": "A small lit stage, a few heads in front of it, everyone facing one way."
+    },
+    {
+      "id": "FOCUS_B",
+      "factor": "FOCUS",
+      "key": -1,
+      "text": "You do not need anything on. The people are the event.",
+      "art": "gen:focus_low",
+      "image_brief": "A room with no stage; people facing each other, not one way."
+    },
+    {
+      "id": "MOVE_A",
+      "factor": "MOVE",
+      "key": 1,
+      "text": "You will be on your feet before midnight.",
+      "art": "gen:move_high",
+      "image_brief": "A dance floor from inside it."
+    },
+    {
+      "id": "MOVE_B",
+      "factor": "MOVE",
+      "key": -1,
+      "text": "You would rather find a good table and keep it.",
+      "art": "gen:move_low",
+      "image_brief": "The deepest seat in the house, coats off, no plan to stand."
+    },
+    {
+      "id": "SPONT_A",
+      "factor": "SPONT",
+      "key": 1,
+      "text": "The best nights are the ones you decide at nine.",
+      "art": "gen:spont_high",
+      "image_brief": "A car door open at night, the next place lit up ahead, no booking."
+    },
+    {
+      "id": "SPONT_B",
+      "factor": "SPONT",
+      "key": -1,
+      "text": "You like the plan made and the table booked.",
+      "art": "gen:spont_low",
+      "image_brief": "A reserved card on a laid table, a clock on the wall."
+    }
+  ]
+}

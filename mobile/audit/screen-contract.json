@@ -1,0 +1,5167 @@
+{
+  "schemaVersion": 1,
+  "source": "Full Flow Understanding + reference-manifest.json",
+  "screenCount": 215,
+  "screens": [
+    {
+      "id": "01.01",
+      "section": 1,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 01.01 - Welcome.jpg",
+      "route": "welcome",
+      "featureMode": null,
+      "presentation": "SYSTEM",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "01.01",
+        "onboardingComplete": false
+      },
+      "actions": [
+        {
+          "label": "CONTINUE",
+          "type": "PUSH",
+          "target": "01.02"
+        }
+      ]
+    },
+    {
+      "id": "01.02",
+      "section": 1,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 01.02 - Name.jpg",
+      "route": "profile",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "01.02",
+        "onboardingComplete": false
+      },
+      "actions": [
+        {
+          "label": "CONTINUE",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "01.03",
+      "section": 1,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 01.03 - Picture.jpg",
+      "route": "profile",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "01.03",
+        "onboardingComplete": false
+      },
+      "actions": [
+        {
+          "label": "CONTINUE",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "01.04",
+      "section": 1,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 01.04 - Face scan.jpg",
+      "route": "profile",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "01.04",
+        "onboardingComplete": false
+      },
+      "actions": [
+        {
+          "label": "CONTINUE",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "01.05",
+      "section": 1,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 01.05 - Mobile number.jpg",
+      "route": "profile",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "01.05",
+        "onboardingComplete": false
+      },
+      "actions": [
+        {
+          "label": "CONTINUE",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "01.06",
+      "section": 1,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 01.06 - OTP code.jpg",
+      "route": "profile",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "01.06",
+        "onboardingComplete": false
+      },
+      "actions": [
+        {
+          "label": "CONTINUE",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "01.07",
+      "section": 1,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 01.07 - What this is for.jpg",
+      "route": "profile",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "01.07",
+        "onboardingComplete": false
+      },
+      "actions": [
+        {
+          "label": "CONTINUE",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "01.08",
+      "section": 1,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 01.08 - Vibe reveal.jpg",
+      "route": "reveal",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "01.08",
+        "onboardingComplete": false
+      },
+      "actions": [
+        {
+          "label": "CONTINUE",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "01.09",
+      "section": 1,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 01.09 - Pronouns.jpg",
+      "route": "profile",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "01.09",
+        "onboardingComplete": false
+      },
+      "actions": [
+        {
+          "label": "CONTINUE",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "01.10",
+      "section": 1,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 01.10 - Before the sliders.jpg",
+      "route": "preferenceIntro",
+      "featureMode": null,
+      "presentation": "SHEET",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "01.10",
+        "onboardingComplete": false
+      },
+      "actions": [
+        {
+          "label": "CONTINUE",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "01.11",
+      "section": 1,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 01.11 - Preference sliders (8 sliders).jpg",
+      "route": "preferences",
+      "featureMode": null,
+      "presentation": "SHEET",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "01.11",
+        "onboardingComplete": false
+      },
+      "actions": [
+        {
+          "label": "CONTINUE",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "01.12",
+      "section": 1,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 01.12 - You're ready.jpg",
+      "route": "profile",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "01.12",
+        "onboardingComplete": false
+      },
+      "actions": [
+        {
+          "label": "CONTINUE",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "01.13",
+      "section": 1,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 01.13 - Your Profile when the user skipped the face scan.jpg",
+      "route": "profileHome",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "01.13",
+        "onboardingComplete": false
+      },
+      "actions": [
+        {
+          "label": "CONTINUE",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "02.01",
+      "section": 2,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 02.01 - The gate on a normal evening.jpg",
+      "route": "dailyCheckin",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "02.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "SWIPE",
+          "type": "INLINE",
+          "target": "next-card"
+        }
+      ]
+    },
+    {
+      "id": "02.02",
+      "section": 2,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 02.02 - The gate when something was waiting.jpg",
+      "route": "dailyCheckin",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "02.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "SWIPE",
+          "type": "INLINE",
+          "target": "next-card"
+        }
+      ]
+    },
+    {
+      "id": "02.03",
+      "section": 2,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 02.03 - In the middle of the deck.jpg",
+      "route": "dailyCheckin",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "02.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "SWIPE",
+          "type": "INLINE",
+          "target": "next-card"
+        }
+      ]
+    },
+    {
+      "id": "02.04",
+      "section": 2,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 02.04 - After the swipe the held invite on Home.jpg",
+      "route": "discover",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "02.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "SWIPE",
+          "type": "INLINE",
+          "target": "next-card"
+        }
+      ]
+    },
+    {
+      "id": "02.05",
+      "section": 2,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 02.05 - Home at 0129 and after 0130, with a running night.jpg",
+      "route": "discover",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "02.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "SWIPE",
+          "type": "INLINE",
+          "target": "next-card"
+        }
+      ]
+    },
+    {
+      "id": "03.01",
+      "section": 3,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 03.01 - The vibe screen.jpg",
+      "route": "feature",
+      "featureMode": "colourCard",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "03.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "03.02",
+      "section": 3,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 03.02 - A different vibe, three friends.jpg",
+      "route": "feature",
+      "featureMode": "colourCard",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "03.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "03.03",
+      "section": 3,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 03.03 - Nobody shares the vibe.jpg",
+      "route": "feature",
+      "featureMode": "colourCard",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "03.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "03.04",
+      "section": 3,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 03.04 - Exactly five friends.jpg",
+      "route": "feature",
+      "featureMode": "colourCard",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "03.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "04.01",
+      "section": 4,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 04.01 - Home, the whole page.jpg",
+      "route": "discover",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "04.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "discover",
+          "type": "TAB",
+          "target": "discover"
+        }
+      ]
+    },
+    {
+      "id": "04.02",
+      "section": 4,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 04.02 - Home at real phone height.jpg",
+      "route": "peopleSearch",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "04.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "04.03",
+      "section": 4,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 04.03 - Home when the user is in no night.jpg",
+      "route": "discover",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "04.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "discover",
+          "type": "TAB",
+          "target": "discover"
+        }
+      ]
+    },
+    {
+      "id": "04.04",
+      "section": 4,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 04.04 - Home with one night and no invites.jpg",
+      "route": "discover",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "04.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "discover",
+          "type": "TAB",
+          "target": "discover"
+        }
+      ]
+    },
+    {
+      "id": "04.05",
+      "section": 4,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 04.05 - Home on the first day.jpg",
+      "route": "discover",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "04.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "discover",
+          "type": "TAB",
+          "target": "discover"
+        }
+      ]
+    },
+    {
+      "id": "04.06",
+      "section": 4,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 04.06 - Home when nobody the user knows is out.jpg",
+      "route": "discover",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "04.06",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "discover",
+          "type": "TAB",
+          "target": "discover"
+        }
+      ]
+    },
+    {
+      "id": "05.01",
+      "section": 5,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 05.01 - Detail the Now Playing tiles (crate style).jpg",
+      "route": "feature",
+      "featureMode": "nowPlaying",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 300,
+        "kind": "detail"
+      },
+      "fixture": {
+        "auditId": "05.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "05.03",
+      "section": 5,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 05.03 - VIEW ALL opened.jpg",
+      "route": "feature",
+      "featureMode": "nowPlaying",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "05.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "06.01",
+      "section": 6,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 06.01 - Detail Out Now cards.jpg",
+      "route": "feature",
+      "featureMode": "outNow",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 324,
+        "kind": "detail"
+      },
+      "fixture": {
+        "auditId": "06.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "06.04",
+      "section": 6,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 06.04 - He is building a night the push and the Home item.jpg",
+      "route": "feature",
+      "featureMode": "outNow",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "06.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "07.01",
+      "section": 7,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 07.01 - Detail invite cards.jpg",
+      "route": "feature",
+      "featureMode": "invites",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 417,
+        "height": 315,
+        "kind": "detail"
+      },
+      "fixture": {
+        "auditId": "07.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "07.03",
+      "section": 7,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 07.03 - The Invites list, tab ACTIVE.jpg",
+      "route": "feature",
+      "featureMode": "invites",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "07.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "07.04",
+      "section": 7,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 07.04 - The Invites list, tab IGNORED.jpg",
+      "route": "feature",
+      "featureMode": "invites",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "07.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "07.05",
+      "section": 7,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 07.05 - Decline confirm.jpg",
+      "route": "feature",
+      "featureMode": "invites",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "07.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "08.01",
+      "section": 8,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 08.01 - The bell on Home.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "08.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "08.02",
+      "section": 8,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 08.02 - The Notifications sheet.jpg",
+      "route": "feature",
+      "featureMode": "notifications",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "08.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "08.03",
+      "section": 8,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 08.03 - Notifications on day one.jpg",
+      "route": "feature",
+      "featureMode": "notifications",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "08.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "09.01",
+      "section": 9,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 09.01 - Sealed the first screen of the day.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "09.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "09.02",
+      "section": 9,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 09.02 - Opened a new night.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "09.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "09.03",
+      "section": 9,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 09.03 - The cover art sheet.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "09.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "09.04",
+      "section": 9,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 09.04 - Cover chosen, ADD CO-HOSTS visible.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "09.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "09.05",
+      "section": 9,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 09.05 - Choose start time.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "09.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "09.06",
+      "section": 9,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 09.06 - Choose end time.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "09.06",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "09.07",
+      "section": 9,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 09.07 - No stops yet.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "09.07",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "09.08",
+      "section": 9,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 09.08 - One stop LOCK NIGHT is active.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "09.08",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "09.09",
+      "section": 9,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 09.09 - LOCK NIGHT blocked by a co-host.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "09.09",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "09.10",
+      "section": 9,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 09.10 - The lock sheet.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "09.10",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "09.11",
+      "section": 9,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 09.11 - The lock sheet for a one-stop night.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "09.11",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "09.12",
+      "section": 9,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 09.12 - Locked.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "09.12",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "09.13",
+      "section": 9,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 09.13 - The cover flipped the plan.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "09.13",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "09.14",
+      "section": 9,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 09.14 - Whose night this is.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "09.14",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "09.15",
+      "section": 9,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 09.15 - End night confirm.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "09.15",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "09.16",
+      "section": 9,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 09.16 - A second night.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "09.16",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "09.17",
+      "section": 9,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 09.17 - Asks to join before the lock.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "09.17",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "10.01",
+      "section": 10,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 10.01 - The preset question.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "10.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "10.02",
+      "section": 10,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 10.02 - The builder, empty.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "10.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "10.03",
+      "section": 10,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 10.03 - Tap and hold the circle.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "10.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "10.04",
+      "section": 10,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 10.04 - The venue sheet.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "10.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "10.05",
+      "section": 10,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 10.05 - Searching a word.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "10.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "10.06",
+      "section": 10,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 10.06 - A venue is selected.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "10.06",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "10.07",
+      "section": 10,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 10.07 - The builder with one stop.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "10.07",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "10.08",
+      "section": 10,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 10.08 - Three stops.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "10.08",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "10.09",
+      "section": 10,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 10.09 - Hold a stop to remove it.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "10.09",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "10.10",
+      "section": 10,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 10.10 - Custom place, step 1 name.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "10.10",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "10.11",
+      "section": 10,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 10.11 - Custom place, step 2 sliders.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "10.11",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "10.12",
+      "section": 10,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 10.12 - Custom place, step 3 picture.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "10.12",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "10.13",
+      "section": 10,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 10.13 - Back in the builder with a custom place.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "10.13",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "10.14",
+      "section": 10,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 10.14 - Custom place without numbers.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "10.14",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "11.01",
+      "section": 11,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 11.01 - Venue pop-up with several pictures.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "11.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "11.02",
+      "section": 11,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 11.02 - Venue pop-up with one picture.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "11.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "11.03",
+      "section": 11,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 11.03 - Venue pop-up with no pictures (the state at launch).jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "11.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "11.04",
+      "section": 11,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 11.04 - The gallery.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "11.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "12.01",
+      "section": 12,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 12.01 - The co-hosts sheet.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "12.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "12.02",
+      "section": 12,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 12.02 - The lock is blocked by a co-host.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "12.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "12.03",
+      "section": 12,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 12.03 - The co-host invite on Home.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "12.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "12.04",
+      "section": 12,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 12.04 - The co-host's SHFFL tab while the host builds.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "12.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "12.05",
+      "section": 12,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 12.05 - Propose a venue.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "12.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "12.06",
+      "section": 12,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 12.06 - A venue was proposed.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "12.06",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "12.07",
+      "section": 12,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 12.07 - The co-host's SHFFL tab after the lock.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "12.07",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "12.08",
+      "section": 12,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 12.08 - The co-host is told about the lock.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "12.08",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "13.01",
+      "section": 13,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 13.01 - Building.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 411,
+        "height": 256,
+        "kind": "detail"
+      },
+      "fixture": {
+        "auditId": "13.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "13.02",
+      "section": 13,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 13.02 - Requesting.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 411,
+        "height": 256,
+        "kind": "detail"
+      },
+      "fixture": {
+        "auditId": "13.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "13.03",
+      "section": 13,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 13.03 - One night.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 411,
+        "height": 256,
+        "kind": "detail"
+      },
+      "fixture": {
+        "auditId": "13.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "13.04",
+      "section": 13,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 13.04 - Two nights, first cell.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 411,
+        "height": 270,
+        "kind": "detail"
+      },
+      "fixture": {
+        "auditId": "13.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "13.05",
+      "section": 13,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 13.05 - Two nights, swiped to the second.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 411,
+        "height": 270,
+        "kind": "detail"
+      },
+      "fixture": {
+        "auditId": "13.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "13.06",
+      "section": 13,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 13.06 - A call with other things going on.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 411,
+        "height": 256,
+        "kind": "detail"
+      },
+      "fixture": {
+        "auditId": "13.06",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "13.07",
+      "section": 13,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 13.07 - The same stack, swiped once.jpg",
+      "route": "shuffl",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 411,
+        "height": 270,
+        "kind": "detail"
+      },
+      "fixture": {
+        "auditId": "13.07",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "shuffl",
+          "type": "TAB",
+          "target": "shuffl"
+        }
+      ]
+    },
+    {
+      "id": "14.01",
+      "section": 14,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 14.01 - Find Nights.jpg",
+      "route": "rooms",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "14.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "rooms",
+          "type": "TAB",
+          "target": "rooms"
+        }
+      ]
+    },
+    {
+      "id": "14.02",
+      "section": 14,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 14.02 - Moved to the fourth night.jpg",
+      "route": "peopleSearch",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "14.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN NIGHT",
+          "type": "PUSH",
+          "target": "15.01"
+        }
+      ]
+    },
+    {
+      "id": "14.03",
+      "section": 14,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 14.03 - A long vibe name.jpg",
+      "route": "peopleSearch",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "14.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN NIGHT",
+          "type": "PUSH",
+          "target": "15.01"
+        }
+      ]
+    },
+    {
+      "id": "14.04",
+      "section": 14,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 14.04 - A face tapped.jpg",
+      "route": "peopleSearch",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "14.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN NIGHT",
+          "type": "PUSH",
+          "target": "15.01"
+        }
+      ]
+    },
+    {
+      "id": "14.05",
+      "section": 14,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 14.05 - The Tune screen.jpg",
+      "route": "peopleSearch",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "14.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN NIGHT",
+          "type": "PUSH",
+          "target": "15.01"
+        }
+      ]
+    },
+    {
+      "id": "14.06",
+      "section": 14,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 14.06 - The dial at People my vibe.jpg",
+      "route": "peopleSearch",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "14.06",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN NIGHT",
+          "type": "PUSH",
+          "target": "15.01"
+        }
+      ]
+    },
+    {
+      "id": "14.07",
+      "section": 14,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 14.07 - One option selected, dial at Surprise me.jpg",
+      "route": "peopleSearch",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "14.07",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN NIGHT",
+          "type": "PUSH",
+          "target": "15.01"
+        }
+      ]
+    },
+    {
+      "id": "14.08",
+      "section": 14,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 14.08 - More options.jpg",
+      "route": "rooms",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "14.08",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "rooms",
+          "type": "TAB",
+          "target": "rooms"
+        }
+      ]
+    },
+    {
+      "id": "14.09",
+      "section": 14,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 14.09 - Searching the options.jpg",
+      "route": "peopleSearch",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "14.09",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN NIGHT",
+          "type": "PUSH",
+          "target": "15.01"
+        }
+      ]
+    },
+    {
+      "id": "14.10",
+      "section": 14,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 14.10 - Searching a username (public account).jpg",
+      "route": "peopleSearch",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "14.10",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN NIGHT",
+          "type": "PUSH",
+          "target": "15.01"
+        }
+      ]
+    },
+    {
+      "id": "14.11",
+      "section": 14,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 14.11 - Searching a username (private account, or no match).jpg",
+      "route": "peopleSearch",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "14.11",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN NIGHT",
+          "type": "PUSH",
+          "target": "15.01"
+        }
+      ]
+    },
+    {
+      "id": "14.12",
+      "section": 14,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 14.12 - A private member on a night card.jpg",
+      "route": "peopleSearch",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "14.12",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN NIGHT",
+          "type": "PUSH",
+          "target": "15.01"
+        }
+      ]
+    },
+    {
+      "id": "15.01",
+      "section": 15,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 15.01 - Night Viewing, top.jpg",
+      "route": "feature",
+      "featureMode": "nightViewing",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "15.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "15.02",
+      "section": 15,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 15.02 - Night Viewing, scrolled.jpg",
+      "route": "feature",
+      "featureMode": "nightViewing",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "15.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "15.03",
+      "section": 15,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 15.03 - Join with friends opening (maximum 2 seconds).jpg",
+      "route": "feature",
+      "featureMode": "nightViewing",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "15.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "15.04",
+      "section": 15,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 15.04 - The friends sheet (75%).jpg",
+      "route": "feature",
+      "featureMode": "nightViewing",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "15.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "15.05",
+      "section": 15,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 15.05 - Two friends selected.jpg",
+      "route": "feature",
+      "featureMode": "nightViewing",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "15.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "15.06",
+      "section": 15,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 15.06 - Waiting room, stage 1 the friends.jpg",
+      "route": "feature",
+      "featureMode": "nightViewing",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "15.06",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "15.07",
+      "section": 15,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 15.07 - Waiting room, stage 2 the host.jpg",
+      "route": "feature",
+      "featureMode": "nightViewing",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "15.07",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "15.08",
+      "section": 15,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 15.08 - Waiting room after JOIN alone.jpg",
+      "route": "feature",
+      "featureMode": "nightViewing",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "15.08",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "16.01",
+      "section": 16,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 16.01 - The night screen (running).jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "16.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "16.02",
+      "section": 16,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 16.02 - The night screen (locked, not started).jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "16.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "16.03",
+      "section": 16,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 16.03 - Somebody joined and the blend changed.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "16.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "16.04",
+      "section": 16,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 16.04 - The next-stop card opened the distance fan.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "16.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "16.05",
+      "section": 16,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 16.05 - Getting to the next stop (full sheet).jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "16.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "16.06",
+      "section": 16,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 16.06 - The host's night screen.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "16.06",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "16.07",
+      "section": 16,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 16.07 - Messages.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "16.07",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "16.08",
+      "section": 16,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 16.08 - Messages somebody is typing.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "16.08",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "16.09",
+      "section": 16,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 16.09 - Messages the user is typing.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "16.09",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "16.10",
+      "section": 16,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 16.10 - The plan.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "16.10",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "16.11",
+      "section": 16,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 16.11 - The call with four people.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "16.11",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "16.12",
+      "section": 16,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 16.12 - The call, alone.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "16.12",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "16.13",
+      "section": 16,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 16.13 - Add people best matches.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "16.13",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "16.14",
+      "section": 16,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 16.14 - Add people your guest list.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "16.14",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "16.15",
+      "section": 16,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 16.15 - Show all.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "16.15",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "16.16",
+      "section": 16,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 16.16 - Requests (host view).jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "16.16",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "17.02",
+      "section": 17,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 17.02 - A member leaves before the night starts.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "17.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "17.03",
+      "section": 17,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 17.03 - A member leaves while the night is running.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "17.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "17.04",
+      "section": 17,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 17.04 - A co-host step down or leave.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "17.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "17.05",
+      "section": 17,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 17.05 - The host, with a co-host.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "17.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "17.06",
+      "section": 17,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 17.06 - The host, with no co-host.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "17.06",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "17.07",
+      "section": 17,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 17.07 - After leaving.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "17.07",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "17.08",
+      "section": 17,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 17.08 - What everybody else sees.jpg",
+      "route": "feature",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "17.08",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "18.01",
+      "section": 18,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 18.01 - The pinned prompt on the night screen.jpg",
+      "route": "feature",
+      "featureMode": "pinboard",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "18.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "18.02",
+      "section": 18,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 18.02 - The camera.jpg",
+      "route": "feature",
+      "featureMode": "pinboard",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "18.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "18.03",
+      "section": 18,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 18.03 - The preview.jpg",
+      "route": "feature",
+      "featureMode": "pinboard",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "18.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "18.04",
+      "section": 18,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 18.04 - Added.jpg",
+      "route": "feature",
+      "featureMode": "pinboard",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "18.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "18.05",
+      "section": 18,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 18.05 - A saved picture, opened from the thumbnail.jpg",
+      "route": "feature",
+      "featureMode": "pinboard",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "18.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "19.01",
+      "section": 19,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 19.01 - The recap, over Home.jpg",
+      "route": "feature",
+      "featureMode": "pinboard",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "19.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "19.02",
+      "section": 19,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 19.02 - Detail the people cards.jpg",
+      "route": "feature",
+      "featureMode": "pinboard",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 405,
+        "height": 174,
+        "kind": "detail"
+      },
+      "fixture": {
+        "auditId": "19.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "19.03",
+      "section": 19,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 19.03 - A night where nobody gets a chip.jpg",
+      "route": "feature",
+      "featureMode": "pinboard",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "19.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "19.04",
+      "section": 19,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 19.04 - The user kept no pictures.jpg",
+      "route": "feature",
+      "featureMode": "pinboard",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "19.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "19.05",
+      "section": 19,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 19.05 - The recap over another screen.jpg",
+      "route": "feature",
+      "featureMode": "pinboard",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "19.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "20.01",
+      "section": 20,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 20.01 - The People screen, the whole page.jpg",
+      "route": "people",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "20.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "people",
+          "type": "TAB",
+          "target": "people"
+        }
+      ]
+    },
+    {
+      "id": "20.02",
+      "section": 20,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 20.02 - The People screen at real phone height.jpg",
+      "route": "people",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "20.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "people",
+          "type": "TAB",
+          "target": "people"
+        }
+      ]
+    },
+    {
+      "id": "20.03",
+      "section": 20,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 20.03 - Scrolled up.jpg",
+      "route": "people",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "20.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "people",
+          "type": "TAB",
+          "target": "people"
+        }
+      ]
+    },
+    {
+      "id": "20.04",
+      "section": 20,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 20.04 - The Requests sheet.jpg",
+      "route": "people",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "20.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "people",
+          "type": "TAB",
+          "target": "people"
+        }
+      ]
+    },
+    {
+      "id": "20.05",
+      "section": 20,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 20.05 - The People screen with no friends.jpg",
+      "route": "people",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "20.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "people",
+          "type": "TAB",
+          "target": "people"
+        }
+      ]
+    },
+    {
+      "id": "21.01",
+      "section": 21,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 21.01 - The stories row.jpg",
+      "route": "feature",
+      "featureMode": "stories",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "21.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "21.02",
+      "section": 21,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 21.02 - Nobody has posted a story.jpg",
+      "route": "feature",
+      "featureMode": "stories",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "21.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "21.03",
+      "section": 21,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 21.03 - The story camera.jpg",
+      "route": "feature",
+      "featureMode": "stories",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "21.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "21.04",
+      "section": 21,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 21.04 - The story viewer.jpg",
+      "route": "feature",
+      "featureMode": "stories",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "21.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "21.05",
+      "section": 21,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 21.05 - The camera when the media switch is off.jpg",
+      "route": "feature",
+      "featureMode": "stories",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "21.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "22.01",
+      "section": 22,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 22.01 - Vibe Matches.jpg",
+      "route": "people",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "22.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "people",
+          "type": "TAB",
+          "target": "people"
+        }
+      ]
+    },
+    {
+      "id": "22.02",
+      "section": 22,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 22.02 - Explore Profiles one profile card.jpg",
+      "route": "people",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "22.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "people",
+          "type": "TAB",
+          "target": "people"
+        }
+      ]
+    },
+    {
+      "id": "22.03",
+      "section": 22,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 22.03 - Detail the preference block.jpg",
+      "route": "people",
+      "featureMode": null,
+      "presentation": "TAB",
+      "viewport": {
+        "width": 429,
+        "height": 216,
+        "kind": "detail"
+      },
+      "fixture": {
+        "auditId": "22.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "people",
+          "type": "TAB",
+          "target": "people"
+        }
+      ]
+    },
+    {
+      "id": "23.01",
+      "section": 23,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 23.01 - Searching a name.jpg",
+      "route": "peopleSearch",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "23.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "23.02",
+      "section": 23,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 23.02 - Searching a vibe word.jpg",
+      "route": "peopleSearch",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "23.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "23.03",
+      "section": 23,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 23.03 - Suggestions while typing.jpg",
+      "route": "peopleSearch",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "23.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "23.04",
+      "section": 23,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 23.04 - No result.jpg",
+      "route": "peopleSearch",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "23.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "24.01",
+      "section": 24,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 24.01 - A profile, complete (a stranger).jpg",
+      "route": "feature",
+      "featureMode": "visitor",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "24.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "24.02",
+      "section": 24,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 24.02 - The user asked ASKED \u00b7 WAITING.jpg",
+      "route": "feature",
+      "featureMode": "visitor",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "24.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "24.03",
+      "section": 24,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 24.03 - She asked the user ACCEPT  DECLINE.jpg",
+      "route": "feature",
+      "featureMode": "visitor",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "24.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "24.04",
+      "section": 24,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 24.04 - She is on the user's list.jpg",
+      "route": "feature",
+      "featureMode": "visitor",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "24.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "24.05",
+      "section": 24,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 24.05 - Both lists ADD FRIEND appears.jpg",
+      "route": "feature",
+      "featureMode": "visitor",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "24.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "24.06",
+      "section": 24,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 24.06 - Friend request sent.jpg",
+      "route": "feature",
+      "featureMode": "visitor",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "24.06",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "24.07",
+      "section": 24,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 24.07 - A friend.jpg",
+      "route": "feature",
+      "featureMode": "visitor",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "24.07",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "24.08",
+      "section": 24,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 24.08 - A person the user invited with a link.jpg",
+      "route": "feature",
+      "featureMode": "visitor",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "24.08",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "24.09",
+      "section": 24,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 24.09 - The status chip, tapped.jpg",
+      "route": "feature",
+      "featureMode": "visitor",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "24.09",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "24.10",
+      "section": 24,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 24.10 - The \u22ef menu.jpg",
+      "route": "feature",
+      "featureMode": "visitor",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "24.10",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "25.01",
+      "section": 25,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 25.01 - Add to your guest list.jpg",
+      "route": "feature",
+      "featureMode": "gathering",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "25.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "25.02",
+      "section": 25,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 25.02 - Accepted, and add him to yours.jpg",
+      "route": "feature",
+      "featureMode": "gathering",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "25.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "25.03",
+      "section": 25,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 25.03 - The Guest List sheet.jpg",
+      "route": "feature",
+      "featureMode": "gathering",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "25.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "25.05",
+      "section": 25,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 25.05 - The invite link sheet.jpg",
+      "route": "feature",
+      "featureMode": "gathering",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "25.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "26.01",
+      "section": 26,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 26.01 - Messages the list.jpg",
+      "route": "feature",
+      "featureMode": "inbox",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "26.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "26.02",
+      "section": 26,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 26.02 - A face in the agree bar was tapped.jpg",
+      "route": "feature",
+      "featureMode": "visitor",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "26.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "26.03",
+      "section": 26,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 26.03 - A chat with one friend.jpg",
+      "route": "feature",
+      "featureMode": "inbox",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "26.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "26.04",
+      "section": 26,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 26.04 - A group chat.jpg",
+      "route": "feature",
+      "featureMode": "inbox",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "26.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "26.05",
+      "section": 26,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 26.05 - New group chat.jpg",
+      "route": "feature",
+      "featureMode": "inbox",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "26.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "26.06",
+      "section": 26,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 26.06 - Messages with no chats yet.jpg",
+      "route": "feature",
+      "featureMode": "inbox",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "26.06",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "26.07",
+      "section": 26,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 26.07 - Messages with no friends.jpg",
+      "route": "feature",
+      "featureMode": "inbox",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "26.07",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "27.01",
+      "section": 27,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 27.01 - The +  your night galleries.jpg",
+      "route": "feature",
+      "featureMode": "posts",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "27.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "27.02",
+      "section": 27,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 27.02 - Your gallery (one night).jpg",
+      "route": "feature",
+      "featureMode": "posts",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "27.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "27.03",
+      "section": 27,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 27.03 - Post this night.jpg",
+      "route": "feature",
+      "featureMode": "posts",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "27.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "27.04",
+      "section": 27,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 27.04 - Detail a sealed post.jpg",
+      "route": "feature",
+      "featureMode": "posts",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 438,
+        "height": 246,
+        "kind": "detail"
+      },
+      "fixture": {
+        "auditId": "27.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "27.06",
+      "section": 27,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 27.06 - A post, opened.jpg",
+      "route": "feature",
+      "featureMode": "posts",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "27.06",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "27.07",
+      "section": 27,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 27.07 - Swiped to the third picture, and liked.jpg",
+      "route": "feature",
+      "featureMode": "posts",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "27.07",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "27.08",
+      "section": 27,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 27.08 - Comments.jpg",
+      "route": "feature",
+      "featureMode": "posts",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "27.08",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "27.09",
+      "section": 27,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 27.09 - The \u22ef on the user's own comment.jpg",
+      "route": "feature",
+      "featureMode": "posts",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "27.09",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "27.10",
+      "section": 27,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 27.10 - The user's own post, opened.jpg",
+      "route": "feature",
+      "featureMode": "posts",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "27.10",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "27.11",
+      "section": 27,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 27.11 - No posts in the last 24 hours.jpg",
+      "route": "feature",
+      "featureMode": "posts",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "27.11",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "27.12",
+      "section": 27,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 27.12 - VIEW OLDER, pressed once.jpg",
+      "route": "feature",
+      "featureMode": "posts",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "27.12",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "27.13",
+      "section": 27,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 27.13 - VIEW OLDER, pressed again.jpg",
+      "route": "feature",
+      "featureMode": "posts",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "27.13",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "27.14",
+      "section": 27,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 27.14 - The first post.jpg",
+      "route": "feature",
+      "featureMode": "posts",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "27.14",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "28.02",
+      "section": 28,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 28.02 - Block confirm.jpg",
+      "route": "feature",
+      "featureMode": "report",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "28.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "28.03",
+      "section": 28,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 28.03 - Block when both are in the same night.jpg",
+      "route": "feature",
+      "featureMode": "blockNight",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "28.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "28.04",
+      "section": 28,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 28.04 - Report, step 1 what happened.jpg",
+      "route": "feature",
+      "featureMode": "report",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "28.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "28.05",
+      "section": 28,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 28.05 - Report, step 2 which night.jpg",
+      "route": "feature",
+      "featureMode": "report",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "28.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "28.06",
+      "section": 28,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 28.06 - Report sent.jpg",
+      "route": "feature",
+      "featureMode": "report",
+      "presentation": "OVERLAY",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "28.06",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "28.07",
+      "section": 28,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 28.07 - A past night, seen by the user who blocked.jpg",
+      "route": "feature",
+      "featureMode": "report",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "28.07",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "28.08",
+      "section": 28,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 28.08 - The same night, seen by the blocked person.jpg",
+      "route": "feature",
+      "featureMode": "report",
+      "presentation": "OVERLAY",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "28.08",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "29.01",
+      "section": 29,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 29.01 - Your Profile.jpg",
+      "route": "profileHome",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "29.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "29.02",
+      "section": 29,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 29.02 - Your Profile before a colour and a type exist.jpg",
+      "route": "profileHome",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "29.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "29.03",
+      "section": 29,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 29.03 - The same layout with a light colour.jpg",
+      "route": "profileHome",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "29.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "29.04",
+      "section": 29,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 29.04 - The same layout with a very dark colour.jpg",
+      "route": "profileHome",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "29.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "29.05",
+      "section": 29,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 29.05 - The colour card (shown once).jpg",
+      "route": "profileHome",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "29.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "29.06",
+      "section": 29,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 29.06 - Your Nights Side A and Side B.jpg",
+      "route": "profileHome",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "29.06",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "29.07",
+      "section": 29,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 29.07 - Unreleased.jpg",
+      "route": "profileHome",
+      "featureMode": null,
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "29.07",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "30.01",
+      "section": 30,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 30.01 - Settings.jpg",
+      "route": "feature",
+      "featureMode": "settings",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "30.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "30.02",
+      "section": 30,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 30.02 - Searching the settings.jpg",
+      "route": "feature",
+      "featureMode": "settings",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "30.02",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "30.03",
+      "section": 30,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 30.03 - Blocked.jpg",
+      "route": "feature",
+      "featureMode": "blocked",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "30.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "30.04",
+      "section": 30,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 30.04 - Muted.jpg",
+      "route": "feature",
+      "featureMode": "muted",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "30.04",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "30.05",
+      "section": 30,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 30.05 - Who can see you.jpg",
+      "route": "feature",
+      "featureMode": "privacy",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "30.05",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "30.06",
+      "section": 30,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 30.06 - Notifications.jpg",
+      "route": "feature",
+      "featureMode": "notifications",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "30.06",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "OPEN",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "31.01",
+      "section": 31,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 31.01 - The empty-state box.jpg",
+      "route": "feature",
+      "featureMode": "nowPlaying",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "31.01",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    },
+    {
+      "id": "31.03",
+      "section": 31,
+      "reference": "shuffl-docs\\shuffl-spec-main\\Full Flow Understanding\\Screens\\Screen 31.03 - Nights nothing matches.jpg",
+      "route": "feature",
+      "featureMode": "nightsEmpty",
+      "presentation": "PUSH",
+      "viewport": {
+        "width": 450,
+        "height": 1194,
+        "kind": "portrait"
+      },
+      "fixture": {
+        "auditId": "31.03",
+        "onboardingComplete": true
+      },
+      "actions": [
+        {
+          "label": "PRIMARY ACTION",
+          "type": "PUSH",
+          "target": "next"
+        }
+      ]
+    }
+  ]
+}

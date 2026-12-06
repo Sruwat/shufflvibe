@@ -6,13 +6,12 @@ Track decisions made about the app here as they're made. One entry per decision.
 
 ```
 ## [YYYY-MM-DD] Short decision title
-**Decision:** What was decided.
+**Decision:** What was decided. 
 **Context:** Why this came up / what prompted it.
 **Alternatives considered:** What else was on the table, if relevant.
 ```
 
 ---
-
 ## [2026-08-14] Front-end aesthetic direction: Chrome Pulse
 **Decision:** Chrome Pulse is the chosen visual-design direction for the app — near-black holographic look, cyan/violet duotone accent, frosted glass cards with glowing chrome edges, tracked mono headers, outlined pill buttons.
 **Context:** Chosen after comparing three full aesthetic treatments (Neon Floor, Paper Vibes, Chrome Pulse) applied across all 24 screens from the Front End Final V2 spec, generated in the [SHUFFL — Front End V2 Screen Gallery](https://claude.ai/code/artifact/e9518cbb-3f17-4b2d-8f8e-cfc7bcb4b07b) artifact.
