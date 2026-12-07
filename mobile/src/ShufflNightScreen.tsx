@@ -1260,11 +1260,14 @@ function ShufflNightScreenCore() {
             <Text style={styles.backGlyph}>‹</Text>
           </Pressable>
           <View>
-            <Text style={styles.logo}>SH:FFL</Text>
+            <Text style={styles.logo}>SH:FFL · VINYL</Text>
             <Text style={styles.title}>
               {nightState === "empty" ? "Draw the night." : title.toUpperCase()}{" "}
               {locked && <Text style={styles.fire}>🔥</Text>}
             </Text>
+            <MonoLabel color={nightState === "locked" || nightState === "hosted" ? colors.cyan : nightState === "built" || nightState === "building" ? colors.pink : colors.muted}>
+              {nightState === "locked" || nightState === "hosted" ? "LOCKED VINYL · READ ONLY" : nightState === "built" || nightState === "building" ? "OPEN VINYL · BUILDING" : "SEALED VINYL · START HERE"}
+            </MonoLabel>
             {locked && (
               <BlendChip
                 name={String(activePlan.style || "THE CATCH-UP").toUpperCase()}
@@ -1320,7 +1323,7 @@ function ShufflNightScreenCore() {
                   title={title}
                   art={art || room?.room_art}
                   flipped={flipped}
-                  locked
+                  locked={locked}
                   onFlip={() => {
                     setFlipped((value) => !value);
                     if (!flipped) setTimeout(() => setFlipped(false), 5000);
@@ -1343,7 +1346,7 @@ function ShufflNightScreenCore() {
                   title={title}
                   art={art || room?.room_art}
                   flipped={flipped}
-                  locked
+                  locked={locked}
                   onFlip={() => {
                     setFlipped((value) => !value);
                     if (!flipped) setTimeout(() => setFlipped(false), 5000);
