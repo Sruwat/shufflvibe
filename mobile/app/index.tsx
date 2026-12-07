@@ -454,9 +454,9 @@ function VibeScreen() {
         </Pressable>
       </View>
       <ScrollView contentContainerStyle={{ paddingBottom: 120 }}>
-        <Animated.View style={{ height: 310, overflow: "hidden", opacity: artOpacity }}>
-          <Image source={image} style={{ width: "100%", height: "100%", opacity: 0.8 }} resizeMode="cover" />
-          <View style={{ ...StyleSheet.absoluteFill, backgroundColor: "rgba(5,5,7,.28)" }} />
+        <Animated.View style={{ height: 310, overflow: "hidden", opacity: artOpacity, position: "relative" }}>
+          <Image source={image} style={{ ...StyleSheet.absoluteFillObject, opacity: 0.8 }} resizeMode="cover" />
+          <View pointerEvents="none" style={{ ...StyleSheet.absoluteFillObject, backgroundColor: "rgba(5,5,7,.28)" }} />
           <View style={{ position: "absolute", left: 22, right: 22, bottom: 24 }}>
             <View style={{ alignSelf: "flex-start", borderWidth: 1, borderColor: bandColor, borderRadius: 99, paddingHorizontal: 12, paddingVertical: 7, marginBottom: 14 }}><Text style={[styles.monoLight, { color: bandColor }]}>● {band} · ENRG {energy}</Text></View>
             <Animated.Text style={[styles.h1, { color: bandColor, fontSize: 48, marginBottom: 8, transform: [{ translateY: titleOffset }] }]}>{vibe.toUpperCase()}</Animated.Text>
