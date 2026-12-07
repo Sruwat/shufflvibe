@@ -315,10 +315,11 @@ function VibeCardArtwork({
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   return (
-    <View style={[artworkStyles.swipeGesture, { overflow: "hidden", borderRadius: 14 }]}>
+    <View style={[artworkStyles.swipeGesture, { overflow: "hidden", borderRadius: 14, width: "100%", height: 330, position: "relative" }]}>
       <Image
         source={source}
-        style={artworkStyles.cardArtwork}
+        style={{ ...StyleSheet.absoluteFillObject, borderRadius: radius.lg, backgroundColor: colors.surface }}
+        resizeMode="cover"
         blurRadius={blurRadius}
         accessibilityLabel={label}
         onLoad={() => setLoaded(true)}
@@ -5027,8 +5028,8 @@ const artworkStyles = StyleSheet.create({
   },
   swipeGesture: { borderRadius: radius.lg, overflow: "hidden" },
   swipeDeck: { width: "100%", minHeight: 350, alignItems: "center", justifyContent: "flex-start", position: "relative" },
-  swipeTopCard: { width: "62%", zIndex: 3 },
-  swipeStackCard: { position: "absolute", top: 8, width: "62%", height: 330, borderRadius: 14, overflow: "hidden", borderWidth: 1, borderColor: "rgba(255,255,255,0.16)" },
+  swipeTopCard: { width: "88%", maxWidth: 340, height: 330, alignSelf: "center", zIndex: 3 },
+  swipeStackCard: { position: "absolute", top: 8, width: "88%", maxWidth: 340, height: 330, alignSelf: "center", borderRadius: 14, overflow: "hidden", borderWidth: 1, borderColor: "rgba(255,255,255,0.16)" },
   swipeStackNear: { zIndex: 2, opacity: 0.55 },
   swipeStackFar: { zIndex: 1, opacity: 0.35 },
   swipeStackImage: { width: "100%", height: "100%" },
