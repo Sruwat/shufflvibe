@@ -282,8 +282,12 @@ function NightBuilderSheet({
   const [startAt, setStartAt] = useState("");
   const [endAt, setEndAt] = useState("");
   const [query, setQuery] = useState("");
+  const [customOpen, setCustomOpen] = useState(false);
+  const [customName, setCustomName] = useState("");
+  const [customArea, setCustomArea] = useState("");
   const visibleVenues = venues.filter((venue) => `${venue.name} ${venue.area} ${venue.type}`.toLowerCase().includes(query.trim().toLowerCase()));
   const chosen = selected.map((index) => venues[index]).filter(Boolean);
+  const chosenStops = [...chosen, ...(customName.trim() ? [{ name: customName.trim(), area: customArea.trim() || "Delhi NCR" }] : [])];
   const schedule = {
     start_at: startAt ? new Date(startAt).toISOString() : null,
     end_at: endAt ? new Date(endAt).toISOString() : null,
@@ -334,6 +338,14 @@ function NightBuilderSheet({
         <Text style={styles.skeleton}>✦ ◌ ✦</Text>
         <Text style={styles.muted}>Shape the stops around today’s vibe.</Text>
       </View>
+      <Button secondary onPress={() => setCustomOpen((value) => !value)}>
+        {customOpen ? "Hide custom place" : "Add a custom place"}
+      </Button>
+      {customOpen ? <View testID="reference-screen-11.05" style={styles.customPlaceBox}>
+        <Text style={styles.kicker}>CUSTOM PLACE</Text>
+        <TextInput accessibilityLabel="Custom place name" value={customName} onChangeText={setCustomName} style={styles.input} placeholder="Place name" placeholderTextColor={colors.muted} />
+        <TextInput accessibilityLabel="Custom place area" value={customArea} onChangeText={setCustomArea} style={styles.input} placeholder="Area or address" placeholderTextColor={colors.muted} />
+      </View> : null}
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -377,12 +389,12 @@ function NightBuilderSheet({
         })}
       </ScrollView>
       <Text style={styles.muted}>
-        {chosen.length} stop{chosen.length === 1 ? "" : "s"} selected
+        {chosenStops.length} stop{chosenStops.length === 1 ? "" : "s"} selected
       </Text>
       <Button
         onPress={async () => {
           await onSave(
-            chosen.map((venue, stop_index) => ({
+            chosenStops.map((venue, stop_index) => ({
               name: venue.name,
               area: venue.area,
               stop_index,
@@ -396,10 +408,10 @@ function NightBuilderSheet({
       </Button>
       <Button
         testID="reference-screen-09.10"
-        disabled={!chosen.length}
+        disabled={!chosenStops.length || !title.trim() || !startAt || !endAt}
         onPress={async () => {
           const planId = await onSave(
-            chosen.map((venue, stop_index) => ({
+            chosenStops.map((venue, stop_index) => ({
               name: venue.name,
               area: venue.area,
               stop_index,
@@ -412,6 +424,7 @@ function NightBuilderSheet({
       >
         Lock Plan
       </Button>
+      <Text style={styles.faintText}>To lock: add a name, at least one stop, and start/end times. Locked Vinyl is read-only.</Text>
     </Sheet>
   );
 }
@@ -952,6 +965,7 @@ function ShufflNightScreenCore() {
   const [liveSince, setLiveSince] = useState<number>();
   const [call, setCall] = useState<CallSession>();
   const [toast, setToast] = useState("");
+  const [endConfirmOpen, setEndConfirmOpen] = useState(false);
   const activePlan: any = plan;
   const memberMode = Boolean(
     room && room.owner_id && room.owner_id !== (authUser?.id || "demo-user"),
@@ -1483,7 +1497,7 @@ function ShufflNightScreenCore() {
                 <Pressable
                   testID={memberMode ? (running ? "reference-screen-17.03" : "reference-screen-17.02") : selectedFriends.length ? "reference-screen-17.05" : "reference-screen-17.06"}
                   style={styles.leaveRow}
-                  onPress={memberMode ? closeRoom : undefined}
+                  onPress={memberMode ? () => setEndConfirmOpen(true) : undefined}
                 >
                   <MonoLabel>
                     {memberMode
@@ -1502,7 +1516,7 @@ function ShufflNightScreenCore() {
               </>
             )}
             {nightState === "hosted" && !memberMode && (
-                  <Button secondary testID="reference-screen-09.15" onPress={closeRoom}>
+                  <Button secondary testID="reference-screen-09.15" onPress={() => setEndConfirmOpen(true)}>
                 End the night
               </Button>
             )}
@@ -1639,6 +1653,19 @@ function ShufflNightScreenCore() {
         plan={activePlan}
         trajectory={trajectory}
       />
+      <Modal visible={endConfirmOpen} transparent animationType="fade" onRequestClose={() => setEndConfirmOpen(false)}>
+        <View style={styles.confirmBackdrop}>
+          <View testID="reference-screen-19.06" style={styles.confirmCard}>
+            <Text style={styles.kicker}>END NIGHT</Text>
+            <Text style={styles.cardTitle}>End this night?</Text>
+            <Text style={styles.muted}>The saved plan and stops stay in your recap. The room will stop accepting new activity.</Text>
+            <View style={styles.row}>
+              <Button secondary onPress={() => setEndConfirmOpen(false)}>KEEP IT OPEN</Button>
+              <Button onPress={() => { setEndConfirmOpen(false); void closeRoom(); }}>END THE NIGHT</Button>
+            </View>
+          </View>
+        </View>
+      </Modal>
       {toast ? <View testID={memberMode && locked ? "reference-screen-12.08" : "reference-screen-12.06"} style={styles.toast}><Text style={styles.toastText}>{toast}</Text></View> : null}
       {call && (
         <Modal
@@ -1987,6 +2014,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 9,
   },
+  customPlaceBox: {
+    borderWidth: 1,
+    borderColor: colors.cyan,
+    borderRadius: 18,
+    padding: 14,
+    gap: 10,
+    backgroundColor: "rgba(38, 205, 229, .06)",
+  },
   skeleton: { color: colors.cyan, fontSize: 34, letterSpacing: 8 },
   venueCard: {
     width: 230,
@@ -2165,6 +2200,23 @@ const styles = StyleSheet.create({
     padding: 14,
     borderRadius: 14,
     backgroundColor: colors.text,
+  },
+  confirmBackdrop: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,.72)",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 22,
+  },
+  confirmCard: {
+    width: "100%",
+    maxWidth: 420,
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: colors.borderStrong,
+    backgroundColor: colors.surface,
+    padding: 22,
+    gap: 14,
   },
   toastText: { color: colors.bg, fontWeight: "700" },
   taskBar: { position: "absolute", left: 0, right: 0, bottom: 0, height: 74, backgroundColor: "rgba(6,6,9,.96)", borderTopWidth: 1, borderTopColor: colors.border, flexDirection: "row", justifyContent: "space-around", alignItems: "center", paddingBottom: 8 },
