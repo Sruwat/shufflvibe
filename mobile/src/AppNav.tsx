@@ -4,11 +4,11 @@ import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors, typography } from "./theme";
 import { useApp } from "./store";
-import { RootTab, tabForScreen } from "./routeKernel";
+import { hasCurrentVibe, RootTab, tabForScreen } from "./routeKernel";
 
 /** Canonical four-tab navigation shared by every post-onboarding surface. */
 export function AppNav({ activeTab, hideNightStatus = false }: { activeTab?: RootTab; hideNightStatus?: boolean }) {
-  const { screen, featureMode, navigate } = useApp();
+  const { screen, featureMode, navigate, runningNight, lastVibeName, lastVibeDate } = useApp();
   const insets = useSafeAreaInsets();
   const activePeople = screen === "people" || screen === "peopleSearch" ||
     (screen === "feature" && ["visitor", "people", "vibeMatches"].includes(featureMode));
@@ -16,6 +16,9 @@ export function AppNav({ activeTab, hideNightStatus = false }: { activeTab?: Roo
   const routeTab = tabForScreen(screen);
   const selectedTab = activeTab ?? routeTab;
   const homeActive = selectedTab === "HOME" || (activeTab === undefined && activeFeatureHome);
+  const lockedAfterReset = runningNight && new Date().getHours() > 1 || runningNight && new Date().getHours() === 1 && new Date().getMinutes() >= 30;
+  const goLocked = () => navigate("assessment");
+  const currentVibeAvailable = hasCurrentVibe(lastVibeName, lastVibeDate);
 
   return (
     <View pointerEvents="box-none" style={styles.dock}>
@@ -24,15 +27,15 @@ export function AppNav({ activeTab, hideNightStatus = false }: { activeTab?: Roo
           <Ionicons name="home-outline" size={24} color={homeActive ? colors.pink : colors.muted} />
           <Text style={[styles.label, homeActive && styles.activeLabel]}>HOME</Text>
         </Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel="Open SHFFL" onPress={() => navigate("shuffl")} style={styles.item}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Open SHFFL" onPress={lockedAfterReset ? goLocked : () => navigate("shuffl")} style={styles.item}>
           <Ionicons name="disc-outline" size={25} color={screen === "shuffl" ? colors.pink : colors.muted} />
           <Text style={[styles.label, screen === "shuffl" && styles.activeLabel]}>SHFFL</Text>
         </Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel="Find nights" onPress={() => navigate("rooms")} style={styles.item}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Find nights" onPress={currentVibeAvailable ? () => navigate("rooms") : goLocked} style={styles.item}>
           <Ionicons name="git-network-outline" size={25} color={selectedTab === "NIGHTS" ? colors.pink : colors.muted} />
           <Text style={[styles.label, selectedTab === "NIGHTS" && styles.activeLabel]}>NIGHTS</Text>
         </Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel="People" onPress={() => navigate("people")} style={styles.item}>
+        <Pressable accessibilityRole="button" accessibilityLabel="People" onPress={lockedAfterReset ? goLocked : () => navigate("people")} style={styles.item}>
           <Ionicons name="person-outline" size={25} color={activePeople ? colors.pink : colors.muted} />
           <Text style={[styles.label, activePeople && styles.activeLabel]}>PEOPLE</Text>
         </Pressable>

@@ -1,7 +1,21 @@
 import { Factor, factors, preferences } from './data';
 import { ACTION_SCORE, Action } from './algorithms';
 
-export type Card = { id: string; factor: Factor; side: 'A' | 'B' };
+export type Card = { id: string; factor: Factor; documentFactor?: DocumentFactor; side: 'A' | 'B' };
+/** Canonical factor names used by the current Daily Swipe specification. */
+export type DocumentFactor = 'ENRG' | 'AFFIL' | 'TALK' | 'FOCUS' | 'MOVE' | 'SPONT';
+export function documentFactorFor(factor: Factor): DocumentFactor {
+  if (factor === 'CROWD') return 'FOCUS';
+  if (factor === 'ROAM' || factor === 'GAMES') return 'SPONT';
+  return factor as DocumentFactor;
+}
+export function documentScores(scores: Partial<Record<Factor, number>>): Record<string, number> {
+  const canonical: Record<string, number> = {};
+  for (const [factor, value] of Object.entries(scores)) {
+    if (typeof value === 'number') canonical[documentFactorFor(factor as Factor)] = value;
+  }
+  return canonical;
+}
 export type ExposureEnd = 'swiped' | 'next' | 'timeout' | 'back';
 export type Exposure = { card: Card; index: number; startedAt: number; endedAt?: number; endedBy?: ExposureEnd; nextCount: number; latency?: number };
 export type Preference = typeof preferences[number];
@@ -11,13 +25,12 @@ export type PreferenceCard = { id: string; factor: Preference; title: string; su
 export type PreferenceState = { queue: PreferenceCard[]; cursor: number; answers: Record<string, PreferenceAction>; readings: Partial<Record<Preference, PreferenceReading>>; sense?: 'classy' | 'current' | 'both'; stage: 'deck' | 'sense' | 'done' };
 export type AssessmentState = { queue: Card[]; cursor: number; history: string[]; exposures: Exposure[]; answers: Record<string, Action>; scores: Partial<Record<Factor, number>>; forcedChoice?: [Factor, Factor]; chosenTop?: Factor; paused: boolean; awayPrompt: boolean; awayStartCardId?: string; completed: boolean };
 
-// The vibe deck is six factors: each starts with one card, and a mild answer
-// can add that factor's partner card. This keeps the deck between 6 and 12.
+// The Daily Swipe gate always contains both cards for all six vibe factors.
 export const VIBE_ASSESSMENT_FACTORS = factors.filter((factor) => factor !== 'GAMES');
 
 export const VIBE_CARDS: Card[] = factors.flatMap((factor) => [
-  { id: `V-${factor}-A`, factor, side: 'A' as const },
-  { id: `V-${factor}-B`, factor, side: 'B' as const },
+  { id: `V-${factor}-A`, factor, documentFactor: documentFactorFor(factor), side: 'A' as const },
+  { id: `V-${factor}-B`, factor, documentFactor: documentFactorFor(factor), side: 'B' as const },
 ]);
 
 export const SWIPE_SCORE = ACTION_SCORE;
@@ -26,6 +39,7 @@ export const PREFERENCE_CARDS: PreferenceCard[] = [
   { id: 'P-FOOD', factor: 'FOOD', title: 'Something worth eating', subtitle: 'The plate, the kitchen, the thing you would tell someone about tomorrow.' },
   { id: 'P-LIVE', factor: 'LIVE', title: 'A live act in the room', subtitle: 'A band, a set, or a voice that gives the night its centre.' },
   { id: 'P-POL', factor: 'POL', title: 'A dressed-up room', subtitle: 'A place where the way you show up feels part of the night.' },
+  { id: 'P-LATE', factor: 'LATE', title: 'A late night', subtitle: 'The night still has somewhere to go after the first place closes.' },
   { id: 'P-SCEN', factor: 'SCEN', title: 'A beautiful room', subtitle: 'The light, the table, the walls, and the details you notice.' },
   { id: 'P-NOV', factor: 'NOV', title: 'An unmarked door', subtitle: 'Somewhere new, with a corner you have not found before.' },
   { id: 'P-HERIT', factor: 'HERIT', title: 'An old building', subtitle: 'A place with a past, materials, and a story in the walls.' },
@@ -38,9 +52,25 @@ export function deferPreference(state: PreferenceState): PreferenceState { const
 export function backPreference(state: PreferenceState): PreferenceState { return state.stage === 'deck' && state.cursor > 0 ? { ...state, cursor: state.cursor - 1 } : state; }
 export function choosePreferenceSense(state: PreferenceState, sense: 'classy' | 'current' | 'both'): PreferenceState { const reading = state.readings.POL; const readings = reading ? { ...state.readings, POL: { ...reading, sense } } : state.readings; return { ...state, readings, sense, stage: state.cursor >= state.queue.length ? 'done' : 'deck' }; }
 
+function dailySwipeQueue(): Card[] {
+  // Keep the deck deterministic for audit captures and resume tests. Each
+  // factor appears twice with a six-card separation, satisfying the spec's
+  // minimum three-position separation without flaky random permutations.
+  return VIBE_ASSESSMENT_FACTORS.flatMap((factor) => VIBE_CARDS.filter((card) => card.factor === factor && card.side === 'A'))
+    .concat(VIBE_ASSESSMENT_FACTORS.map((factor) => VIBE_CARDS.find((card) => card.factor === factor && card.side === 'B')!));
+}
+
 export function createAssessment(): AssessmentState {
-  // One opening exposure per factor. Partners are inserted only after a soft answer.
-  return { queue: VIBE_ASSESSMENT_FACTORS.map((factor) => VIBE_CARDS.find((card) => card.factor === factor && card.side === 'A')!), cursor: 0, history: [], exposures: [], answers: {}, scores: {}, paused: false, awayPrompt: false, completed: false };
+  return { queue: dailySwipeQueue(), cursor: 0, history: [], exposures: [], answers: {}, scores: {}, paused: false, awayPrompt: false, completed: false };
+}
+
+/** Build the one-time welcome-flow reconsideration deck from mild answers only. */
+export function createMildReplayAssessment(state: AssessmentState): AssessmentState {
+  const mildIds = new Set(Object.entries(state.answers)
+    .filter(([, action]) => action === 'UP' || action === 'DOWN')
+    .map(([id]) => id));
+  const queue = state.queue.filter((card) => mildIds.has(card.id));
+  return { queue, cursor: 0, history: [], exposures: [], answers: {}, scores: {}, paused: false, awayPrompt: false, completed: false };
 }
 
 function partner(card: Card): Card { return VIBE_CARDS.find((candidate) => candidate.factor === card.factor && candidate.side !== card.side)!; }
@@ -87,17 +117,10 @@ export function answerCard(state: AssessmentState, action: Action, now = Date.no
   if (!card || state.paused || state.completed) return state;
   const exposures = state.exposures.map((exposure) => exposure.card.id === card.id && !exposure.endedAt ? { ...exposure, endedAt: now, endedBy: 'swiped' as const, latency: Math.max(0, now - exposure.startedAt) } : exposure);
   const answers = { ...state.answers, [card.id]: action };
-  const previous = state.answers[VIBE_CARDS.find((candidate) => candidate.factor === card.factor && candidate.side !== card.side)?.id ?? ''];
-  const isSoft = action === 'UP' || action === 'DOWN';
-  let queue = state.queue;
-  if (isSoft && !previous && !queue.some((candidate, index) => index > state.cursor && candidate.factor === card.factor)) {
-    const p = partner(card);
-    queue = [...queue];
-    queue.splice(Math.min(queue.length, state.cursor + 3), 0, p);
-  }
+  const queue = state.queue;
   const scores = { ...state.scores, [card.factor]: scorePair(queue, exposures, answers, card.factor) };
   const nextCursor = state.cursor + 1;
-  const completed = nextCursor >= queue.length || Object.keys(scores).length === VIBE_ASSESSMENT_FACTORS.length && Object.keys(answers).length >= VIBE_ASSESSMENT_FACTORS.length;
+  const completed = nextCursor >= queue.length;
   const forcedChoice = completed ? unresolvedTie(scores) : undefined;
   return { ...state, queue, cursor: Math.min(nextCursor, queue.length), history: [...state.history, card.id], exposures, answers, scores, completed: completed && !forcedChoice, forcedChoice };
 }

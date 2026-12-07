@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from contextlib import asynccontextmanager
 import asyncio
 import logging
@@ -231,6 +231,7 @@ class AssessmentCompletion(BaseModel):
     chosen_top: str | None = None
     latency_firmness: dict[str, float] = Field(default_factory=dict)
     actions: dict[str, str] = Field(default_factory=dict)
+    exposures: list[dict[str, Any]] = Field(default_factory=list, max_length=24)
 
 
 class SkeletonRequest(BaseModel):
@@ -384,6 +385,53 @@ class ProfileUpdate(BaseModel):
     bio: str = Field(default="", max_length=500)
     avatar_url: str = Field(default="", max_length=2000)
     preferences: dict[str, float] = Field(default_factory=dict)
+
+
+class PhoneOtpRequest(BaseModel):
+    phone: str = Field(min_length=10, max_length=24)
+
+
+class PhoneOtpVerify(BaseModel):
+    phone: str = Field(min_length=10, max_length=24)
+    code: str = Field(min_length=6, max_length=6)
+
+
+class UsernameAvailability(BaseModel):
+    username: str = Field(min_length=3, max_length=20)
+
+
+_RESERVED_USERNAMES = {"admin", "administrator", "support", "shuffl", "shffl", "help", "test", "null", "undefined"}
+_phone_challenges: dict[str, dict[str, Any]] = {}
+
+
+def _normalise_phone(value: str) -> str:
+    cleaned = re.sub(r"[^0-9+]", "", value.strip())
+    if cleaned.startswith("00"):
+        cleaned = "+" + cleaned[2:]
+    if not cleaned.startswith("+"):
+        cleaned = "+" + cleaned
+    return cleaned
+
+
+def _send_sms(phone: str, body: str) -> None:
+    sid = os.getenv("TWILIO_ACCOUNT_SID", "").strip()
+    token = os.getenv("TWILIO_AUTH_TOKEN", "").strip()
+    sender = os.getenv("TWILIO_FROM_NUMBER", "").strip()
+    if not (sid and token and sender):
+        raise HTTPException(status_code=503, detail="SMS verification is not configured")
+    payload = urllib.parse.urlencode({"To": phone, "From": sender, "Body": body}).encode()
+    request = urllib.request.Request(
+        f"https://api.twilio.com/2010-04-01/Accounts/{urllib.parse.quote(sid)}/Messages.json",
+        data=payload,
+        headers={"Authorization": "Basic " + __import__("base64").b64encode(f"{sid}:{token}".encode()).decode()},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=10) as response:
+            if response.status >= 300:
+                raise HTTPException(status_code=503, detail="SMS delivery failed")
+    except (OSError, urllib.error.URLError) as exc:
+        raise HTTPException(status_code=503, detail="SMS delivery is temporarily unavailable") from exc
 
 
 class StoryCreate(BaseModel):
@@ -1520,6 +1568,63 @@ def auth_me(user: dict[str, Any] = Depends(_require_user)) -> dict[str, Any]:
     return {"id": user["id"], "email": user["email"], "name": user.get("name", ""), "created_at": user.get("created_at")}
 
 
+@app.post("/v1/onboarding/username-availability")
+def username_availability(payload: UsernameAvailability) -> dict[str, Any]:
+    username = payload.username.strip()
+    if not re.fullmatch(r"[A-Za-z0-9._]{3,20}", username):
+        return {"available": False, "reason": "invalid"}
+    if username.casefold() in _RESERVED_USERNAMES:
+        return {"available": False, "reason": "reserved"}
+    try:
+        with store.engine.connect() as conn:
+            row = conn.execute(text("""
+                SELECT id FROM auth_users
+                WHERE LOWER(COALESCE(name, '')) = :name
+                   OR EXISTS (SELECT 1 FROM profiles WHERE profiles.user_id = auth_users.id AND LOWER(COALESCE(display_name, '')) = :name)
+                LIMIT 1
+            """), {"name": username.casefold()}).first()
+        return {"available": row is None, "reason": "taken" if row else None}
+    except Exception:
+        # Availability must fail closed if the canonical store cannot be read.
+        raise HTTPException(status_code=503, detail="Username availability is temporarily unavailable")
+
+
+@app.post("/v1/onboarding/phone/request")
+def request_phone_otp(payload: PhoneOtpRequest, user: dict[str, Any] = Depends(_require_user)) -> dict[str, Any]:
+    phone = _normalise_phone(payload.phone)
+    if len(re.sub(r"\D", "", phone)) < 10:
+        raise HTTPException(status_code=422, detail="Enter a valid phone number")
+    now = datetime.now(timezone.utc)
+    existing = _phone_challenges.get(str(user["id"]))
+    if existing and (now - existing["sent_at"]).total_seconds() < 30:
+        return {"sent": True, "retry_after": max(1, 30 - int((now - existing["sent_at"]).total_seconds()))}
+    code = os.getenv("SHUFFL_TEST_OTP", "").strip() if os.getenv("APP_ENV", "development").lower() != "production" else ""
+    if not code:
+        code = f"{secrets.randbelow(1000000):06d}"
+    _phone_challenges[str(user["id"])] = {"phone": phone, "code_hash": hashlib.sha256(code.encode()).hexdigest(), "sent_at": now, "expires_at": now + timedelta(minutes=10), "attempts": 0}
+    if os.getenv("SHUFFL_TEST_OTP", "").strip() and os.getenv("APP_ENV", "development").lower() != "production":
+        delivery = "test"
+    else:
+        _send_sms(phone, f"Your SHFFL verification code is {code}. It expires in 10 minutes.")
+        delivery = "sms"
+    return {"sent": True, "delivery": delivery, "retry_after": 30, "expires_in": 600}
+
+
+@app.post("/v1/onboarding/phone/verify")
+def verify_phone_otp(payload: PhoneOtpVerify, user: dict[str, Any] = Depends(_require_user)) -> dict[str, Any]:
+    challenge = _phone_challenges.get(str(user["id"]))
+    now = datetime.now(timezone.utc)
+    if not challenge or challenge["phone"] != _normalise_phone(payload.phone) or now >= challenge["expires_at"]:
+        raise HTTPException(status_code=400, detail="Code is invalid or expired")
+    if challenge["attempts"] >= 5:
+        raise HTTPException(status_code=429, detail="Too many incorrect codes; request a new one")
+    challenge["attempts"] += 1
+    if not hmac.compare_digest(challenge["code_hash"], hashlib.sha256(payload.code.encode()).hexdigest()):
+        raise HTTPException(status_code=400, detail="Code is incorrect")
+    challenge["verified_at"] = now
+    return {"verified": True, "phone": challenge["phone"]}
+
+
 @app.post("/v1/auth/logout")
 def logout(authorization: str | None = Header(default=None)) -> dict[str, bool]:
     value = (authorization or "").strip()
@@ -1919,7 +2024,26 @@ def complete_assessment(payload: AssessmentCompletion, authorization: str | None
     """Persist the completed daily six-factor assessment result."""
     if not _domain_store.available:
         raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
-    record = _domain_store.add_assessment(_request_user_id(authorization), payload.model_dump())
+    # New clients use the document vocabulary; retain legacy aliases so older
+    # planning records and chemistry code remain compatible during migration.
+    scores = dict(payload.scores)
+    if "FOCUS" in scores and "CROWD" not in scores:
+        scores["CROWD"] = scores["FOCUS"]
+    if "SPONT" in scores and "ROAM" not in scores:
+        scores["ROAM"] = scores["SPONT"]
+    exposures = []
+    for exposure in payload.exposures:
+        item = dict(exposure)
+        if item.get("factor") == "CROWD":
+            item["factor"] = "FOCUS"
+        elif item.get("factor") in {"ROAM", "GAMES"}:
+            item["factor"] = "SPONT"
+        exposures.append(item)
+    payload = payload.model_copy(update={"scores": scores, "exposures": exposures})
+    try:
+        record = _domain_store.add_assessment(_request_user_id(authorization), payload.model_dump())
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
     return {"accepted": True, "assessment": record}
 
 
@@ -1929,6 +2053,29 @@ def latest_assessment(authorization: str | None = Header(default=None)) -> dict[
     if not _domain_store.available:
         raise HTTPException(status_code=503, detail="Canonical MySQL domain storage is unavailable")
     return {"assessment": _domain_store.latest_assessment(user_id)}
+
+
+@app.get("/v1/assessment/status")
+def assessment_status(authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    """Return the server-authoritative daily swipe window for the current user."""
+    user_id = _request_user_id(authorization)
+    india = timezone(timedelta(hours=5, minutes=30))
+    now = datetime.now(timezone.utc).astimezone(india)
+    reset = now.replace(hour=1, minute=30, second=0, microsecond=0)
+    if now < reset:
+        reset = reset - timedelta(days=1)
+    if _domain_store.available:
+        _domain_store.reset_assessments_before(reset.astimezone(timezone.utc))
+    latest = _domain_store.latest_assessment(user_id) if _domain_store.available else None
+    created = str((latest or {}).get("created_at") or "")
+    completed_since_reset = False
+    if created:
+        try:
+            completed_since_reset = datetime.fromisoformat(created.replace("Z", "+00:00")) >= reset.astimezone(timezone.utc)
+        except ValueError:
+            completed_since_reset = False
+    running_night = bool(_domain_store.available and _domain_store.user_has_running_room(user_id))
+    return {"server_now": now.isoformat(), "reset_at": (reset + timedelta(days=1)).isoformat(), "vibe_available": completed_since_reset, "running_night": running_night}
 
 
 @app.post("/v1/skeletons")

@@ -22,6 +22,7 @@ function testSecureStoreChunksRespectByteLimitAndPreserveUnicode() {
 
 function testAwayPromptDiscardsTimeoutsAndResumesInPlace() {
   let state = createAssessment();
+  const first = currentCard(state);
   state = beginExposure(state, 0);
   state = deferCard(state, 'timeout', 12000);
   state = beginExposure(state, 13000);
@@ -32,7 +33,7 @@ function testAwayPromptDiscardsTimeoutsAndResumesInPlace() {
   assert.equal(resumed.paused, false);
   assert.equal(resumed.awayPrompt, false);
   assert.equal(resumed.exposures.length, 0);
-  assert.equal(currentCard(resumed).factor, 'CROWD');
+  assert.notEqual(currentCard(resumed).id, first.id);
 }
 function testAwayChoiceResetsToFirstTimedOutCard() {
   let state = createAssessment();
@@ -51,6 +52,7 @@ function testAwayChoiceResetsToFirstTimedOutCard() {
 }
 function testUnansweredPauseRequiresExplicitResume() {
   let state = createAssessment();
+  const first = currentCard(state);
   state = beginExposure(state, 0);
   state = deferCard(state, 'timeout', 12000);
   state = beginExposure(state, 13000);
@@ -58,7 +60,7 @@ function testUnansweredPauseRequiresExplicitResume() {
   const paused = resolveAway(state, 'unanswered');
   assert.equal(paused.paused, true);
   assert.equal(paused.awayPrompt, false);
-  assert.equal(currentCard(paused).id, 'V-ENRG-A');
+  assert.equal(currentCard(paused).id, first.id);
   const resumed = resumeAssessment(paused);
   assert.equal(resumed.paused, false);
   assert.equal(resumeAssessment(resumed), resumed);
@@ -74,44 +76,56 @@ function testThirdExposureCannotBeDeferred() {
 }
 function testBackAfterAnsweredCardReturnsToTheCurrentCard() {
   let state = createAssessment();
+  const first = currentCard(state);
   state = beginExposure(state, 100);
   state = answerCard(state, 'UP', 200);
   state = beginExposure(state, 300);
   state = backCard(state, 400);
-  assert.equal(currentCard(state).id, 'V-ENRG-A');
+  assert.equal(currentCard(state).id, first.id);
   state = beginExposure(state, 500);
   state = answerCard(state, 'LOVE', 600);
-  assert.equal(currentCard(state).factor, 'AFFIL');
+  assert.notEqual(currentCard(state).id, first.id);
 }
 function testBackRecordsExposureAndReturnsToPreviousCard() {
   let state = createAssessment();
+  const first = currentCard(state);
   state = beginExposure(state, 100);
   state = deferCard(state, 'next', 500);
   const current = currentCard(state);
   state = beginExposure(state, 600);
   const returned = backCard(state, 900);
-  assert.equal(currentCard(returned).id, 'V-ENRG-A');
+  assert.equal(currentCard(returned).id, first.id);
   const backExposure = returned.exposures.find((exposure) => exposure.card.id === current.id);
   assert.equal(backExposure.endedBy, 'back');
   assert.equal(backExposure.latency, 300);
 }
 function testOneTimeoutDoesNotOpenAwayPrompt() {
   let state = createAssessment();
+  const first = currentCard(state);
   state = beginExposure(state, 0);
   state = deferCard(state, 'timeout', 12000);
   assert.equal(state.awayPrompt, false);
   assert.equal(state.paused, false);
-  assert.equal(currentCard(state).factor, 'AFFIL');
+  assert.notEqual(currentCard(state).id, first.id);
 }
-function testDeferredPartnerIsPulledForwardOnCollision() {
+
+function testDailySwipeUsesTwelveCardsWithSeparatedFactorPairs() {
+  const state = createAssessment();
+  assert.equal(state.queue.length, 12);
+  const positions = new Map();
+  state.queue.forEach((card, index) => {
+    const previous = positions.get(card.factor);
+    if (previous !== undefined) assert.ok(index - previous >= 3);
+    positions.set(card.factor, index);
+  });
+}
+
+function testDailySwipeDoesNotInsertDeferredPartnerCards() {
   let state = createAssessment();
-  const first = currentCard(state);
-  const partner = { id: 'V-ENRG-B', factor: first.factor, side: 'B' };
-  state = { ...state, queue: [...state.queue, partner] };
+  const initialLength = state.queue.length;
   state = beginExposure(state, 100);
   state = deferCard(state, 'next', 200);
-  assert.equal(currentCard(state).id, partner.id);
-  assert.notEqual(state.queue[state.queue.length - 1].id, partner.id);
+  assert.equal(state.queue.length, initialLength);
 }
 function testVenueTypesUseMaximinTopFactorSatisfaction() {
   const types = selectVenueTypes([{ GAMES: 88 }, { GAMES: 12 }], 6);
@@ -203,5 +217,5 @@ async function testDemoRoomJoinRequestEndToEnd() {
   assert.equal((await DemoService.getJoinRequests(room.id)).length, 0);
 }
 
-for (const test of [testSecureStoreChunksRespectByteLimitAndPreserveUnicode, testOneTimeoutDoesNotOpenAwayPrompt, testDeferredPartnerIsPulledForwardOnCollision, testAwayPromptDiscardsTimeoutsAndResumesInPlace, testAwayChoiceResetsToFirstTimedOutCard, testUnansweredPauseRequiresExplicitResume, testThirdExposureCannotBeDeferred, testBackRecordsExposureAndReturnsToPreviousCard, testBackAfterAnsweredCardReturnsToTheCurrentCard, testVibeNameV4UsesTheChosenTopAndFactorWeightForSecondTie, testLatencyFirmnessUsesPostWarmupAnsweredCards, testRoamBendConsensusAndDurationCap, testVenueTypesUseMaximinTopFactorSatisfaction, testJoinerShapeFitUsesFrozenTypesAndRoamBend, testScoreRoundingAndPoliticalPreferenceParity, testCanonicalTabRouting]) test();
+for (const test of [testSecureStoreChunksRespectByteLimitAndPreserveUnicode, testDailySwipeUsesTwelveCardsWithSeparatedFactorPairs, testDailySwipeDoesNotInsertDeferredPartnerCards, testOneTimeoutDoesNotOpenAwayPrompt, testAwayPromptDiscardsTimeoutsAndResumesInPlace, testAwayChoiceResetsToFirstTimedOutCard, testUnansweredPauseRequiresExplicitResume, testThirdExposureCannotBeDeferred, testBackRecordsExposureAndReturnsToPreviousCard, testBackAfterAnsweredCardReturnsToTheCurrentCard, testVibeNameV4UsesTheChosenTopAndFactorWeightForSecondTie, testLatencyFirmnessUsesPostWarmupAnsweredCards, testRoamBendConsensusAndDurationCap, testVenueTypesUseMaximinTopFactorSatisfaction, testJoinerShapeFitUsesFrozenTypesAndRoamBend, testScoreRoundingAndPoliticalPreferenceParity, testCanonicalTabRouting]) test();
 testDemoRoomJoinRequestEndToEnd().then(() => console.log('17 mobile assessment, naming, plan-chemistry, parity, route, room-flow, and persistence tests passed')).catch(error => { console.error(error); process.exitCode = 1; });

@@ -9,6 +9,8 @@ export type AuditFixture = {
   userName?: string;
   userPronouns?: string;
   lastVibeName?: string;
+  scores?: Record<string, number>;
+  chosenTop?: string;
   locked?: boolean;
   plan?: { exists: boolean; locked: boolean; style: string; title: string; durationHours: number; stops: string[] };
 };
@@ -41,9 +43,14 @@ export function fixtureForReference(id: string): AuditFixture | undefined {
   if (id === "01.12") return { screen: "profile", onboardingStep: 12, userName: "Ishaan", userPronouns: "he / him", lastVibeName: "LOUD GIVER" };
   if (id === "01.13") return { screen: "profile", onboardingComplete: true, postVibeProfile: true, userName: "Ishaan", userPronouns: "he / him", lastVibeName: "LOUD GIVER" };
 
-  if (id === "02.01" || id === "02.02" || id === "02.03") return { screen: "dailyCheckin", onboardingComplete: true, userName: "Ishaan", lastVibeName: "LOUD GIVER" };
+  // The rewritten Swipe Gate is the actual 12-card assessment route. The old
+  // daily-check-in reuse screen must never be used for these references.
+  if (id === "02.01" || id === "02.02" || id === "02.03") return { screen: "assessment", onboardingComplete: true, userName: "Ishaan", lastVibeName: "LOUD GIVER" };
   if (id === "02.04" || id === "02.05") return { screen: "discover", onboardingComplete: true, userName: "Ishaan", lastVibeName: "LOUD GIVER", locked: id === "02.05" };
-  if (idNumber(id) === 3) return { screen: "feature", featureMode: "colourCard", onboardingComplete: true, userName: "Ishaan", lastVibeName: id === "03.03" ? "" : "LOUD GIVER" };
+  if (id === "03.01") return { screen: "vibe", onboardingComplete: true, userName: "Ishaan", lastVibeName: "LAST-MINUTE CLIMBER", chosenTop: "SPONT", scores: { ENRG: 75, AFFIL: 45, TALK: 42, CROWD: 38, MOVE: 72, ROAM: 86 } };
+  if (id === "03.02") return { screen: "vibe", onboardingComplete: true, userName: "Ishaan", lastVibeName: "LOCKED-IN TABLE-TALKER", chosenTop: "TALK", scores: { ENRG: 44, AFFIL: 76, TALK: 82, CROWD: 36, MOVE: 22, ROAM: 28 } };
+  if (id === "03.03") return { screen: "vibe", onboardingComplete: true, userName: "Ishaan", lastVibeName: "PEAK FLOOR-FILLER", chosenTop: "ENRG", scores: { ENRG: 92, AFFIL: 38, TALK: 30, CROWD: 88, MOVE: 94, ROAM: 70 } };
+  if (id === "03.04") return { screen: "vibe", onboardingComplete: true, userName: "Ishaan", lastVibeName: "FRONT-ROW INSIDER", chosenTop: "MOVE", scores: { ENRG: 22, AFFIL: 82, TALK: 74, CROWD: 42, MOVE: 18, ROAM: 30 } };
   if (idNumber(id) === 4) return { screen: "discover", onboardingComplete: true, userName: "Ishaan", lastVibeName: "LOUD GIVER" };
 
   // These groups used to fall through to the generic flow-state gallery.
@@ -97,5 +104,10 @@ export function auditReferenceFromUrl(): string {
   // location. Audit query parameters are web-only; native builds must boot
   // normally instead of crashing while reading window.location.search.
   if (typeof window === "undefined" || !window.location) return "";
-  return new URLSearchParams(window.location.search).get("audit") ?? "";
+  const fromSearch = new URLSearchParams(window.location.search).get("audit");
+  if (fromSearch) return fromSearch;
+  // React Native Web can expose a partial Location object in static exports;
+  // read href as a fallback so `?audit=02.01` cannot silently disappear.
+  const match = String(window.location.href ?? "").match(/[?&]audit=([^&#]+)/i);
+  return match ? decodeURIComponent(match[1]) : "";
 }

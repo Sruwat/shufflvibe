@@ -8,7 +8,7 @@ enrichment as required by the venue data policy.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from typing import Any
 
 import json
@@ -464,8 +464,30 @@ class DomainStore:
     def add_assessment(self, user_id: str, payload: dict[str, Any]) -> dict[str, Any]:
         self.ensure_user(user_id)
         record_id = str(uuid4()); now = self._now(); now_text = now.isoformat()
+        india = timezone(timedelta(hours=5, minutes=30))
+        now_ist = now.astimezone(india)
+        reset = now_ist.replace(hour=1, minute=30, second=0, microsecond=0)
+        if now_ist < reset:
+            reset = reset - timedelta(days=1)
+        reset = reset.astimezone(timezone.utc)
         with self.engine.begin() as conn:
+            existing = conn.execute(text("SELECT id FROM assessment_sessions WHERE user_id=:user AND created_at>=:reset ORDER BY created_at DESC LIMIT 1"), {"user": user_id, "reset": reset.isoformat()}).first()
+            if existing:
+                raise ValueError("Daily Swipe already completed for today")
             conn.execute(text("INSERT INTO assessment_sessions(id,user_id,scores_raw,scores_rescaled,vibe_name,status,created_at) VALUES (:id,:user,:raw,:rescaled,:vibe,'completed',:created)"), {"id": record_id, "user": user_id, "raw": self._json(payload.get("scores", {})), "rescaled": self._json(payload.get("scores", {})), "vibe": payload.get("vibe_name", ""), "created": now_text})
+            for index, exposure in enumerate(payload.get("exposures", [])):
+                card_id = str(exposure.get("card_id") or "")
+                if not card_id:
+                    continue
+                conn.execute(text("""INSERT INTO card_exposures
+                    (id,assessment_id,card_id,factor,action,score,ended_by,latency_ms,exposure_index)
+                    VALUES (:id,:assessment,:card,:factor,:action,:score,:ended,:latency,:index)"""), {
+                    "id": str(uuid4()), "assessment": record_id, "card": card_id,
+                    "factor": str(exposure.get("factor") or ""), "action": exposure.get("action"),
+                    "score": exposure.get("score"), "ended": exposure.get("ended_by"),
+                    "latency": max(0, int(exposure.get("latency_ms") or 0)),
+                    "index": int(exposure.get("index", index)),
+                })
         return {"id": record_id, "user_id": user_id, **payload, "completed_at": now_text}
 
     def latest_assessment(self, user_id: str) -> dict[str, Any] | None:
@@ -477,6 +499,12 @@ class DomainStore:
             try: scores = json.loads(scores)
             except ValueError: scores = {}
         return {"id": row["id"], "user_id": user_id, "scores": scores, "vibe_name": row.get("vibe_name") or "", "completed_at": row.get("created_at")}
+
+    def reset_assessments_before(self, reset_at: datetime) -> None:
+        """Apply the daily 01:30 server reset to persisted vibe sessions."""
+        with self.engine.begin() as conn:
+            conn.execute(text("DELETE FROM card_exposures WHERE assessment_id IN (SELECT id FROM assessment_sessions WHERE created_at<:reset)"), {"reset": reset_at.isoformat()})
+            conn.execute(text("DELETE FROM assessment_sessions WHERE created_at<:reset"), {"reset": reset_at.isoformat()})
 
     def add_skeleton(self, user_id: str, payload: dict[str, Any], durations: list[float]) -> dict[str, Any]:
         self.ensure_user(user_id); skeleton_id = str(uuid4()); now = self._now(); now_text = now.isoformat()
@@ -645,6 +673,21 @@ class DomainStore:
                 room["room_art"]["media_url"] = public_base.rstrip("/") + "/" + str(art["storage_key"]).lstrip("/")
         if invites: room["invite_token"] = invites[0].get("invite_token")
         return room
+
+    def user_has_running_room(self, user_id: str) -> bool:
+        """Return whether the user is currently an active member of a live room."""
+        with self.engine.connect() as conn:
+            row = conn.execute(text("""
+                SELECT 1
+                FROM rooms r
+                JOIN room_members rm ON rm.room_id = r.id
+                WHERE rm.user_id=:user
+                  AND rm.status='active'
+                  AND r.status='hosted'
+                  AND r.closed_at IS NULL
+                LIMIT 1
+            """), {"user": user_id}).first()
+        return bool(row)
 
     def update_room(self, room_id: str, **changes: Any) -> dict[str, Any] | None:
         with self.engine.begin() as conn:

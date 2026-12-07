@@ -8,6 +8,7 @@ export type SafetyAction = { blocked: boolean };
 export type SafetyReport = { id: string; status: string };
 export type AuthUser = { id: string; email: string; name: string; created_at?: string };
 export type AuthSession = { access_token: string; refresh_token?: string; token_type: 'bearer'; user: AuthUser };
+export type PhoneOtpResult = { sent: boolean; delivery?: 'sms' | 'test'; retry_after?: number; expires_in?: number };
 const defaultPrivacy: PrivacySettings = { location_sharing: false, approximate_presence: true, discoverability: true, visibility: { profile: 'friends', vibe: 'friends', plans: 'friends' } };
 let demoPrivacy: PrivacySettings = { ...defaultPrivacy, visibility: { ...defaultPrivacy.visibility } };
 const demoPlanConsents: Record<string, boolean> = {};
@@ -55,7 +56,7 @@ export type VenueDetail = { venue: VenueCard | Record<string, unknown>; normaliz
 export type SkeletonPayload = { scores: Record<string, number>; stops: number; energy: number; crowd: number; tags: string[]; stop_durations: number[]; source?: string };
 export type SkeletonRecord = SkeletonPayload & { id: string; created_at: string };
 export type FullFlowReferenceData = { version: string; sources: string[]; data: Record<string, unknown> };
-export type AssessmentCompletion = { scores: Record<string, number>; vibe_name: string; chosen_top?: string; latency_firmness?: Record<string, number>; actions?: Record<string, string> };
+export type AssessmentCompletion = { scores: Record<string, number>; vibe_name: string; chosen_top?: string; latency_firmness?: Record<string, number>; actions?: Record<string, string>; exposures?: Array<{ card_id: string; factor: string; action?: string; latency_ms?: number; ended_by?: string; index?: number; score?: number }> };
 export type SelectedPlanStop = { venue_id?: string; name: string; area?: string; stop_index: number };
 export type Service = {
   mode: ServiceMode;
@@ -63,6 +64,9 @@ export type Service = {
   login: (email: string, password: string) => Promise<AuthSession>;
   loginWithGoogle: (idToken: string) => Promise<AuthSession>;
   getAuthUser: () => Promise<AuthUser>;
+  checkUsername: (username: string) => Promise<{ available: boolean; reason?: string | null }>;
+  requestPhoneOtp: (phone: string) => Promise<PhoneOtpResult>;
+  verifyPhoneOtp: (phone: string, code: string) => Promise<{ verified: boolean; phone: string }>;
   logout: () => Promise<void>;
   getDiscovery: () => Promise<typeof venues>;
   getReferenceData: () => Promise<FullFlowReferenceData>;
@@ -70,6 +74,7 @@ export type Service = {
   getLiveVenue: (venueId: string) => Promise<Record<string, unknown>>;
   getStopOptions: (target: Record<string, number>, options?: { city?: string; area?: string; limit?: number; includeLive?: boolean }) => Promise<VenueCard[]>;
   completeAssessment: (payload: AssessmentCompletion) => Promise<void>;
+  getAssessmentStatus: () => Promise<{ server_now: string; reset_at: string; vibe_available: boolean; running_night: boolean }>;
   saveSkeleton: (payload: SkeletonPayload) => Promise<SkeletonRecord>;
   getLatestSkeleton: () => Promise<SkeletonRecord | null>;
   createSelectedPlan: (input: { title: string; duration_hours: number; scores: Record<string, number>; stops: SelectedPlanStop[]; chemistry?: Record<string, unknown> }) => Promise<GeneratedPlan>;
@@ -168,6 +173,9 @@ export const DemoService: Service = {
   login: async (email, _password) => ({ access_token: 'demo-token', token_type: 'bearer', user: { id: 'demo-user', email, name: 'Aarav Mehta' } }),
   loginWithGoogle: async () => ({ access_token: 'demo-token', token_type: 'bearer', user: { id: 'demo-user', email: 'demo@shuffl.local', name: 'Aarav Mehta' } }),
   getAuthUser: async () => ({ id: 'demo-user', email: 'demo@shuffl.local', name: 'Aarav Mehta' }),
+  checkUsername: async (username) => ({ available: /^[A-Za-z0-9._]{3,20}$/.test(username) && !['admin', 'support', 'shuffl', 'shffl', 'help', 'test'].includes(username.toLowerCase()) }),
+  requestPhoneOtp: async () => ({ sent: true, delivery: 'test', retry_after: 30, expires_in: 600 }),
+  verifyPhoneOtp: async (_phone, code) => { if (!/^\d{6}$/.test(code)) throw new Error('Code is incorrect'); return { verified: true, phone: _phone }; },
   logout: async () => undefined,
   getDiscovery: async () => venues,
   getReferenceData: async () => ({ version: 'full-flow-understanding', sources: [], data: {} }),
@@ -175,6 +183,7 @@ export const DemoService: Service = {
   getLiveVenue: async () => ({}),
   getStopOptions: async (target) => venues.map((venue) => ({ ...venue, match_distance: Object.keys(target).length ? 50 : undefined })),
   completeAssessment: async () => undefined,
+  getAssessmentStatus: async () => ({ server_now: new Date().toISOString(), reset_at: new Date(Date.now() + 86400000).toISOString(), vibe_available: false, running_night: false }),
   saveSkeleton: async (payload) => ({ id: `demo-skeleton-${Date.now()}`, created_at: new Date().toISOString(), ...payload }),
   getLatestSkeleton: async () => null,
   createSelectedPlan: async (input) => ({ id: `demo-plan-${Date.now()}`, style: input.title || 'Your night', stops: input.stops.map((stop) => `${stop.name} · ${stop.area ?? 'Delhi NCR'}`), chemistry: input.chemistry }),
@@ -498,7 +507,7 @@ export function createApiService(baseUrl: string): Service {
       area: String(item.area ?? item.city ?? 'Delhi NCR'),
       tag: String(item.manual_vibe ?? tags[0] ?? 'A place to make the night yours'),
       color: String(item.color ?? '#24E0FF'),
-      scores: { FOOD: readScore('FOOD', 'food'), LIVE: readScore('LIVE', 'live_music'), POL: readScore('POL', 'politics'), SCEN: readScore('SCEN', 'scene'), NOV: readScore('NOV', 'novelty'), HERIT: readScore('HERIT', 'heritage'), GAMES: readScore('GAMES', 'games') },
+      scores: { FOOD: readScore('FOOD', 'food'), LIVE: readScore('LIVE', 'live_music'), POL: readScore('POL', 'politics'), LATE: readScore('LATE', 'late'), SCEN: readScore('SCEN', 'scene'), NOV: readScore('NOV', 'novelty'), HERIT: readScore('HERIT', 'heritage'), GAMES: readScore('GAMES', 'games') },
     };
   };
   return {
@@ -519,6 +528,9 @@ export function createApiService(baseUrl: string): Service {
       return result as unknown as AuthSession;
     },
     getAuthUser: async () => await request('/v1/auth/me') as unknown as AuthUser,
+    checkUsername: async (username) => await request('/v1/onboarding/username-availability', { method: 'POST', body: JSON.stringify({ username }) }) as { available: boolean; reason?: string | null },
+    requestPhoneOtp: async (phone) => await request('/v1/onboarding/phone/request', { method: 'POST', body: JSON.stringify({ phone }) }) as PhoneOtpResult,
+    verifyPhoneOtp: async (phone, code) => await request('/v1/onboarding/phone/verify', { method: 'POST', body: JSON.stringify({ phone, code }) }) as { verified: boolean; phone: string },
     logout: async () => {
       try { await request('/v1/auth/logout', { method: 'POST' }); } finally {
         await clearAuthTokens();
@@ -542,6 +554,7 @@ export function createApiService(baseUrl: string): Service {
     completeAssessment: async (payload) => {
       await request('/v1/assessment/complete', { method: 'POST', body: JSON.stringify(payload) });
     },
+    getAssessmentStatus: async () => await request('/v1/assessment/status') as { server_now: string; reset_at: string; vibe_available: boolean; running_night: boolean },
     saveSkeleton: async (payload) => await request('/v1/skeletons', { method: 'POST', body: JSON.stringify(payload) }) as unknown as SkeletonRecord,
     getLatestSkeleton: async () => {
       const result = await request('/v1/skeletons/latest');

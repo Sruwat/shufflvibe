@@ -81,6 +81,7 @@ export type SkeletonState = {
   updatedAt: string;
 };
 export type NightFilters = { distance: string; budget: string; window: string; types: string[]; food: boolean; liveMusic: boolean; dressedUp: boolean };
+export type HeldTap = { kind: "invite" | "request" | "message"; personName: string; nightName: string; info: string; targetId?: string };
 export type Screen =
   | "welcome"
   | "intro"
@@ -94,6 +95,7 @@ export type Screen =
   | "assessment"
   | "reveal"
   | "discover"
+  | "vibe"
   | "people"
   | "peopleSearch"
   | "playMenu"
@@ -113,6 +115,10 @@ type State = {
   authUser: AuthUser | null;
   onboardingComplete: boolean;
   onboardingStep: number;
+  onboardingPhone: string;
+  onboardingOtp: string;
+  faceScanVerified: boolean;
+  vibeReplay: boolean;
   lastVibeDate: string;
   lastVibeName: string;
   reuseLastVibe: boolean;
@@ -130,6 +136,7 @@ type State = {
   nightLibrary: NightLibraryEntry[];
   skeleton: SkeletonState;
   locked: boolean;
+  runningNight: boolean;
   postVibeProfile: boolean;
   userName: string;
   userPronouns: string;
@@ -144,6 +151,7 @@ type State = {
   selectedPersonId: string;
   selectedPersonName: string;
   nightFilters: NightFilters;
+  heldTap: HeldTap | null;
   tabHistories: Record<RootTab, string[]>;
   routeStack: Screen[];
   overlayStack: string[];
@@ -190,8 +198,14 @@ type SavedState = Pick<
   State,
   | "onboardingComplete"
   | "onboardingStep"
+  | "onboardingPhone"
+  | "onboardingOtp"
+  | "faceScanVerified"
   | "lastVibeDate"
   | "lastVibeName"
+  | "assessmentIndex"
+  | "assessment"
+  | "actions"
   | "scores"
   | "preferences"
   | "userName"
@@ -205,6 +219,7 @@ type SavedState = Pick<
   | "activeMusic"
   | "savedVenueNames"
   | "nightFilters"
+  | "heldTap"
 >;
 const today = () => {
   const date = new Date();
@@ -317,6 +332,10 @@ export const useApp = create<State>((set) => ({
   authUser: null,
   onboardingComplete: false,
   onboardingStep: 1,
+  onboardingPhone: "",
+  onboardingOtp: "",
+  faceScanVerified: false,
+  vibeReplay: false,
   lastVibeDate: "",
   lastVibeName: "",
   reuseLastVibe: false,
@@ -333,6 +352,7 @@ export const useApp = create<State>((set) => ({
   nightLibrary: [],
   skeleton: initialSkeleton(),
   locked: true,
+  runningNight: false,
   postVibeProfile: false,
   userName: "",
   userPronouns: "",
@@ -347,6 +367,7 @@ export const useApp = create<State>((set) => ({
   selectedPersonId: "",
   selectedPersonName: "",
   nightFilters: initialNightFilters(),
+  heldTap: null,
   tabHistories: initialTabHistories(),
   routeStack: [],
   overlayStack: [],
@@ -409,6 +430,10 @@ export const useApp = create<State>((set) => ({
       authUser: null,
       onboardingComplete: false,
       onboardingStep: 1,
+      onboardingPhone: "",
+      onboardingOtp: "",
+      faceScanVerified: false,
+      vibeReplay: false,
       lastVibeDate: "",
       lastVibeName: "",
       reuseLastVibe: false,
@@ -425,6 +450,7 @@ export const useApp = create<State>((set) => ({
       nightLibrary: [],
       skeleton: initialSkeleton(),
       locked: true,
+      runningNight: false,
       postVibeProfile: false,
       userName: "",
       userPronouns: "",
@@ -439,6 +465,7 @@ export const useApp = create<State>((set) => ({
       selectedPersonId: "",
       selectedPersonName: "",
       nightFilters: initialNightFilters(),
+      heldTap: null,
       tabHistories: initialTabHistories(),
       routeStack: [],
       overlayStack: [],
@@ -463,11 +490,32 @@ export async function hydrateDemoState() {
             savedVenueNames: saved.savedVenueNames ?? [],
             nightFilters: saved.nightFilters ?? initialNightFilters(),
             nightLibrary: saved.nightLibrary ?? [],
+            assessment: saved.assessment ?? createAssessment(),
+            assessmentIndex: saved.assessmentIndex ?? 0,
+            actions: saved.actions ?? {},
             skeleton: saved.skeleton ?? initialSkeleton(),
             screen: "discover",
             locked: !completedToday,
             hydrated: true,
           });
+        return;
+      }
+      if ((saved.onboardingStep ?? 1) > 1 || saved.userName || saved.avatarUri) {
+        useApp.getState().set({
+          ...saved,
+          screen: "profile",
+          postVibeProfile: false,
+          onboardingStep: saved.onboardingStep ?? 1,
+          onboardingPhone: saved.onboardingPhone ?? "",
+          onboardingOtp: saved.onboardingOtp ?? "",
+          faceScanVerified: saved.faceScanVerified ?? false,
+          preferences: saved.preferences ?? createPreferences(),
+          assessment: saved.assessment ?? createAssessment(),
+          hydrated: true,
+          authHydrating: false,
+          isAuthenticated: false,
+          authUser: null,
+        });
         return;
       }
     }
@@ -487,8 +535,14 @@ useApp.subscribe((state) => {
   const snapshot: SavedState = {
     onboardingComplete: state.onboardingComplete,
     onboardingStep: state.onboardingStep,
+    onboardingPhone: state.onboardingPhone,
+    onboardingOtp: state.onboardingOtp,
+    faceScanVerified: state.faceScanVerified,
     lastVibeDate: state.lastVibeDate,
     lastVibeName: state.lastVibeName,
+    assessmentIndex: state.assessmentIndex,
+    assessment: state.assessment,
+    actions: state.actions,
     scores: state.scores,
     preferences: state.preferences,
     userName: state.userName,
@@ -502,6 +556,7 @@ useApp.subscribe((state) => {
     activeMusic: state.activeMusic,
     savedVenueNames: state.savedVenueNames,
     nightFilters: state.nightFilters,
+    heldTap: state.heldTap,
   };
   saveTimer = setTimeout(() => {
     saveChain = saveChain

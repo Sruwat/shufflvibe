@@ -41,6 +41,13 @@ export const vibeCardArtwork: Record<string, ImageSourcePropType> = {
   "V-RAMP-B": require("../assets/vibes/V-RAMP-B_v1.png"),
 };
 
+// Canonical aliases used by the rewritten Daily Swipe vocabulary. Keep the
+// legacy asset filenames as physical files so old cached bundles still load.
+vibeCardArtwork["V-FOCUS-A"] = vibeCardArtwork["V-CROWD-A"];
+vibeCardArtwork["V-FOCUS-B"] = vibeCardArtwork["V-CROWD-B"];
+vibeCardArtwork["V-SPONT-A"] = vibeCardArtwork["V-ROAM-A"];
+vibeCardArtwork["V-SPONT-B"] = vibeCardArtwork["V-ROAM-B"];
+
 export const venueArtwork: Record<string, ImageSourcePropType> = {
   "Sidecar, GK-2": require("../assets/preferences/food.png"),
   "Sunder Nursery": require("../assets/preferences/beautiful_places.png"),

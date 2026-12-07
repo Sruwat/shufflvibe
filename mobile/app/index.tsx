@@ -10,6 +10,7 @@ import {
   Easing,
   Image,
   ImageBackground,
+  Modal,
   PanResponder,
   Pressable,
   ScrollView as NativeScrollView,
@@ -18,6 +19,7 @@ import {
   TextInput,
   View,
   Platform,
+  Linking,
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -37,6 +39,7 @@ import {
   beginExposure,
   currentCard,
   createAssessment,
+  createMildReplayAssessment,
   createPreferences,
   deferCard,
   deferPreference,
@@ -51,6 +54,8 @@ import {
   backCard,
   latencyFirmness,
   chemistryV2,
+  documentFactorFor,
+  documentScores,
 } from "../src/fullEngine";
 import { hydrateDemoState, useApp } from "../src/store";
 import { FeatureScreen } from "../src/featureScreens";
@@ -63,6 +68,8 @@ import { ShufflNightScreen } from "../src/ShufflNightScreen";
 import { onboardingReferenceByStep } from "../src/referenceStates";
 import { AppNav } from "../src/AppNav";
 import { finalFlowService } from "../src/finalFlowService";
+import { hasCurrentVibe } from "../src/routeKernel";
+import { canonicalVibeFactor, vibeDescription } from "../src/vibeData";
 
 WebBrowser.maybeCompleteAuthSession();
 if (Platform.OS !== "web") {
@@ -138,7 +145,18 @@ function localDateKey() {
   const date = new Date();
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }
-async function finalizePreferenceOnboarding() {
+function parseHeldTap(raw: string | null | undefined) {
+  if (!raw) return null;
+  const lower = raw.toLowerCase();
+  const kind = lower.includes("request") ? "request" : lower.includes("message") ? "message" : lower.includes("invite") ? "invite" : null;
+  if (!kind) return null;
+  const read = (key: string, fallback: string) => {
+    const match = raw.match(new RegExp(`[?&]${key}=([^&#]+)`, "i"));
+    return match ? decodeURIComponent(match[1].replace(/\+/g, " ")) : fallback;
+  };
+  return { kind, personName: read("person", "Someone"), nightName: read("night", "A night is waiting"), info: read("info", "One swipe and it opens."), targetId: read("id", "") } as const;
+}
+async function finalizePreferenceOnboarding(nextScreen: "discover" | "people" = "discover") {
   const current = useApp.getState();
   if (current.isAuthenticated && current.authUser) {
     try {
@@ -156,10 +174,11 @@ async function finalizePreferenceOnboarding() {
     }
   }
   useApp.getState().set({
-    screen: "discover",
+    screen: nextScreen,
     onboardingComplete: true,
     postVibeProfile: false,
     locked: false,
+    vibeReplay: false,
     lastVibeDate: localDateKey(),
   });
 }
@@ -187,34 +206,44 @@ function commitAssessment(next: ReturnType<typeof createAssessment>) {
     assessmentIndex: next.cursor,
     skeleton,
     reuseLastVibe: false,
-    ...(completed && state.onboardingComplete
+    ...(completed
       ? {
-          screen: "reveal" as const,
           locked: false,
+          runningNight: false,
           lastVibeDate: localDateKey(),
           lastVibeName: resultName,
+          ...(state.onboardingComplete ? { screen: "reveal" as const } : {}),
         }
       : {}),
   });
   if (completed) {
     if (!state.onboardingComplete) {
-      state.set({ screen: "profile", postVibeProfile: false, onboardingStep: 8 });
+      state.set({ screen: "reveal", postVibeProfile: false, onboardingStep: 8 });
       return;
     }
     // Assessment can be explored before sign-in. Do not call protected
     // persistence endpoints until the user has an authenticated session.
     if (!state.isAuthenticated || !state.authUser) return;
     const service = getService();
+    const canonicalScores = documentScores(next.scores);
     void Promise.all([
       service.completeAssessment({
-        scores: Object.fromEntries(Object.entries(next.scores).map(([key, value]) => [key, value ?? 50])),
+        scores: canonicalScores,
         vibe_name: resultName,
         chosen_top: next.chosenTop,
         latency_firmness: latencyFirmness(next) as Record<string, number>,
         actions: next.answers,
+        exposures: next.exposures.map((exposure) => ({
+          card_id: exposure.card.id,
+          factor: exposure.card.documentFactor ?? documentFactorFor(exposure.card.factor),
+          action: next.answers[exposure.card.id],
+          latency_ms: exposure.latency ?? 0,
+          ended_by: exposure.endedBy,
+          index: exposure.index,
+        })),
       }),
       service.saveSkeleton({
-        scores: Object.fromEntries(Object.entries(next.scores).map(([key, value]) => [key, value ?? 50])),
+        scores: canonicalScores,
         stops: skeleton.stops,
         energy: skeleton.energy,
         crowd: skeleton.crowd,
@@ -275,17 +304,22 @@ function resolveVibeArtwork(
 function VibeCardArtwork({
   source,
   label,
+  counter,
+  blurRadius = 0,
 }: {
   source: import("react-native").ImageSourcePropType;
   label: string;
+  counter?: string;
+  blurRadius?: number;
 }) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   return (
-    <View style={artworkStyles.swipeGesture}>
+    <View style={[artworkStyles.swipeGesture, { overflow: "hidden", borderRadius: 14 }]}>
       <Image
         source={source}
         style={artworkStyles.cardArtwork}
+        blurRadius={blurRadius}
         accessibilityLabel={label}
         onLoad={() => setLoaded(true)}
         onError={() => {
@@ -293,6 +327,10 @@ function VibeCardArtwork({
           setLoaded(true);
         }}
       />
+      <View pointerEvents="none" style={{ position: "absolute", left: 18, right: 18, top: 18, bottom: 18, justifyContent: "space-between" }}>
+        <Text style={[styles.monoLight, { color: colors.text }]}>{counter}</Text>
+        <Text style={{ color: colors.text, fontSize: 31, lineHeight: 36, fontFamily: typography.body, fontWeight: "600", maxWidth: "92%" }}>{label}</Text>
+      </View>
       {!loaded && (
         <View pointerEvents="none" style={artworkStyles.cardArtworkLoading}>
           <View style={artworkStyles.loaderRing} />
@@ -359,111 +397,92 @@ function Header({ label, onBack }: { label: string; onBack?: () => void }) {
 function Nav() {
   return <AppNav />;
 }
-function DailyCheckin() {
-  const { set, lastVibeName, locked, auditReferenceId } = useApp();
-  const panX = useRef(new Animated.Value(0)).current;
-  const reuse = () =>
-    set({
-      screen: "reveal",
-      lastVibeDate: localDateKey(),
-      locked: false,
-      reuseLastVibe: true,
-    });
-  const play = () =>
-    set({
-      screen: "assessment",
-      assessmentIndex: 0,
-      scores: {},
-      actions: {},
-      assessment: createAssessment(),
-      locked: true,
-      reuseLastVibe: false,
-    });
-  const responder = useMemo(
-    () =>
-      PanResponder.create({
-        onStartShouldSetPanResponder: (event) =>
-          Boolean(lastVibeName) && (event.nativeEvent.touches?.length ?? 0) <= 1,
-        onMoveShouldSetPanResponder: (event, gesture) =>
-          Boolean(lastVibeName) && (event.nativeEvent.touches?.length ?? 0) <= 1 && Math.abs(gesture.dx) > 8,
-        onPanResponderMove: (_, gesture) => panX.setValue(gesture.dx),
-        onPanResponderRelease: (_, gesture) => {
-          if (gesture.dx > 90) {
-            Animated.timing(panX, {
-              toValue: 520,
-              duration: 180,
-              useNativeDriver: true,
-            }).start(reuse);
-          } else if (gesture.dx < -90) {
-            Animated.timing(panX, {
-              toValue: -520,
-              duration: 180,
-              useNativeDriver: true,
-            }).start(play);
-          } else {
-            Animated.spring(panX, {
-              toValue: 0,
-              useNativeDriver: true,
-            }).start();
-          }
-        },
-      }),
-    [lastVibeName],
-  );
+function VibeScreen() {
+  const { set, scores, assessment, lastVibeName, auditReferenceId } = useApp();
+  const [people, setPeople] = useState<PersonRecord[]>([]);
+  const [showAll, setShowAll] = useState(false);
+  const [selectedFriend, setSelectedFriend] = useState<PersonRecord | null>(null);
+  const artOpacity = useRef(new Animated.Value(0)).current;
+  const titleOffset = useRef(new Animated.Value(12)).current;
+  const vibe = lastVibeName || vibeName(scores, latencyFirmness(assessment), assessment.chosenTop);
+  const image = resolveVibeArtwork(scores);
+  const energy = Math.round(scores.ENRG ?? 50);
+  const band = energy <= 25 ? "DRIFT" : energy <= 50 ? "SWELL" : energy <= 75 ? "PULSE" : "BURST";
+  const bandColor = energy <= 25 ? "#5C6BD6" : energy <= 50 ? "#7A5CFF" : energy <= 75 ? "#FF7A1A" : colors.pink;
+  const canonicalFactor = canonicalVibeFactor((assessment.chosenTop || ((scores.MOVE ?? 0) >= (scores.ROAM ?? 0) ? "MOVE" : "SPONT")) as string);
+  const namedPole = (scores[assessment.chosenTop as keyof typeof scores] ?? scores.ENRG ?? 50) >= 50 ? "HIGH" : "LOW";
+  const descriptionFactors: Record<string, string[]> = {
+    "LAST-MINUTE CLIMBER": ["SPONT", "ENRG"],
+    "LOCKED-IN TABLE-TALKER": ["SPONT", "TALK"],
+    "PEAK FLOOR-FILLER": ["ENRG", "MOVE"],
+    "FRONT-ROW INSIDER": ["MOVE", "ENRG"],
+  };
+  const auditPeople: Record<string, PersonRecord[]> = {
+    "03.01": ["zoya", "dev", "nitya", "kabir", "sana"].map((name, index) => ({ id: `audit-${name}`, name, vibe_name: vibe, vibe_available: true, city: "Delhi" })),
+    "03.02": ["zoya", "dev", "nitya"].map((name) => ({ id: `audit-${name}`, name, vibe_name: vibe, vibe_available: true, city: "Delhi" })),
+    "03.03": ["nitya", "sana", "raghav", "tara"].map((name) => ({ id: `audit-${name}`, name, vibe_name: "PEAK INSIDER", vibe_available: true, city: "Delhi" })),
+    "03.04": ["zoya", "dev", "nitya", "kabir", "sana"].map((name) => ({ id: `audit-${name}`, name, vibe_name: vibe, vibe_available: true, city: "Delhi" })),
+  };
+  useEffect(() => {
+    const auditMode = Boolean(auditReferenceId);
+    artOpacity.setValue(0);
+    titleOffset.setValue(12);
+    Animated.parallel([
+      Animated.timing(artOpacity, { toValue: 1, duration: auditMode ? 0 : 300, useNativeDriver: true }),
+      Animated.sequence([
+        Animated.delay(auditMode ? 0 : 100),
+        Animated.timing(titleOffset, { toValue: 0, duration: auditMode ? 0 : 300, useNativeDriver: true }),
+      ]),
+    ]).start();
+    let alive = true;
+    getService().listPeople().then((next) => { if (alive) setPeople(next.filter((person) => person.vibe_available)); }).catch(() => undefined);
+    return () => { alive = false; };
+  }, [artOpacity, titleOffset, vibe, auditReferenceId]);
+  const visiblePeople = auditPeople[auditReferenceId] ?? people;
+  const sameVibe = visiblePeople.filter((person) => (person.vibe_name || "").toLowerCase() === vibe.toLowerCase());
+  const sameWord = visiblePeople.filter((person) => (person.vibe_name || "").split(/\s+/)[0].toLowerCase() === vibe.split(/\s+/)[0].toLowerCase() && !sameVibe.includes(person));
+  const widerRow = auditReferenceId === "03.03" ? auditPeople["03.03"] : sameWord;
   return (
-    <SafeAreaView testID={auditReferenceId ? `reference-screen-${auditReferenceId}` : undefined} style={styles.safe}>
-      <Header
-        label="Your daily vibe"
-        onBack={() => set({ screen: "shuffl" })}
-      />
-      <View style={[styles.content, { flex: 1, justifyContent: "center" }]}>
-        <View style={styles.pill}>
-          <View style={styles.liveDot} />
-          <Text style={styles.pillText}>A NEW NIGHT, YOUR CALL</Text>
-        </View>
-        <Text style={styles.h1}>
-          {lastVibeName
-            ? "Do you feel the same right now?"
-            : "What feels right today?"}
-        </Text>
-        <Text style={styles.body}>
-          Your answer stays private. Swipe right to reuse your last vibe, or
-          left to play a fresh set of cards.
-        </Text>
-        {lastVibeName && (
-          <>
-            <Animated.View
-              {...responder.panHandlers}
-              accessibilityRole="adjustable"
-              accessibilityLabel="Swipe right to reuse your last vibe or left to play again"
-              style={[styles.surface, { transform: [{ translateX: panX }] }]}
-            >
-              <Text style={styles.kicker}>YOUR MOST RECENT VIBE</Text>
-              <Text style={styles.h2}>{lastVibeName}</Text>
-              <Text style={styles.body}>Swipe right if yes. Swipe left if no.</Text>
-              <View style={styles.swipeLegend}>
-                <Text style={[styles.small, { color: colors.pink }]}>← PLAY AGAIN</Text>
-                <Text style={[styles.small, { color: colors.green }]}>REUSE →</Text>
-              </View>
-            </Animated.View>
-            <View style={styles.swipeLegend}>
-              <Button kind="secondary" onPress={play}>Play again</Button>
-              <Button onPress={reuse}>Reuse vibe</Button>
-            </View>
-          </>
-        )}
-        {!lastVibeName && (
-          <Button onPress={play}>Play tonight’s swipe game</Button>
-        )}
-        {lastVibeName && locked && (
-          <Text style={[styles.small, { marginTop: 14 }]}>
-            Choose one to unlock tonight’s feed.
-          </Text>
-        )}
+    <SafeAreaView style={styles.safe}>
+      <View style={{ height: 64, flexDirection: "row", alignItems: "center", paddingHorizontal: 16 }}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Back to Home" onPress={() => set({ screen: "discover" })} style={styles.iconButton}>
+          <Ionicons name="chevron-back" size={24} color={colors.text} />
+        </Pressable>
+        <Text style={[styles.monoLight, { flex: 1, textAlign: "center" }]}>YOUR VIBE · {new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" }).toUpperCase()}</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel="Replay today's vibe" onPress={() => set({ screen: "assessment", assessment: createAssessment(), assessmentIndex: 0, scores: {}, actions: {}, locked: false })} style={styles.iconButton}>
+          <Ionicons name="refresh" size={23} color={colors.text} />
+        </Pressable>
       </View>
+      <ScrollView contentContainerStyle={{ paddingBottom: 120 }}>
+        <Animated.View style={{ height: 310, overflow: "hidden", opacity: artOpacity }}>
+          <Image source={image} style={{ width: "100%", height: "100%", opacity: 0.8 }} resizeMode="cover" />
+          <View style={{ ...StyleSheet.absoluteFill, backgroundColor: "rgba(5,5,7,.28)" }} />
+          <View style={{ position: "absolute", left: 22, right: 22, bottom: 24 }}>
+            <View style={{ alignSelf: "flex-start", borderWidth: 1, borderColor: bandColor, borderRadius: 99, paddingHorizontal: 12, paddingVertical: 7, marginBottom: 14 }}><Text style={[styles.monoLight, { color: bandColor }]}>● {band} · ENRG {energy}</Text></View>
+            <Animated.Text style={[styles.h1, { color: bandColor, fontSize: 48, marginBottom: 8, transform: [{ translateY: titleOffset }] }]}>{vibe.toUpperCase()}</Animated.Text>
+          </View>
+        </Animated.View>
+        <View style={{ padding: 20 }}>
+          <Text style={[styles.monoLight, { marginBottom: 10 }]}>NAMED BY {canonicalFactor} · {namedPole} · YOUR FIRMEST TODAY</Text>
+          <Text style={{ color: colors.text, fontSize: 17, lineHeight: 25 }}>{vibeDescription(descriptionFactors[vibe] ?? [canonicalFactor], scores as Record<string, number>)}</Text>
+          <View style={{ height: 1, backgroundColor: colors.line, marginVertical: 18 }} />
+          <View style={{ flexDirection: "row", alignItems: "baseline", marginBottom: 14 }}><Text style={styles.cardTitle}>FRIENDS THAT SHARE MY VIBE TODAY</Text><Text style={[styles.monoLight, { marginLeft: "auto" }]}>{sameVibe.length ? `${sameVibe.length} TOTAL` : "NONE"}</Text></View>
+          {sameVibe.length ? <NativeScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 16 }}>{sameVibe.slice(0, showAll ? sameVibe.length : 5).map((person, index) => <Pressable key={person.id} accessibilityRole="button" onPress={() => setSelectedFriend(person)} style={{ width: 76, alignItems: "center" }}><View style={{ width: 64, height: 64, borderRadius: 32, borderWidth: 3, borderColor: bandColor, backgroundColor: ["#D99F20", "#2DB787", "#18B9D7", "#5A43CC", "#C8195D"][index % 5], alignItems: "center", justifyContent: "center" }}><Text style={[styles.h2, { color: colors.text, marginBottom: 0, fontSize: 20 }]}>{person.name.slice(0, 1).toUpperCase()}</Text></View><Text numberOfLines={1} style={{ color: colors.text, fontSize: 12, marginTop: 7 }}>{person.name}</Text><Text style={[styles.monoLight, { fontSize: 7, marginTop: 4 }]}>SAME TODAY</Text></Pressable>)}</NativeScrollView> : <View style={{ borderWidth: 1, borderStyle: "dashed", borderColor: colors.borderStrong, padding: 18, borderRadius: 14 }}><Text style={styles.small}>Nobody you know drew this one today. With friends who have played, an exact name match is rare.</Text></View>}
+          {sameVibe.length > 5 ? <Pressable onPress={() => setShowAll((value) => !value)} style={{ marginTop: 16 }}><Text style={[styles.monoLight, { color: colors.pink }]}>{showAll ? "SHOW LESS" : `SEE ALL ${sameVibe.length}`} ›</Text></Pressable> : null}
+          {!sameVibe.length && widerRow.length ? <><Text style={[styles.monoLight, { color: colors.pink, marginTop: 26, marginBottom: 12 }]}>FALLING THROUGH TO THE WIDER ROW</Text><View style={{ flexDirection: "row", alignItems: "baseline", marginBottom: 14 }}><Text style={styles.cardTitle}>ALSO PEAK TODAY</Text><Text style={[styles.monoLight, { marginLeft: "auto" }]}>{widerRow.length} FRIENDS</Text></View><NativeScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 16 }}>{widerRow.slice(0, showAll ? widerRow.length : 5).map((person, index) => <Pressable key={person.id} onPress={() => setSelectedFriend(person)} style={{ width: 76, alignItems: "center" }}><View style={{ width: 64, height: 64, borderRadius: 32, borderWidth: 3, borderColor: bandColor, backgroundColor: ["#18B9D7", "#5A43CC", "#C8195D", "#D99F20"][index % 4], alignItems: "center", justifyContent: "center" }}><Text style={[styles.h2, { color: colors.text, marginBottom: 0, fontSize: 20 }]}>{person.name.slice(0, 1).toUpperCase()}</Text></View><Text style={{ color: colors.text, fontSize: 12, marginTop: 7 }}>{person.name}</Text><Text style={[styles.monoLight, { fontSize: 7, marginTop: 4 }]}>PEAK TODAY</Text></Pressable>)}</NativeScrollView></> : null}
+        </View>
+      </ScrollView>
+      <Modal visible={Boolean(selectedFriend)} transparent animationType="fade" onRequestClose={() => setSelectedFriend(null)}><Pressable onPress={() => setSelectedFriend(null)} style={{ flex: 1, backgroundColor: "rgba(0,0,0,.72)", justifyContent: "flex-end" }}><View style={{ backgroundColor: colors.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, minHeight: 260 }}><Pressable accessibilityLabel="Close profile" onPress={() => setSelectedFriend(null)} style={{ alignSelf: "flex-end" }}><Ionicons name="close" size={26} color={colors.text} /></Pressable><Text style={styles.h2}>{selectedFriend?.name}</Text><Text style={[styles.monoLight, { color: bandColor, marginTop: 8 }]}>{selectedFriend?.vibe_name?.toUpperCase() ?? "TODAY'S VIBE"}</Text><Text style={[styles.body, { marginTop: 18 }]}>{selectedFriend?.bio || "Their profile and shared vibe are visible here."}</Text></View></Pressable></Modal>
+      <Nav />
     </SafeAreaView>
   );
 }
+// The previous reuse-vibe chooser is retained only as migration history. It
+// is no longer reachable: every daily entry now opens the twelve-card gate.
+function DailyCheckin() {
+  return <AssessmentStrict />;
+}
+
 function Welcome() {
   const { set } = useApp();
   return (
@@ -673,19 +692,38 @@ function Login() {
   );
 }
 function ProfileWizard() {
-  const { set, userName, userPronouns, userBio, avatarUri, preferences, onboardingStep } = useApp();
+  const { set, userName, userPronouns, userBio, avatarUri, preferences, onboardingStep, onboardingPhone, onboardingOtp, faceScanVerified } = useApp();
   // The canonical flow opens directly on the first setup question after
   // Welcome; the legacy four-item overview is no longer an extra user step.
   const [step, setStepState] = useState<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12>((onboardingStep || 1) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12);
   const setStep = (nextStep: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12) => { setStepState(nextStep); set({ onboardingStep: nextStep }); };
-  const [phone, setPhone] = useState("");
-  const [otp, setOtp] = useState("");
+  const [phone, setPhone] = useState(onboardingPhone);
+  const [otp, setOtp] = useState(onboardingOtp);
   const otpInputRefs = useRef<Array<React.ComponentRef<typeof TextInput> | null>>([]);
   const [faceScanSkipped, setFaceScanSkipped] = useState(false);
-  const [faceScanComplete, setFaceScanComplete] = useState(false);
+  const [faceScanComplete, setFaceScanComplete] = useState(faceScanVerified);
   const [faceScanBusy, setFaceScanBusy] = useState(false);
+  const [otpCooldown, setOtpCooldown] = useState(0);
+  const [matchingCount, setMatchingCount] = useState<number | null>(null);
   const [error, setError] = useState("");
+  const [nameCheck, setNameCheck] = useState("");
   const currentReference = onboardingReferenceByStep[step];
+  useEffect(() => {
+    if (step !== 1) return;
+    const value = userName.trim();
+    if (!value) { setNameCheck(""); return; }
+    const valid = /^[A-Za-z0-9._]{3,20}$/.test(value);
+    const reserved = new Set(["admin", "support", "shuffl", "shffl", "help", "test"]);
+    if (!valid || reserved.has(value.toLowerCase())) { setNameCheck("That name is unavailable. Try another one."); return; }
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      void getService().checkUsername(value).then((result) => {
+        if (!cancelled && !result.available) setNameCheck(result.reason === "reserved" ? "That name is reserved." : "That name is already taken.");
+        else if (!cancelled) setNameCheck("");
+      }).catch(() => { if (!cancelled) setNameCheck("Could not check that name. Try again."); });
+    }, 350);
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [step, userName]);
   const updateWizardPreference = (factor: string, score: number) => {
     set({
       preferences: {
@@ -700,9 +738,26 @@ function ProfileWizard() {
       },
     });
   };
-  const next = () => {
-    if (step === 1 && !userName.trim()) {
-      setError("Please enter your name.");
+  useEffect(() => {
+    if (!otpCooldown) return;
+    const timer = setInterval(() => setOtpCooldown((value) => Math.max(0, value - 1)), 1000);
+    return () => clearInterval(timer);
+  }, [otpCooldown]);
+  useEffect(() => {
+    if (step !== 12) return;
+    let cancelled = false;
+    void getService().listPeople().then((people) => {
+      if (!cancelled) setMatchingCount(people.filter((person) => person.vibe_available).length);
+    }).catch(() => { if (!cancelled) setMatchingCount(null); });
+    return () => { cancelled = true; };
+  }, [step]);
+  const next = async () => {
+    if (step === 1 && (!userName.trim() || nameCheck)) {
+      setError("Please enter a valid name (3–20 letters, numbers, dot or underscore).");
+      return;
+    }
+    if (step === 2 && !avatarUri) {
+      setError("Add a profile picture before continuing.");
       return;
     }
     if (step === 4 && phone.replace(/\D/g, "").length < 10) {
@@ -716,6 +771,25 @@ function ProfileWizard() {
     if (step === 9 && !userPronouns) {
       setError("Choose your pronouns before continuing.");
       return;
+    }
+    if (step === 4) {
+      if (otpCooldown > 0) return;
+      try {
+        await getService().requestPhoneOtp(phone);
+        set({ onboardingPhone: phone });
+        setOtpCooldown(30);
+      } catch (cause) {
+        setError(cause instanceof Error ? cause.message : "Could not send the verification code.");
+        return;
+      }
+    }
+    if (step === 5) {
+      try {
+        await getService().verifyPhoneOtp(phone, otp);
+      } catch (cause) {
+        setError(cause instanceof Error ? cause.message : "The verification code is incorrect.");
+        return;
+      }
     }
     setError("");
     if (step < 12) setStep((step + 1) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12);
@@ -747,7 +821,7 @@ function ProfileWizard() {
         setError("Face scan cancelled. Try again or choose Skip for now.");
         return;
       }
-      set({ avatarUri: result.assets[0].uri });
+      set({ avatarUri: result.assets[0].uri, faceScanVerified: true });
       setFaceScanSkipped(false);
       setFaceScanComplete(true);
       next();
@@ -771,7 +845,7 @@ function ProfileWizard() {
       accessibilityLabel={`Reference screen ${currentReference.id}: ${currentReference.title}`}
     >
       {step > 0 && <View pointerEvents="none" style={styles.canonicalSetupArt}><Image source={welcomeHeroArtwork} style={styles.canonicalWelcomeImage} resizeMode="cover" /><View style={styles.canonicalWelcomeShade} /></View>}
-      <View style={styles.canonicalSetupTop}><Pressable accessibilityLabel="Back" onPress={() => step === 1 ? set({ screen: "welcome" }) : setStep((step - 1) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12)}><Text style={styles.canonicalSetupBack}>‹</Text></Pressable><Text style={styles.canonicalSetupCount}>{step <= 7 ? step : step} OF {step <= 7 ? 7 : 12}</Text><Text style={styles.canonicalSetupSpacer}>•</Text></View>
+      <View style={styles.canonicalSetupTop}><View style={{ width: 24 }} /><Text style={styles.canonicalSetupCount}>{step <= 7 ? step : step} OF {step <= 7 ? 7 : 12}</Text><Text style={styles.canonicalSetupSpacer}>•</Text></View>
       <View style={styles.stepTrack}>
         <View style={[styles.stepFill, { width: `${(step / 7) * 100}%` }]} />
       </View>
@@ -793,6 +867,7 @@ function ProfileWizard() {
               autoFocus
               style={[artworkStyles.wizardNameInput, styles.canonicalNameInput, { color: colors.text }]}
             />
+            {nameCheck ? <Text style={[styles.small, { color: colors.danger, marginTop: 8 }]}>{nameCheck}</Text> : null}
           </View>
         )}
         {step === 2 && (
@@ -824,7 +899,7 @@ function ProfileWizard() {
             <Text style={styles.kicker}>4 OF 7</Text>
             <Text style={artworkStyles.wizardHeadline}>YOUR NUMBER</Text>
             <Text style={styles.body}>We use it to keep one person to one account.</Text>
-            <TextInput accessibilityLabel="Mobile number" keyboardType="phone-pad" autoComplete="tel" returnKeyType="done" blurOnSubmit onSubmitEditing={next} value={phone} onChangeText={(value) => { setPhone(value); if (error) setError(""); }} placeholder="+91 98765 43210" placeholderTextColor={colors.muted} selectionColor={colors.pink} style={[styles.canonicalNameInput, { color: colors.text }]} />
+            <TextInput accessibilityLabel="Mobile number" keyboardType="phone-pad" autoComplete="tel" returnKeyType="done" blurOnSubmit onSubmitEditing={next} value={phone} onChangeText={(value) => { setPhone(value); set({ onboardingPhone: value }); if (error) setError(""); }} placeholder="+91 98765 43210" placeholderTextColor={colors.muted} selectionColor={colors.pink} style={[styles.canonicalNameInput, { color: colors.text }]} />
             <Text style={styles.small}>Enter 10 digits, then tap NEXT.</Text>
           </View>
         )}
@@ -847,6 +922,7 @@ function ProfileWizard() {
                     const digit = value.replace(/\D/g, "").slice(-1);
                     const nextOtp = `${otp.slice(0, index)}${digit}${otp.slice(index + 1)}`.slice(0, 6);
                     setOtp(nextOtp);
+                    set({ onboardingOtp: nextOtp });
                     if (error) setError("");
                     if (digit && index < 5) otpInputRefs.current[index + 1]?.focus();
                   }}
@@ -910,19 +986,20 @@ function ProfileWizard() {
             <View style={styles.preferenceSliderCard}>
               {preferences.queue.map((card) => {
                 const value = preferences.readings[card.factor]?.score ?? 50;
-                const visual: Record<string, { icon: keyof typeof Ionicons.glyphMap; label: string; color: string }> = {
-                  FOOD: { icon: "fast-food-outline", label: "FOOD", color: "#FF2E7A" },
-                  LIVE: { icon: "musical-notes-outline", label: "LIVE", color: "#FF7A1A" },
-                  POL: { icon: "sparkles-outline", label: "POLISH", color: "#FFC247" },
-                  SCEN: { icon: "glasses-outline", label: "SCENE", color: "#42D1A4" },
-                  NOV: { icon: "compass-outline", label: "NOVELTY", color: "#28CDE8" },
-                  GAMES: { icon: "dice-outline", label: "GAMES", color: "#BD4DFF" },
-                  HERIT: { icon: "business-outline", label: "HERITAGE", color: "#6474D8" },
+                const visual: Record<string, { emoji: string; label: string; color: string }> = {
+                  FOOD: { emoji: "🍜", label: "FOOD", color: "#FF2E7A" },
+                  LIVE: { emoji: "🎵", label: "LIVE", color: "#FF7A1A" },
+                  POL: { emoji: "✨", label: "POLISH", color: "#FFC247" },
+                  LATE: { emoji: "🌙", label: "LATE", color: "#8C5CFF" },
+                  SCEN: { emoji: "👀", label: "SCENE", color: "#42D1A4" },
+                  NOV: { emoji: "🧭", label: "NOVELTY", color: "#28CDE8" },
+                  GAMES: { emoji: "🎲", label: "GAMES", color: "#BD4DFF" },
+                  HERIT: { emoji: "🏛️", label: "HERITAGE", color: "#6474D8" },
                 };
-                const item = visual[card.factor] ?? { icon: "ellipse-outline" as keyof typeof Ionicons.glyphMap, label: card.factor, color: colors.pink };
+                const item = visual[card.factor] ?? { emoji: "•", label: card.factor, color: colors.pink };
                 return (
                   <View key={card.id} style={styles.preferenceSliderRow}>
-                    <View style={styles.preferencesExactIcon}><Ionicons name={item.icon} size={38} color={item.color} /></View>
+                    <View style={styles.preferencesExactIcon}><PreferenceEmoji emoji={item.emoji} color={item.color} /></View>
                     <View style={{ flex: 1 }}>
                     <View style={styles.preferenceSliderTop}>
                       <Text style={styles.preferencesExactLabel}>{item.label}</Text>
@@ -946,17 +1023,14 @@ function ProfileWizard() {
           <View style={styles.canonicalSetupQuestion}>
             <Text style={styles.kicker}>YOU’RE READY</Text>
             <Text style={artworkStyles.wizardHeadline}>YOU’RE READY</Text>
-            <Text style={styles.body}>Your vibe is {(useApp.getState().lastVibeName || "being worked out").toUpperCase()} today. Tap GO to open People.</Text>
+            <Text style={styles.body}>Your vibe is {(useApp.getState().lastVibeName || "being worked out").toUpperCase()} today. {matchingCount === null ? "People who fit it are waiting." : `${matchingCount} people are already on it.`} Tap GO to open People.</Text>
             {faceScanComplete ? <Text style={[styles.small, { color: colors.mint }]}>Face scan complete. Your photo is saved privately.</Text> : faceScanSkipped ? <Text style={styles.small}>Face scan skipped for now.</Text> : null}
           </View>
         )}
         {step === 7 ? <Button onPress={() => set({ screen: "assessment", assessmentIndex: 0, scores: {}, actions: {}, assessment: createAssessment(), locked: true, onboardingStep: 8 })}>START THE SWIPE</Button> : step === 2 ? <>
-          <Button onPress={next}>CONTINUE</Button>
-        </> : step === 3 ? null : <Button onPress={() => { if (step === 11) set({ preferences: { ...preferences, cursor: preferences.queue.length, stage: "done" } }); next(); }}>{step === 12 ? "GO" : step === 4 || step === 5 ? "NEXT" : "CONTINUE"}</Button>}
-        {step > 1 && step !== 3 && <Button kind="secondary" onPress={() => setStep((step - 1) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12)}>
-          Back
-        </Button>}
-        {step === 3 && <Button kind="ghost" onPress={() => setStep(2)}>Back</Button>}
+          <Button onPress={next} disabled={!avatarUri}>CONTINUE</Button>
+        </> : step === 3 || step === 12 ? null : <Button disabled={(step === 4 && (phone.replace(/\D/g, "").length < 10 || otpCooldown > 0)) || (step === 5 && otp.replace(/\D/g, "").length !== 6) || (step === 9 && !userPronouns)} onPress={() => { if (step === 11) set({ preferences: { ...preferences, cursor: preferences.queue.length, stage: "done" } }); void next(); }}>{step === 4 ? (otpCooldown > 0 ? `RESEND IN ${otpCooldown}` : "SEND CODE") : step === 5 ? "VERIFY CODE" : "CONTINUE"}</Button>}
+        {step === 12 && <Button onPress={() => void finalizePreferenceOnboarding("people")}>GO</Button>}
         {error ? (
           <Text
             accessibilityRole="alert"
@@ -1500,6 +1574,19 @@ function PreferenceSlider({ value, onChange, lowLabel, highLabel, accentColor = 
   );
 }
 
+function PreferenceEmoji({ emoji, color }: { emoji: string; color: string }) {
+  const bob = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const animation = Animated.loop(Animated.sequence([
+      Animated.timing(bob, { toValue: -3, duration: 700, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
+      Animated.timing(bob, { toValue: 0, duration: 700, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
+    ]));
+    animation.start();
+    return () => animation.stop();
+  }, [bob]);
+  return <Animated.Text style={[styles.preferencesExactIconText, { color, transform: [{ translateY: bob }] }]}>{emoji}</Animated.Text>;
+}
+
 function PreferenceOffer() {
   const { set } = useApp();
   const skip = () => { void finalizePreferenceOnboarding(); };
@@ -1556,25 +1643,27 @@ function Preferences() {
               FOOD: ["Not bothered", "Must have"],
               LIVE: ["Quiet", "Live music"],
               POL: ["Casual", "Dressed up"],
+              LATE: ["Home early", "Stay out late"],
               SCEN: ["Familiar", "The look"],
               NOV: ["Somewhere familiar", "Somewhere new"],
               HERIT: ["Somewhere new", "Somewhere old"],
               GAMES: ["No games", "Games"],
             };
             const [lowLabel, highLabel] = ends[card.factor] ?? ["Not important", "Must have"];
-            const visual: Record<string, { icon: keyof typeof Ionicons.glyphMap; label: string; color: string }> = {
-              FOOD: { icon: "fast-food-outline", label: "FOOD", color: "#FF2E7A" },
-              LIVE: { icon: "musical-notes-outline", label: "LIVE", color: "#FF7A1A" },
-              POL: { icon: "sparkles-outline", label: "POLISH", color: "#FFC247" },
-              SCEN: { icon: "glasses-outline", label: "SCENE", color: "#42D1A4" },
-              NOV: { icon: "compass-outline", label: "NOVELTY", color: "#28CDE8" },
-              GAMES: { icon: "dice-outline", label: "GAMES", color: "#BD4DFF" },
-              HERIT: { icon: "business-outline", label: "HERITAGE", color: "#6474D8" },
+            const visual: Record<string, { emoji: string; label: string; color: string }> = {
+              FOOD: { emoji: "🍜", label: "FOOD", color: "#FF2E7A" },
+              LIVE: { emoji: "🎵", label: "LIVE", color: "#FF7A1A" },
+              POL: { emoji: "✨", label: "POLISH", color: "#FFC247" },
+              LATE: { emoji: "🌙", label: "LATE", color: "#8C5CFF" },
+              SCEN: { emoji: "👀", label: "SCENE", color: "#42D1A4" },
+              NOV: { emoji: "🧭", label: "NOVELTY", color: "#28CDE8" },
+              GAMES: { emoji: "🎲", label: "GAMES", color: "#BD4DFF" },
+              HERIT: { emoji: "🏛️", label: "HERITAGE", color: "#6474D8" },
             };
-            const item = visual[card.factor] ?? { icon: "ellipse-outline" as keyof typeof Ionicons.glyphMap, label: card.factor, color: colors.pink };
+            const item = visual[card.factor] ?? { emoji: "•", label: card.factor, color: colors.pink };
             return (
               <View key={card.id} style={styles.preferencesExactRow}>
-                <View style={styles.preferencesExactIcon}><Ionicons name={item.icon} size={48} color={item.color} /></View>
+                <View style={styles.preferencesExactIcon}><PreferenceEmoji emoji={item.emoji} color={item.color} /></View>
                 <View style={styles.preferencesExactControl}>
                   <View style={styles.preferencesExactLabelRow}>
                     <Text style={styles.preferencesExactLabel}>{item.label}</Text>
@@ -1752,6 +1841,7 @@ function Reveal() {
     lastVibeName,
     reuseLastVibe,
     scores,
+    vibeReplay,
   } = useApp();
   const name =
     reuseLastVibe && lastVibeName
@@ -1759,6 +1849,10 @@ function Reveal() {
       : vibeName(scores, latencyFirmness(assessment), assessment.chosenTop);
   const opacity = useRef(new Animated.Value(0)).current;
   const translateY = useRef(new Animated.Value(18)).current;
+  const scale = useRef(new Animated.Value(0.9)).current;
+  const pulse = useRef(new Animated.Value(0.72)).current;
+  const accent = name.toLowerCase().includes("climber") ? "#FF7A1A" : name.toLowerCase().includes("table") ? "#7A5CFF" : name.toLowerCase().includes("floor") ? "#FF2E7A" : "#24E0FF";
+  const artwork = revealArtwork[name] ?? resolveVibeArtwork(scores);
   useEffect(() => {
     Animated.parallel([
       Animated.timing(opacity, {
@@ -1772,7 +1866,20 @@ function Reveal() {
         easing: Easing.out(Easing.cubic),
         useNativeDriver: true,
       }),
+      Animated.timing(scale, { toValue: 1, duration: 500, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
     ]).start();
+    const ring = Animated.loop(Animated.sequence([
+      Animated.parallel([
+        Animated.timing(pulse, { toValue: 1, duration: 1000, useNativeDriver: true }),
+        Animated.timing(scale, { toValue: 1.08, duration: 1000, useNativeDriver: true }),
+      ]),
+      Animated.parallel([
+        Animated.timing(pulse, { toValue: 0.72, duration: 1000, useNativeDriver: true }),
+        Animated.timing(scale, { toValue: 1, duration: 1000, useNativeDriver: true }),
+      ]),
+    ]));
+    ring.start();
+    return () => ring.stop();
   }, [name]);
   const finish = () =>
     set({
@@ -1782,28 +1889,34 @@ function Reveal() {
       lastVibeDate: localDateKey(),
       lastVibeName: name,
       reuseLastVibe: false,
+      vibeReplay: false,
     });
+  const reconsider = () => {
+    const replay = createMildReplayAssessment(assessment);
+    if (!replay.queue.length) return;
+    set({ screen: "assessment", assessment: replay, assessmentIndex: 0, locked: true, vibeReplay: true });
+  };
   return (
-    <SafeAreaView style={styles.safe}>
-      <View style={styles.revealMinimal}>
+    <SafeAreaView style={[styles.safe, { backgroundColor: accent }]}>
+      <ImageBackground source={artwork} resizeMode="cover" imageStyle={{ opacity: 0.52 }} style={styles.revealMinimal}>
+        <View style={{ ...StyleSheet.absoluteFillObject, backgroundColor: "rgba(6,6,9,0.72)" }} />
         <Animated.View style={[styles.revealMinimalCopy, { opacity, transform: [{ translateY }] }]}>
-          <Text style={styles.kicker}>TONIGHT YOU ARE</Text>
-          <Text style={styles.revealTitle}>{name}</Text>
-          <Text style={styles.revealSentence}>
-            A room that meets your energy without making you explain it
-          </Text>
-          <Text style={styles.revealChangeHint}>You can change it any time today</Text>
+          <Text style={[styles.kicker, { color: accent }]}>LOOKS LIKE YOU’RE</Text>
+          <Animated.Text style={[styles.revealTitle, { color: accent, transform: [{ scale }] }]}>{name.toUpperCase()}</Animated.Text>
+          <Text style={styles.revealSentence}>TODAY</Text>
+          <Animated.View style={[styles.revealRings, { borderColor: accent, opacity: pulse, transform: [{ scale }] }]}><View style={[styles.revealRingInner, { borderColor: accent }]}><View style={[styles.revealRingCore, { backgroundColor: accent }]} /></View></Animated.View>
+          {!vibeReplay ? <Pressable accessibilityRole="button" onPress={reconsider}><Text style={[styles.revealChangeHint, { color: colors.text, textDecorationLine: "underline" }]}>I DON’T AGREE</Text></Pressable> : null}
         </Animated.View>
-        <Button
+        <Button kind="secondary"
           onPress={() =>
             onboardingComplete
               ? finish()
-              : set({ screen: "preferenceOffer" })
+              : set({ screen: "profile", postVibeProfile: false, onboardingStep: 9 })
           }
-        >
-          Next
+          >
+            WHAT’S NEXT
         </Button>
-      </View>
+      </ImageBackground>
     </SafeAreaView>
   );
 }
@@ -2108,7 +2221,13 @@ function OutNowCard({ source, name, title, color }: { source: any; name: string;
 function InviteCard({ source, title, meta }: { source: any; title: string; meta: string }) { return <View style={homeReferenceStyles.inviteCard}><Image source={source} style={homeReferenceStyles.inviteImage} /><Text style={homeReferenceStyles.inviteTitle}>{title}</Text><Text style={homeReferenceStyles.inviteMeta}>{meta}</Text><Text style={homeReferenceStyles.inviteLive}>● LIVE · 1H 15 IN</Text><Button kind="secondary" onPress={() => undefined}>ACCEPT</Button></View>; }
 
 function HomeDashboard() {
-  const { set, userName, userPronouns, avatarUri, plan, nightLibrary, lastVibeName, auditReferenceId } = useApp();
+  const { set, userName, userPronouns, avatarUri, plan, nightLibrary, lastVibeName, auditReferenceId, heldTap, runningNight } = useApp();
+  const [clock, setClock] = useState(() => new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setClock(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  const resetWarning = clock.getHours() === 1 && clock.getMinutes() === 29;
   const isAuditHome = auditReferenceId.startsWith("04.") || auditReferenceId === "05.03" || auditReferenceId === "06.04" || auditReferenceId === "08.01";
   const [friends, setFriends] = useState<Array<{ id: string; name: string; status: string }>>([]);
   const [friendNights, setFriendNights] = useState<RoomRecord[]>([]);
@@ -2133,19 +2252,29 @@ function HomeDashboard() {
   const gateState: HomeGateState = plan.locked ? "running" : gateOverride || (pendingInvites.length ? "waiting" : "normal");
   const initials = (userName || 'You').trim().split(/\s+/).map(part => part[0]).join('').slice(0, 2).toUpperCase();
   if (isAuditHome) return <HomeReferenceScreen auditId={auditReferenceId} />;
+  const afterResetLock = useApp.getState().runningNight && (clock.getHours() > 1 || (clock.getHours() === 1 && clock.getMinutes() >= 30));
+  if (afterResetLock) return <SafeAreaView style={styles.safe}>
+    <View style={artworkStyles.dashboardHeader}><Text style={styles.headerLabel}>SH:FFL</Text><View style={styles.dashboardActions}><Pressable accessibilityRole="button" accessibilityLabel="Open settings" onPress={() => set({ screen: "feature", featureMode: "settings" })} style={styles.iconButton}><Ionicons name="settings-outline" size={21} color={colors.text} /></Pressable></View></View>
+    <ScrollView contentContainerStyle={styles.homeContent}>
+      <View style={[styles.surface, { borderColor: colors.green, backgroundColor: "#0C211E" }]}><Text style={[styles.kicker, { color: colors.green }]}>● LIVE · YOUR NIGHT</Text><Text style={styles.h2}>{plan.title || "YOUR NIGHT"}</Text><Text style={styles.body}>Your night is still running.</Text><Button onPress={() => set({ screen: "shuffl" })}>GO TO NIGHT</Button></View>
+      <View style={[styles.surface, { borderStyle: "dashed", borderColor: colors.borderStrong }]}><Text style={styles.cardTitle}>EVERYTHING ELSE LOCKS AT 01:30</Text><Text style={styles.body}>Finding, building and messaging come back after tomorrow’s swipe. A night that is running does not stop.</Text></View>
+    </ScrollView><Nav />
+  </SafeAreaView>;
   return <SafeAreaView testID="reference-screen-04.01" style={styles.safe}>
       <View style={artworkStyles.dashboardHeader}>
       <Pressable accessibilityRole="button" accessibilityLabel="Open profile" onPress={() => set({ screen: 'profileHome' })} style={artworkStyles.dashboardAvatar}>{avatarUri ? <Image source={{ uri: avatarUri }} style={artworkStyles.dashboardAvatarImage} /> : <Text style={artworkStyles.dashboardAvatarText}>{initials}</Text>}</Pressable>
-      <Pressable testID={!lastVibeName ? "reference-screen-04.05" : undefined} accessibilityRole="button" accessibilityLabel="Open today's vibe" onPress={() => set({ screen: "dailyCheckin" })} style={styles.dashboardVibe}><Text style={styles.monoLight}>YOUR VIBE TODAY</Text><Text style={styles.dashboardVibeName}>{(lastVibeName || "SET YOUR VIBE").toUpperCase()}</Text></Pressable>
+      <Pressable testID={!lastVibeName ? "reference-screen-04.05" : undefined} accessibilityRole="button" accessibilityLabel="Open today's vibe" onPress={() => set({ screen: lastVibeName ? "vibe" : "dailyCheckin" })} style={styles.dashboardVibe}><Text style={styles.monoLight}>YOUR VIBE TODAY</Text><Text style={styles.dashboardVibeName}>{(lastVibeName || "SET YOUR VIBE").toUpperCase()}</Text></Pressable>
       <View style={styles.dashboardActions}><Pressable testID="reference-screen-08.01" accessibilityRole="button" accessibilityLabel="Open notifications" onPress={() => set({ screen: 'feature', featureMode: 'notifications' })} style={styles.iconButton}><Ionicons name="notifications-outline" size={21} color={colors.text} /></Pressable><Pressable accessibilityRole="button" accessibilityLabel="Open settings" onPress={() => set({ screen: 'feature', featureMode: 'settings' })} style={styles.iconButton}><Ionicons name="settings-outline" size={21} color={colors.text} /></Pressable></View>
     </View>
     <ScrollView contentContainerStyle={styles.homeContent}>
+      {resetWarning ? <View style={{ borderWidth: 1, borderColor: colors.gold, borderRadius: 22, padding: 18, marginBottom: 18, backgroundColor: "#241D10" }}><Text style={[styles.body, { color: colors.gold, fontWeight: "800" }]}>◷  01:29. Your vibe resets in a minute.{runningNight ? " The night you are in stays open." : ""}</Text></View> : null}
       <Pressable testID="reference-screen-04.02" accessibilityRole="search" onPress={() => set({ screen: 'peopleSearch' })} style={styles.input}><Ionicons name="search" size={20} color={colors.muted} /><Text style={[styles.small, { flex: 1 }]}>Search for people</Text><Ionicons name="arrow-forward" size={18} color={colors.pink} /></Pressable>
       <HomeGate
         state={gateState}
         onHold={() => setGateOverride(gateState === "waiting" ? "deck" : "held")}
         onOpen={() => set({ screen: pendingInvites.length ? 'feature' : 'shuffl', featureMode: pendingInvites.length ? 'gathering' : undefined })}
       />
+      {heldTap?.kind === "invite" ? <View style={[styles.surface, { borderColor: colors.pink, marginBottom: 18 }]}><Text style={styles.kicker}>IN YOUR GATE · WAITED FOR YOU</Text><Text style={styles.cardTitle}>{heldTap.nightName}</Text><Text style={styles.small}>{heldTap.info}</Text><Text style={[styles.small, { marginTop: 6 }]}>{heldTap.personName} invited you.</Text><View style={{ flexDirection: "row", gap: 10, marginTop: 14 }}><Button onPress={() => set({ heldTap: null, screen: "feature", featureMode: "gathering" })}>ACCEPT</Button><Button kind="secondary" onPress={() => set({ heldTap: null })}>IGNORE</Button></View></View> : null}
       <View style={artworkStyles.dashboardSectionHeader}><Text style={styles.sectionTitle}>NOW PLAYING:</Text><Text style={styles.monoLight}>{plan.exists || nightLibrary.length ? `${Math.max(1, nightLibrary.length + (plan.exists ? 1 : 0))} NIGHT${nightLibrary.length + (plan.exists ? 1 : 0) === 1 ? '' : 'S'}` : 'NONE'}</Text></View>
       {plan.exists || nightLibrary.length ? <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12 }} accessibilityLabel="Now playing nights">
       {[...(plan.exists ? [plan] : []), ...nightLibrary].slice(0, 5).map((night, index) => <Pressable key={`${night.id || 'local'}-${index}`} testID={!pendingInvites.length ? "reference-screen-04.04" : undefined} accessibilityRole="button" accessibilityLabel={`Open ${night.title}`} onPress={() => set({ screen: 'shuffl', plan: night })} style={[artworkStyles.nowPlayingCard, { width: 250 }]}><Text style={styles.kicker}>{night.locked ? 'RUNNING NIGHT' : 'YOUR NIGHT'}</Text><Text style={styles.cardTitle} numberOfLines={2}>{night.title}</Text><Text style={styles.small}>{night.stops.length} stops · {night.locked ? 'locked and moving' : 'still taking shape'}</Text><Text style={[styles.small, { color: colors.pink, marginTop: 12 }]}>Open night →</Text></Pressable>)}
@@ -2890,7 +3019,7 @@ function Control() {
   );
 }
 function AssessmentStrict() {
-  const { set, assessment } = useApp();
+  const { set, assessment, heldTap } = useApp();
   const card = currentCard(assessment);
   const cardX = useRef(new Animated.Value(0)).current;
   const cardY = useRef(new Animated.Value(0)).current;
@@ -2909,8 +3038,21 @@ function AssessmentStrict() {
     PanResponder.create({
       onMoveShouldSetPanResponder: (event, gesture) =>
         (event.nativeEvent.touches?.length ?? 0) <= 1 && Math.max(Math.abs(gesture.dx), Math.abs(gesture.dy)) > 14,
+      onPanResponderMove: (_event, gesture) => {
+        if (!transitionBusy.current) {
+          cardX.setValue(gesture.dx);
+          cardY.setValue(gesture.dy);
+        }
+      },
       onPanResponderRelease: (_event, gesture) => {
-        if (Math.max(Math.abs(gesture.dx), Math.abs(gesture.dy)) < 42) return;
+        const passedThreshold = Math.abs(gesture.dx) > 450 * 0.28 || Math.abs(gesture.dy) > 1194 * 0.22 || Math.max(Math.abs(gesture.vx), Math.abs(gesture.vy)) > 0.8;
+        if (!passedThreshold) {
+          Animated.parallel([
+            Animated.spring(cardX, { toValue: 0, useNativeDriver: true }),
+            Animated.spring(cardY, { toValue: 0, useNativeDriver: true }),
+          ]).start();
+          return;
+        }
         if (transitionBusy.current) return;
         transitionBusy.current = true;
         const action: Action =
@@ -2923,12 +3065,12 @@ function AssessmentStrict() {
               : "DOWN";
         const label =
           action === "UP"
-            ? "UP FOR IT"
+            ? "SOUNDS RIGHT"
             : action === "DOWN"
-              ? "NOT FOR ME"
+              ? "NOT ME"
               : action === "LOVE"
-                ? "LOVE IT"
-                : "HARD PASS";
+                ? "THAT'S ME"
+                : "NO WAY";
         setSwipeLabel(label);
         const targetX =
           Math.abs(gesture.dx) > Math.abs(gesture.dy)
@@ -2991,20 +3133,6 @@ function AssessmentStrict() {
     const current = useApp.getState().assessment;
     const started = beginExposure(current);
     if (started !== current) useApp.getState().set({ assessment: started });
-    if (
-      started.exposures.filter((exposure) => exposure.card.id === card.id)
-        .length >= 3
-    )
-      return;
-    const timer = setTimeout(() => {
-      const latest = useApp.getState().assessment;
-      if (
-        currentCard(latest)?.id === card.id &&
-        !isRequiredAnswerExposure(latest)
-      )
-        useApp.getState().set({ assessment: deferCard(latest, "timeout") });
-    }, 12000);
-    return () => clearTimeout(timer);
   }, [card, assessment.paused]);
   useEffect(() => {
     if (!assessment.awayPrompt) return;
@@ -3100,7 +3228,6 @@ function AssessmentStrict() {
     );
   if (!card) return <Reveal />;
   const copy = factorCopy[card.factor];
-  const required = isRequiredAnswerExposure(assessment);
   const answer = (action: Action) => {
     if (transitionBusy.current) return;
     const current = useApp.getState().assessment;
@@ -3109,125 +3236,46 @@ function AssessmentStrict() {
     commitAssessment(nextAssessment);
     transitionBusy.current = false;
   };
-  const next = () => {
-    if (transitionBusy.current) return;
-    const current = useApp.getState().assessment;
-    const nextAssessment = deferCard(current, "next");
-    // `deferCard` can intentionally return the same state when a card must be
-    // answered first or the deck is already complete. Do not lock the UI for
-    // a transition that did not happen.
-    if (nextAssessment === current) {
-      transitionBusy.current = false;
-      return;
-    }
-    transitionBusy.current = true;
-    set({
-      assessment: nextAssessment,
-      assessmentIndex: nextAssessment.cursor,
-    });
-    transitionBusy.current = false;
-  };
-  const back = () => {
-    if (transitionBusy.current) return;
-    const current = useApp.getState().assessment;
-    const previousAssessment = backCard(current);
-    // At the first card (or after completion) there is nowhere to go back to.
-    // Keep the screen usable instead of leaving a stale busy lock behind.
-    if (previousAssessment === current) {
-      transitionBusy.current = false;
-      return;
-    }
-    transitionBusy.current = true;
-    set({
-      assessment: previousAssessment,
-      assessmentIndex: previousAssessment.cursor,
-    });
-    transitionBusy.current = false;
-  };
   return (
     <SafeAreaView style={styles.safe}>
-      <Header
-        label="Daily vibe"
-        onBack={() => set({ screen: "instructions" })}
-      />
-      <View style={styles.progress}>
-        <View style={styles.progressTrack}>
-          <View
-            style={[
-              styles.progressFill,
-              { width: `${progressFloor.current}%` as `${number}%` },
-            ]}
-          />
-        </View>
+      <View style={{ alignItems: "center", paddingTop: 40, paddingBottom: 12 }}>
+        <Text style={styles.canonicalLogo}>SH<Text style={styles.canonicalLogoColon}>:</Text>FFL</Text>
+        <Text style={[styles.monoLight, { marginTop: 10 }]}>A NEW DAY · YOUR VIBE RESET AT 01:30</Text>
       </View>
+      {heldTap ? <View style={{ marginHorizontal: 22, marginBottom: 18, padding: 18, borderWidth: 1, borderColor: colors.pink, borderRadius: 22, backgroundColor: "#32122A" }}><Text style={styles.body}><Text style={{ color: colors.pink, fontWeight: "800" }}>{heldTap.personName} invited you to a night.</Text> One swipe and it opens.</Text></View> : null}
       <ScrollView contentContainerStyle={styles.assessment}>
-        <Animated.View
-          {...swipeResponder.panHandlers}
-          style={[
-            artworkStyles.swipeGesture,
-            {
-              transform: [{ translateX: cardX }, { translateY: cardY }],
-              opacity: cardX.interpolate({
-                inputRange: [-500, 0, 500],
-                outputRange: [0.45, 1, 0.45],
-              }),
-            },
-          ]}
-        >
-          <VibeCardArtwork
-            source={vibeCardArtwork[card.id]}
-            label={copy.title}
-          />
-          {swipeLabel ? (
-            <View pointerEvents="none" style={artworkStyles.swipeFeedback}>
-              <Text style={artworkStyles.swipeFeedbackText}>{swipeLabel}</Text>
-            </View>
-          ) : null}
-        </Animated.View>
-        <Text style={styles.kicker}>TONIGHT · YOUR FIRST REACTION</Text>
-        <Text style={styles.h2}>{copy.title}</Text>
-        <Text style={styles.body}>{copy.subtitle}</Text>
-        <View style={styles.swipes}>
-          {(
-            [
-              ["LOVE", "arrow-up", colors.pink],
-              ["UP", "arrow-forward", colors.green],
-              ["DOWN", "arrow-back", colors.muted],
-              ["HARD_PASS", "arrow-down", colors.danger],
-            ] as const
-          ).map(([label, icon, color]) => (
-            <Pressable
-              key={label}
-              disabled={transitionBusy.current}
-              onPress={() => answer(label)}
-              style={[
-                styles.swipe,
-                transitionBusy.current && { opacity: 0.55 },
-              ]}
-            >
-              <View style={[styles.swipeIcon, { borderColor: color }]}>
-                <Ionicons name={icon as any} size={20} color={color} />
-              </View>
-              <Text style={[styles.swipeLabel, { color }]}>
-                {label === "UP"
-                  ? "UP FOR IT"
-                  : label === "DOWN"
-                    ? "NOT FOR ME"
-                    : label.replace("_", " ")}
-              </Text>
-            </Pressable>
-          ))}
+        <View style={styles.swipeDeck}>
+          {[1, 2].map((offset) => {
+            const stackCard = assessment.queue[assessment.cursor + offset];
+            return stackCard ? <View key={stackCard.id} pointerEvents="none" style={[styles.swipeStackCard, offset === 1 ? styles.swipeStackNear : styles.swipeStackFar, { transform: [{ rotate: offset === 1 ? "2deg" : "-3deg" }] }]}><Image source={vibeCardArtwork[stackCard.id]} style={styles.swipeStackImage} /></View> : null;
+          })}
+          <Animated.View
+            {...swipeResponder.panHandlers}
+            style={[
+              artworkStyles.swipeGesture,
+              styles.swipeTopCard,
+              {
+                transform: [
+                  { translateX: cardX },
+                  { translateY: cardY },
+                  { rotate: cardX.interpolate({ inputRange: [-450, 0, 450], outputRange: ["-8deg", "0deg", "8deg"] }) },
+                  { scale: cardX.interpolate({ inputRange: [-500, 0, 500], outputRange: [0.85, 1, 0.85] }) },
+                ],
+                opacity: cardX.interpolate({ inputRange: [-500, 0, 500], outputRange: [0.45, 1, 0.45] }),
+              },
+            ]}
+          >
+            <VibeCardArtwork source={vibeCardArtwork[card.id]} label={copy.title} counter={`${assessment.cursor + 1} OF 12`} blurRadius={swipeLabel ? 6 : 0} />
+            {swipeLabel ? <View pointerEvents="none" style={artworkStyles.swipeFeedback}><Text style={artworkStyles.swipeFeedbackText}>{swipeLabel}</Text></View> : null}
+          </Animated.View>
         </View>
-        <View style={artworkStyles.assessmentActions}>
-          {!required && (
-            <Button kind="secondary" onPress={next}>
-              Next
-            </Button>
-          )}
-          <Button kind="ghost" onPress={back}>
-            Back
-          </Button>
+        <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: -8, marginBottom: 10 }}>
+          <Text style={[styles.monoLight, { color: colors.muted }]}>← NOT ME</Text>
+          <Text style={[styles.monoLight, { color: colors.gold }]}>↑ THAT'S ME</Text>
+          <Text style={[styles.monoLight, { color: colors.green }]}>SOUNDS RIGHT →</Text>
         </View>
+        <Text style={[styles.monoLight, { textAlign: "center", marginTop: 14, color: colors.muted }]}>↓ NO WAY</Text>
+        <Text style={[styles.body, { textAlign: "center", color: colors.muted, marginTop: 72 }]}>{assessment.cursor ? "Twelve cards. About twenty seconds." : "Your vibe is how the app finds people for you, and it only lasts a day. Twelve cards, about twenty seconds."}</Text>
       </ScrollView>
     </SafeAreaView>
   );
@@ -3246,10 +3294,14 @@ const [fontsLoaded, fontError] = useFonts({
 });
   const [opening, setOpening] = useState(process.env.EXPO_PUBLIC_AUDIT_MODE !== "1");
   const screen = useApp((s) => s.screen);
+  const lastVibeName = useApp((s) => s.lastVibeName);
+  const lastVibeDate = useApp((s) => s.lastVibeDate);
   const featureMode = useApp((s) => s.featureMode);
   const hydrated = useApp((s) => s.hydrated);
   const authHydrating = useApp((s) => s.authHydrating);
+  const isAuthenticated = useApp((s) => s.isAuthenticated);
   const auditReferenceId = auditReferenceFromUrl();
+  const auditFixture = auditReferenceId ? fixtureForReference(auditReferenceId) : undefined;
   useEffect(() => {
     const timer = setTimeout(() => setOpening(false), 1650);
     void hydrateDemoState();
@@ -3277,14 +3329,60 @@ const [fontsLoaded, fontError] = useFonts({
     return () => clearTimeout(timer);
   }, []);
   useEffect(() => {
+    let mounted = true;
+    const openHeldTap = (raw: string | null | undefined) => {
+      const heldTap = parseHeldTap(raw);
+      if (!heldTap || !mounted) return;
+      const current = useApp.getState();
+      current.set({ heldTap });
+      if (current.onboardingComplete && current.lastVibeDate !== localDateKey()) {
+        current.set({ screen: "assessment", locked: true, assessmentIndex: 0, assessment: createAssessment(), scores: {}, actions: {} });
+      }
+    };
+    void Linking.getInitialURL().then(openHeldTap).catch(() => undefined);
+    const subscription = Linking.addEventListener("url", ({ url }) => openHeldTap(url));
+    void getService().getAssessmentStatus().then((status) => {
+      const current = useApp.getState();
+      current.set({ runningNight: status.running_night });
+      if (!mounted || !current.onboardingComplete || status.vibe_available || status.running_night) return;
+      if (current.lastVibeDate !== localDateKey()) {
+        current.set({ locked: true, heldTap: null, screen: "assessment", assessmentIndex: 0, assessment: createAssessment(), scores: {}, actions: {} });
+      }
+    }).catch(() => undefined);
+    return () => { mounted = false; subscription.remove(); };
+  }, []);
+  useEffect(() => {
+    if (!hydrated || !isAuthenticated) return;
+    let mounted = true;
+    const syncDailyWindow = async () => {
+      try {
+        const status = await getService().getAssessmentStatus();
+        if (!mounted) return;
+        const current = useApp.getState();
+        current.set({ runningNight: status.running_night });
+        // The server owns the reset decision. A client clock is only used for
+        // the visual 01:29 warning; it must never keep yesterday's vibe open.
+        if (!status.vibe_available && !status.running_night && current.screen !== "assessment" && current.screen !== "welcome" && current.screen !== "login") {
+          current.set({ locked: true, screen: "assessment", assessmentIndex: 0, assessment: createAssessment(), scores: {}, actions: {} });
+        }
+      } catch {
+        // Keep the current surface usable during a transient network outage.
+      }
+    };
+    void syncDailyWindow();
+    const timer = setInterval(() => void syncDailyWindow(), 30_000);
+    return () => { mounted = false; clearInterval(timer); };
+  }, [hydrated, isAuthenticated]);
+  useEffect(() => {
     // A known audit query is itself the explicit opt-in. Do not rely on a
     // build-time env flag here: static web exports can inline that flag as
     // undefined, which leaves persisted state on the wrong reference screen.
     if (!auditReferenceId || !hydrated) return;
-    const fixture = fixtureForReference(auditReferenceId);
+    const fixture = auditFixture;
     if (!fixture) return;
     useApp.getState().set({
       ...fixture,
+      ...(fixture.screen === "assessment" ? { assessment: createAssessment(), assessmentIndex: 0, scores: {}, actions: {}, locked: false } : {}),
       auditReferenceId,
       hydrated: true,
       authHydrating: false,
@@ -3306,18 +3404,20 @@ const [fontsLoaded, fontError] = useFonts({
       </SafeAreaView>
     );
   if (/^(14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31)\./.test(auditReferenceId)) return <FeatureScreen mode="flowStates" />;
-  if (screen === "welcome") return <Welcome />;
-  if (screen === "intro") return <Intro />;
-  if (screen === "login") return <Login />;
-  if (screen === "profile") return <Profile />;
-  if (screen === "preferenceOffer") return <PreferenceOffer />;
-  if (screen === "preferenceIntro") return <PreferenceOffer />;
-  if (screen === "preferences") return <Preferences />;
-  if (screen === "instructions") return <Instructions />;
-  if (screen === "dailyCheckin") return <DailyCheckin />;
-  if (screen === "assessment") return <AssessmentStrict />;
+  const routedScreen = auditFixture?.screen ?? screen;
+  if (routedScreen === "welcome") return <Welcome />;
+  if (routedScreen === "intro") return <Intro />;
+  if (routedScreen === "login") return <Login />;
+  if (routedScreen === "profile") return <Profile />;
+  if (routedScreen === "preferenceOffer") return <PreferenceOffer />;
+  if (routedScreen === "preferenceIntro") return <PreferenceOffer />;
+  if (routedScreen === "preferences") return <Preferences />;
+  if (routedScreen === "instructions") return <Instructions />;
+  if (routedScreen === "dailyCheckin") return <DailyCheckin />;
+  if (routedScreen === "assessment") return <AssessmentStrict />;
   if (screen === "reveal") return <Reveal />;
   if (screen === "discover") return <HomeDashboard />;
+  if (screen === "vibe") return <VibeScreen />;
   if (screen === "people") return <PeopleScreen />;
   if (screen === "peopleSearch") return <PeopleSearch />;
   // The retired play menu is kept as a persisted-state migration target only;
@@ -3332,7 +3432,7 @@ const [fontsLoaded, fontError] = useFonts({
       </View>
     );
   if (screen === "plans") return <Plans />;
-  if (screen === "rooms") return <Rooms />;
+  if (screen === "rooms") return hasCurrentVibe(lastVibeName, lastVibeDate) ? <Rooms /> : <AssessmentStrict />;
   if (screen === "profileHome") return <ProfileHome />;
   if (screen === "feature") return <FeatureScreen mode={featureMode} />;
   return <Control />;
@@ -3419,6 +3519,9 @@ const styles = StyleSheet.create({
   revealMinimalCopy: { flex: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 8 },
   revealTitle: { color: colors.text, fontFamily: "BebasNeue", fontSize: 62, lineHeight: 56, letterSpacing: 1.5, textTransform: "uppercase", textAlign: "center", marginVertical: 20 },
   revealSentence: { color: colors.text, fontSize: 15, lineHeight: 21, textAlign: "center", maxWidth: 320 },
+  revealRings: { width: 190, height: 190, borderRadius: 95, borderWidth: 2, alignItems: "center", justifyContent: "center", marginVertical: 28 },
+  revealRingInner: { width: 132, height: 132, borderRadius: 66, borderWidth: 2, alignItems: "center", justifyContent: "center" },
+  revealRingCore: { width: 46, height: 46, borderRadius: 23, opacity: 0.7 },
   revealChangeHint: { color: colors.muted, fontSize: 11, textAlign: "center", marginTop: 120 },
   welcomeScreen: { flex: 1, padding: 20 },
   welcomeTop: {
@@ -4922,6 +5025,12 @@ const artworkStyles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   swipeGesture: { borderRadius: radius.lg, overflow: "hidden" },
+  swipeDeck: { width: "100%", minHeight: 350, alignItems: "center", justifyContent: "flex-start", position: "relative" },
+  swipeTopCard: { width: "62%", zIndex: 3 },
+  swipeStackCard: { position: "absolute", top: 8, width: "62%", height: 330, borderRadius: 14, overflow: "hidden", borderWidth: 1, borderColor: "rgba(255,255,255,0.16)" },
+  swipeStackNear: { zIndex: 2, opacity: 0.55 },
+  swipeStackFar: { zIndex: 1, opacity: 0.35 },
+  swipeStackImage: { width: "100%", height: "100%" },
   swipeFeedback: {
     position: "absolute",
     left: 18,

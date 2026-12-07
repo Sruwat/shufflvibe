@@ -18,6 +18,15 @@ export type RouteDescriptor = {
   backTarget?: string;
 };
 
+/** The vibe is a daily credential for discovery, not a global boolean lock. */
+export function localDateKey(value = new Date()): string {
+  return `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, "0")}-${String(value.getDate()).padStart(2, "0")}`;
+}
+
+export function hasCurrentVibe(lastVibeName: string, lastVibeDate: string, now = new Date()): boolean {
+  return Boolean(lastVibeName.trim()) && lastVibeDate === localDateKey(now);
+}
+
 export const ROOT_TAB_SCREENS: Record<RootTab, string> = {
   HOME: "discover",
   SHFFL: "shuffl",
@@ -31,6 +40,7 @@ export const ROUTES: Record<string, RouteDescriptor> = {
   assessment: { id: "assessment", screenId: "02.01", section: "start", presentation: "PUSH", footerVisible: false, backTarget: "profile" },
   reveal: { id: "reveal", screenId: "01.08", section: "start", presentation: "PUSH", footerVisible: false, backTarget: "assessment" },
   discover: { id: "discover", screenId: "04.01", section: "home", tab: "HOME", presentation: "TAB", footerVisible: true },
+  vibe: { id: "vibe", screenId: "03.01", section: "home", tab: "HOME", presentation: "PUSH", footerVisible: true, backTarget: "discover" },
   shuffl: { id: "shuffl", screenId: "09.01", section: "shuffl", tab: "SHFFL", presentation: "TAB", footerVisible: true },
   rooms: { id: "rooms", screenId: "14.01", section: "nights", tab: "NIGHTS", presentation: "TAB", footerVisible: true },
   people: { id: "people", screenId: "20.01", section: "people", tab: "PEOPLE", presentation: "TAB", footerVisible: true },
