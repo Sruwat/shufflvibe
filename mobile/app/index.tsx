@@ -315,10 +315,10 @@ function VibeCardArtwork({
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   return (
-    <View style={[artworkStyles.swipeGesture, { overflow: "hidden", borderRadius: 14, width: "100%", height: 330, position: "relative" }]}>
+    <View style={[artworkStyles.swipeGesture, { overflow: "hidden", borderRadius: 14, width: "100%", height: 330, position: "relative", zIndex: 1, elevation: 1 }]}>
       <Image
         source={source}
-        style={{ ...StyleSheet.absoluteFillObject, borderRadius: radius.lg, backgroundColor: colors.surface }}
+        style={{ ...StyleSheet.absoluteFillObject, borderRadius: radius.lg, backgroundColor: colors.surface, zIndex: 0, elevation: 0 }}
         resizeMode="cover"
         blurRadius={blurRadius}
         accessibilityLabel={label}
@@ -328,12 +328,12 @@ function VibeCardArtwork({
           setLoaded(true);
         }}
       />
-      <View pointerEvents="none" style={{ position: "absolute", left: 18, right: 18, top: 18, bottom: 18, justifyContent: "space-between" }}>
+      <View pointerEvents="none" style={{ position: "absolute", left: 18, right: 18, top: 18, bottom: 18, justifyContent: "space-between", zIndex: 2, elevation: 2 }}>
         <Text style={[styles.monoLight, { color: colors.text }]}>{counter}</Text>
         <Text style={{ color: colors.text, fontSize: 31, lineHeight: 36, fontFamily: typography.body, fontWeight: "600", maxWidth: "92%" }}>{label}</Text>
       </View>
       {!loaded && (
-        <View pointerEvents="none" style={artworkStyles.cardArtworkLoading}>
+        <View pointerEvents="none" style={[artworkStyles.cardArtworkLoading, { zIndex: 3, elevation: 3 }]}>
           <View style={artworkStyles.loaderRing} />
           <Text style={artworkStyles.cardArtworkLoadingText}>
             Loading tonight’s scene…
@@ -341,7 +341,7 @@ function VibeCardArtwork({
         </View>
       )}
       {failed && (
-        <View pointerEvents="none" style={artworkStyles.cardArtworkFallback}>
+        <View pointerEvents="none" style={[artworkStyles.cardArtworkFallback, { zIndex: 4, elevation: 4 }]}>
           <Text style={styles.kicker}>TONIGHT’S SCENE</Text>
           <Text style={styles.cardTitle}>{label}</Text>
         </View>
