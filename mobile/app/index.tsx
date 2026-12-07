@@ -2126,14 +2126,14 @@ function venuePreview(venue: { type: string; area: string; tag: string; scores?:
 
 type HomeGateState = "normal" | "waiting" | "deck" | "held" | "running";
 
-function HomeGate({ state, onHold, onOpen }: { state: HomeGateState; onHold: () => void; onOpen: () => void }) {
+function HomeGate({ state, vibeReady, onHold, onOpen }: { state: HomeGateState; vibeReady: boolean; onHold: () => void; onOpen: () => void }) {
   const copy = {
     normal: {
       id: "02.01",
-      eyebrow: "THE GATE",
-      title: "Nothing is waiting",
-      body: "Your nights, invites and people will appear here when something moves.",
-      action: "BUILD A NIGHT",
+      eyebrow: vibeReady ? "THE GATE" : "YOUR DAILY VIBE",
+      title: vibeReady ? "Nothing is waiting" : "Set your vibe first",
+      body: vibeReady ? "Your nights, invites and people will appear here when something moves." : "Complete today’s 12-card swipe before you build a night or find your people.",
+      action: vibeReady ? "BUILD A NIGHT" : "START DAILY SWIPE",
     },
     waiting: {
       id: "02.02",
@@ -2222,7 +2222,7 @@ function OutNowCard({ source, name, title, color }: { source: any; name: string;
 function InviteCard({ source, title, meta }: { source: any; title: string; meta: string }) { return <View style={homeReferenceStyles.inviteCard}><Image source={source} style={homeReferenceStyles.inviteImage} /><Text style={homeReferenceStyles.inviteTitle}>{title}</Text><Text style={homeReferenceStyles.inviteMeta}>{meta}</Text><Text style={homeReferenceStyles.inviteLive}>● LIVE · 1H 15 IN</Text><Button kind="secondary" onPress={() => undefined}>ACCEPT</Button></View>; }
 
 function HomeDashboard() {
-  const { set, userName, userPronouns, avatarUri, plan, nightLibrary, lastVibeName, auditReferenceId, heldTap, runningNight } = useApp();
+  const { set, userName, userPronouns, avatarUri, plan, nightLibrary, lastVibeName, lastVibeDate, auditReferenceId, heldTap, runningNight } = useApp();
   const [clock, setClock] = useState(() => new Date());
   useEffect(() => {
     const timer = setInterval(() => setClock(new Date()), 1000);
@@ -2251,6 +2251,8 @@ function HomeDashboard() {
     : null;
   const [gateOverride, setGateOverride] = useState<HomeGateState | null>(initialGate);
   const gateState: HomeGateState = plan.locked ? "running" : gateOverride || (pendingInvites.length ? "waiting" : "normal");
+  const vibeReady = hasCurrentVibe(lastVibeName, lastVibeDate) || Boolean(initialGate);
+  const startDailySwipe = () => set({ screen: "assessment", assessment: createAssessment(), assessmentIndex: 0, scores: {}, actions: {}, locked: false });
   const initials = (userName || 'You').trim().split(/\s+/).map(part => part[0]).join('').slice(0, 2).toUpperCase();
   if (isAuditHome) return <HomeReferenceScreen auditId={auditReferenceId} />;
   const afterResetLock = useApp.getState().runningNight && (clock.getHours() > 1 || (clock.getHours() === 1 && clock.getMinutes() >= 30));
@@ -2264,7 +2266,7 @@ function HomeDashboard() {
   return <SafeAreaView testID="reference-screen-04.01" style={styles.safe}>
       <View style={artworkStyles.dashboardHeader}>
       <Pressable accessibilityRole="button" accessibilityLabel="Open profile" onPress={() => set({ screen: 'profileHome' })} style={artworkStyles.dashboardAvatar}>{avatarUri ? <Image source={{ uri: avatarUri }} style={artworkStyles.dashboardAvatarImage} /> : <Text style={artworkStyles.dashboardAvatarText}>{initials}</Text>}</Pressable>
-      <Pressable testID={!lastVibeName ? "reference-screen-04.05" : undefined} accessibilityRole="button" accessibilityLabel="Open today's vibe" onPress={() => set({ screen: lastVibeName ? "vibe" : "dailyCheckin" })} style={styles.dashboardVibe}><Text style={styles.monoLight}>YOUR VIBE TODAY</Text><Text style={styles.dashboardVibeName}>{(lastVibeName || "SET YOUR VIBE").toUpperCase()}</Text></Pressable>
+      <Pressable testID={!lastVibeName ? "reference-screen-04.05" : undefined} accessibilityRole="button" accessibilityLabel="Open today's vibe" onPress={() => lastVibeName && vibeReady ? set({ screen: "vibe" }) : startDailySwipe()} style={styles.dashboardVibe}><Text style={styles.monoLight}>YOUR VIBE TODAY</Text><Text style={styles.dashboardVibeName}>{(lastVibeName || "SET YOUR VIBE").toUpperCase()}</Text></Pressable>
       <View style={styles.dashboardActions}><Pressable testID="reference-screen-08.01" accessibilityRole="button" accessibilityLabel="Open notifications" onPress={() => set({ screen: 'feature', featureMode: 'notifications' })} style={styles.iconButton}><Ionicons name="notifications-outline" size={21} color={colors.text} /></Pressable><Pressable accessibilityRole="button" accessibilityLabel="Open settings" onPress={() => set({ screen: 'feature', featureMode: 'settings' })} style={styles.iconButton}><Ionicons name="settings-outline" size={21} color={colors.text} /></Pressable></View>
     </View>
     <ScrollView contentContainerStyle={styles.homeContent}>
@@ -2273,7 +2275,8 @@ function HomeDashboard() {
       <HomeGate
         state={gateState}
         onHold={() => setGateOverride(gateState === "waiting" ? "deck" : "held")}
-        onOpen={() => set({ screen: pendingInvites.length ? 'feature' : 'shuffl', featureMode: pendingInvites.length ? 'gathering' : undefined })}
+        vibeReady={vibeReady}
+        onOpen={() => !vibeReady && gateState === "normal" ? startDailySwipe() : set({ screen: pendingInvites.length ? 'feature' : 'shuffl', featureMode: pendingInvites.length ? 'gathering' : undefined })}
       />
       {heldTap?.kind === "invite" ? <View style={[styles.surface, { borderColor: colors.pink, marginBottom: 18 }]}><Text style={styles.kicker}>IN YOUR GATE · WAITED FOR YOU</Text><Text style={styles.cardTitle}>{heldTap.nightName}</Text><Text style={styles.small}>{heldTap.info}</Text><Text style={[styles.small, { marginTop: 6 }]}>{heldTap.personName} invited you.</Text><View style={{ flexDirection: "row", gap: 10, marginTop: 14 }}><Button onPress={() => set({ heldTap: null, screen: "feature", featureMode: "gathering" })}>ACCEPT</Button><Button kind="secondary" onPress={() => set({ heldTap: null })}>IGNORE</Button></View></View> : null}
       <View style={artworkStyles.dashboardSectionHeader}><Text style={styles.sectionTitle}>NOW PLAYING:</Text><Text style={styles.monoLight}>{plan.exists || nightLibrary.length ? `${Math.max(1, nightLibrary.length + (plan.exists ? 1 : 0))} NIGHT${nightLibrary.length + (plan.exists ? 1 : 0) === 1 ? '' : 'S'}` : 'NONE'}</Text></View>
