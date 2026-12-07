@@ -713,12 +713,13 @@ function ProfileWizard() {
     if (step !== 1) return;
     const value = userName.trim();
     if (!value) { setNameCheck(""); return; }
-    const valid = /^[A-Za-z0-9._]{3,20}$/.test(value);
+    const valid = /^[A-Za-z][A-Za-z0-9._ ]{2,39}$/.test(value);
     const reserved = new Set(["admin", "support", "shuffl", "shffl", "help", "test"]);
-    if (!valid || reserved.has(value.toLowerCase())) { setNameCheck("That name is unavailable. Try another one."); return; }
+    const availabilityName = value.toLowerCase().replace(/\s+/g, ".");
+    if (!valid || reserved.has(availabilityName)) { setNameCheck("Use 3–40 characters: letters, numbers, spaces, dot or underscore."); return; }
     let cancelled = false;
     const timer = setTimeout(() => {
-      void getService().checkUsername(value).then((result) => {
+      void getService().checkUsername(availabilityName).then((result) => {
         if (!cancelled && !result.available) setNameCheck(result.reason === "reserved" ? "That name is reserved." : "That name is already taken.");
         else if (!cancelled) setNameCheck("");
       }).catch(() => { if (!cancelled) setNameCheck("Could not check that name. Try again."); });
@@ -753,8 +754,8 @@ function ProfileWizard() {
     return () => { cancelled = true; };
   }, [step]);
   const next = async () => {
-    if (step === 1 && (!userName.trim() || nameCheck)) {
-      setError("Please enter a valid name (3–20 letters, numbers, dot or underscore).");
+    if (step === 1 && (!/^[A-Za-z][A-Za-z0-9._ ]{2,39}$/.test(userName.trim()) || nameCheck)) {
+      setError("Please enter a valid name (3–40 characters).");
       return;
     }
     if (step === 2 && !avatarUri) {
@@ -858,7 +859,7 @@ function ProfileWizard() {
             <TextInput
               accessibilityLabel="Your name"
               value={userName}
-              onChangeText={(value) => set({ userName: value })}
+              onChangeText={(value) => { set({ userName: value }); if (error) setError(""); }}
               returnKeyType="next"
               blurOnSubmit
               onSubmitEditing={next}
